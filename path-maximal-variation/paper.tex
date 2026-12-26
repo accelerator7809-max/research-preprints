@@ -1,0 +1,764 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+
+\usepackage{microtype,graphicx,booktabs,array,xcolor,fancyhdr,enumitem,titlesec}
+\definecolor{ink}{HTML}{16334E}
+\definecolor{sea}{HTML}{066E67}
+\definecolor{quiet}{HTML}{466277}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={Variation of centered maximal averages on paths and lines}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Centered maximal averages on paths and lines}
+\fancyhead[R]{\sffamily\footnotesize\color{sea}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Working draft \enspace / \enspace December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\newtheoremstyle{plainnote}{6pt}{6pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{plainnote}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\setlist{leftmargin=1.55em,topsep=4pt,parsep=1pt,itemsep=3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\dd}{\delta}
+\newcommand{\ii}{\mathbf{1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\QQ}{\mathsf{Q}}
+\newcommand{\smallhead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\captionline}[1]{{\small\sffamily\color{quiet}#1\par}}
+\newcommand{\blank}{\par\vspace{2pt}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\sffamily\bfseries\small HARMONIC ANALYSIS \quad / \quad WORKING DRAFT \quad / \quad DECEMBER 2026\par}
+\vspace{7pt}
+{\LARGE\sffamily\bfseries\color{ink}Variation of centered maximal averages\\[3pt] on paths and lines\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{9pt}
+\smallhead{Abstract.} We prove the conjectured variation bound on finite paths under several conditions on the input or the maximizing intervals. We give a stability estimate and verify the sharp bound through order eighteen. On the integer line we reduce Conjecture $\Delta$ to a finite interval criterion and verify it for two arbitrary constant tails with at most twelve intervening sites. On the real line we prove a local estimate that allows a nonzero, oscillating function between two plateaus. The general conjectures remain open in this work.
+
+\subsection*{The question}
+Put $N=n-1$ and $P_n=\{0,\ldots,N\}$ with $n\ge2$. For real $f$ put $x_i=|f_i|$. Write $U_{a,b}$ for the uniform probability measure on the integers from $a$ to $b$, and $U(i,r)$ for the uniform probability measure on $B(i,r)=[i-r,i+r]\cap P_n$. With $\langle\mu,x\rangle=\sum_j\mu(j)x_j$, set
+\[
+  g_i=Mf(i)=\max_{0\le r\le N,\ r\in\mathbb Z}\langle U(i,r),x\rangle,
+  \qquad \V(f)=\sum_{i=0}^{N-1}|f_{i+1}-f_i|.
+\]
+Truncated averages use the actual number of vertices in the interval. Conjecture 5 of Gonz\'alez-Riquelme, Kova\v c and Madrid \cite{GKM} asks for the bound
+\begin{equation}\label{goal}
+ \V(g)\le (1-1/n)\V(f).
+\end{equation}
+The point mass at $0$ gives $g_i=1/(i+1)$ and shows sharpness. We prove our bounds with $\V(x)\le\V(f)$ on the right. The authors of \cite{GKM} explain the connection between uniform contraction on paths and the centered variation problem on the line.
+
+\subsection*{Guide to the results}
+\begin{itemize}
+\item Sections 1--3 treat any number of peaks. When their averaging intervals miss the neighboring peak centers, we obtain $1-1/(n-1)$ for at least two peaks. The intervals may overlap. We also give an error term for arbitrary radii.
+\item Section 4 treats averages crossing neighboring centers, with factor one under a separation hypothesis that is automatic for three peaks.
+\item Sections 5--6 give an independent input estimate. The argument adapts the interval comparison of Hagelstein, Kosz and Stempak \cite{HKS} to truncated balls.
+\item Section 7 describes the finite proof and its reproducible checks. Section 8 gives a stronger block bound and a stability estimate. Section 9 gives examples.
+\item Sections 10--14 concern the integer line. They cover finite-support reduction, an equivalent prefix test, a separate finite computation and a way to combine certificates.
+\item Sections 15--18 allow many overlapping peak intervals. They give quantitative local bounds on paths and the real line and an application to positive gaps.
+\end{itemize}
+\smallhead{Status.} This is an AI-assisted research draft. The proofs and software are supplied for independent checking. No claim of priority or peer review is made.
+
+\newpage
+\section{Representing variation by alternating peaks and valleys}
+Merge equal consecutive values of $g$ into plateaus. For a nonconstant sequence, a peak is a plateau higher than its neighbors, including a boundary plateau higher than its only neighbor. Let $H_1,\ldots,H_m$ be the peak heights in order. Choose a valley index $v_i$ on the minimum plateau between peaks $i$ and $i+1$. For convenience let $v_0=0$ and $v_m=N$. Summing over monotone pieces gives
+\begin{equation}\label{turns}
+ \tfrac12\V(g)=\sum_{i=1}^m H_i-\sum_{i=1}^{m-1}g_{v_i}
+                 -\tfrac12(g_0+g_N).
+\end{equation}
+The two endpoint terms are present even if an endpoint is itself a peak. For example, when the first peak starts at vertex zero, its net coefficient in this expression is one half.
+
+\begin{lem}[Outer peaks and a single peak]\label{outer}
+The first and last peak plateaus each contain a point at which $x$ equals the peak height. If $m=1$, then \eqref{goal} holds.
+\end{lem}
+\begin{proof}
+Let $p$ be the right end of the first peak. If $p<N$ and a positive radius $r$ gives its maximum, the ball $B(p+1,r-1)$ is obtained from $B(p,r)$ by deleting at most two points on the left, each at most $p$. At every such point $x_j\le g_j\le H_1$. The remaining average is at least $H_1$, contradicting $g_{p+1}<H_1$. Reflect for the last peak. If the only peak reaches the boundary, its height equals $\max x$, attained on that plateau.
+
+For $m=1$, take $x_p=H_1=H$. Let $b_L,b_R$ be the minima of $x$ on $[0,p]$ and $[p,N]$. Using these two intervals at the endpoints gives
+\[
+ H-g_0\le\left(1-\frac1{p+1}\right)(H-b_L),\qquad
+ H-g_N\le\left(1-\frac1{n-p}\right)(H-b_R).
+\]
+Add the estimates and use $2H-b_L-b_R\le\V(x)$.
+\end{proof}
+
+Call a peak a \emph{contact peak} if some point of the plateau satisfies $x_p=H_i$. We represent it by that point and $r_i=0$. Otherwise choose any point $p_i$ of the plateau and any maximizing radius $r_i$. Thus $H_i=\langle U(p_i,r_i),x\rangle$ and $p_i<v_i<p_{i+1}$. A noncontact peak is internal by Lemma~\ref{outer}.
+
+\begin{lem}[Location of a noncontact ball]\label{essential}
+For each noncontact peak, write $p=p_i$, $r=r_i$. Then
+\begin{equation}\label{long}
+ 0<p-r<v_{i-1}<p<v_i<p+r<N.
+\end{equation}
+\end{lem}
+\begin{proof}
+A ball reaching zero is a prefix $[0,b]$ with $b\ge2p$ unless it is the whole path. The same prefix is available at the preceding valley, a contradiction. Reflect at the other end. In the open interval between the valleys every $x_j$ is strictly below $H_i$, since $x_j=H_i$ would imply $g_j=H_i$ on that very plateau, contrary to noncontact. The valley values are also strictly smaller. Moving from $p$ to $p+1$ and shrinking the radius by one deletes the two leftmost points. If $p-r\ge v_{i-1}$ this raises the average strictly above $H_i$, which is impossible even when $p+1$ lies on the plateau. Reflect to obtain $p+r>v_i$.
+\end{proof}
+
+\newpage
+\section{An estimate for any number of peaks}
+\begin{thm}[Peak intervals missing the adjacent centers]\label{geo}
+Suppose $m\ge2$ and representatives can be chosen so that
+\begin{equation}\label{condition}
+ r_i<\min(p_i-p_{i-1},p_{i+1}-p_i)\qquad(1<i<m).
+\end{equation}
+Then $\V(g)\le(1-1/N)\V(x)$. In particular this covers $m\ge 2$ contact peaks with no other peaks, for arbitrarily large $m$.
+\end{thm}
+
+The proof gives a linear estimate for arbitrary averaging intervals satisfying \eqref{condition}, even if they do not maximize the averages. We use the notation $\mu[k]=\sum_{j<k}\mu(j)$ for a cut before vertex $k$. When $\mu$ has total mass zero, summation by parts gives
+\begin{equation}\label{parts}
+ \langle\mu,x\rangle=\sum_{k=1}^N\mu[k](x_{k-1}-x_k).
+\end{equation}
+
+\begin{prop}[Comparison of probability measures]\label{dual}
+Let $0\le p_1<v_1<p_2<\dots<v_{m-1}<p_m\le N$, $m\ge2$, with nonnegative integer radii satisfying $r_1=r_m=0$ and \eqref{condition}. Put $\PP_i=U(p_i,r_i)$, $\tau=1/N$, $C=(1-\tau)/2$. There is a nonnegative measure $\QQ$ of mass $m$ such that
+\[
+ \left|\sum_i\PP_i[k]-\QQ[k]\right|\le C \quad(1\le k\le N).
+\]
+It consists of one unit of convex combinations of ball averages at each $v_i$ and half a unit at each endpoint.
+\end{prop}
+
+Given the proposition, $\langle\QQ,x\rangle\le\sum_{i=1}^{m-1} g_{v_i}+(g_0+g_N)/2$, where the sum runs over interior valleys. Use this in \eqref{turns} and apply \eqref{parts} to prove Theorem~\ref{geo}.
+
+\subsection*{Step 1. A common density across the peak span}
+Set $L=p_1$, $R=p_m$, $D=R-L\ge2$, $S=D+1$. In a gap $(p_i,p_{i+1})$ of width $d_i=p_{i+1}-p_i$, spend mass $\tau d_i$ at $v_i$ on the smallest ball $J_i$ covering $[L,R]$. Write
+\[
+ J_i=[L-\ell_i,R+e_i],\qquad h_i=\frac{\tau d_i}{S+\ell_i+e_i}.
+\]
+All interval lengths in this section count vertices. The overhangs satisfy $0\le\ell_i,e_i\le D-2$ since $L+1\le v_i\le R-1$. Use densities
+\begin{equation}\label{end}
+ \lambda_L=\frac{\tau/2+\sum_i h_i\ell_i}{S},\qquad
+ \lambda_R=\frac{\tau/2+\sum_i h_i e_i}{S}
+\end{equation}
+on the endpoint balls $[0,R]$ and $[L,N]$, respectively. Place each endpoint's unused mass at the endpoint itself. Call this combined measure, including the wide balls $J_i$, $\QQ_*$.
+
+\newpage
+\section{The cut estimates}
+\subsection*{Checking the endpoint budgets}
+Since $2\ell_i/(S+\ell_i+e_i)\le 2(D-2)/(2D-1)$, we have
+\[
+ 2(R+1)\lambda_L\le \frac{R+1}{N}\left(1-\frac{3D}{(D+1)(2D-1)}\right)
+ \le \frac{N+1}{N}\left(1-\frac1{N+1}\right)=1.
+\]
+Here $D\le N$ and $3D/(2D-1)\ge1$. Reflection gives $2(n-L)\lambda_R\le1$. The wide and endpoint densities on $[L,R]$ sum to $\sum_i h_i+\lambda_L+\lambda_R=\tau$. Equation \eqref{end} also gives
+\begin{equation}\label{base}
+ \QQ_*[k]=C+\tau(k-L)\qquad(L<k\le R).
+\end{equation}
+Indeed the full left endpoint budget contributes $1/2-\lambda_L(R-k+1)$ before $k$. Adding the other densities gives \eqref{base}. For $L\ge1$, inserting $k=L$ gives $\QQ_*[L]=C$ by the same count, so every earlier prefix is at most $C$. For $R<k\le N$ the suffix is at most $C$ by reflection.
+
+\subsection*{Step 2. Using the rest of each valley's mass}
+Fix $p=p_i<v=v_i<q=p_{i+1}$ and put $a=v-p$, $b=q-v$, $d=a+b$. For the peak at $p$ of radius $r<d$ put $t=r-a$. If $t>0$ take the ball at $v$ of radius $t$ with mass
+\begin{equation}\label{corr}
+ \alpha=(2t+1)\left(\frac1{2r+1}-\frac{\tau(b-1)}{t}\right)_+,
+ \qquad u_+=\max\{u,0\}.
+\end{equation}
+Otherwise take mass zero. This inner ball is contained in the peak ball and shares its right endpoint. Repeat at $q$ with left and right exchanged to obtain mass $\beta$. Put $1-\tau d-\alpha-\beta$ at $v$. Denote the three local contributions by $\QQ_i$ and put $\QQ=\QQ_*+\sum_i\QQ_i$.
+
+\begin{center}\includegraphics[width=.84\linewidth]{figures/overlap.pdf}\end{center}
+\captionline{Figure 1. The two peak intervals can overlap. The illustrated inner ball shares the left endpoint of the right peak interval. The centers and radii here describe the geometric proposition.}
+
+For $1\le t\le b-1$, the expression before taking the positive part in \eqref{corr} is increasing in $t$, since $(2t+1)/(2t+2a+1)$ increases and $(2t+1)/t$ decreases. Hence
+\[
+ \alpha+\beta\le (2d-2)\left(\frac1{2d-1}-\tau\right)_+\le1-\tau d.
+\]
+The last inequality uses $2d-2\ge d$ and $\tau d\le1$. Thus all masses are nonnegative.
+
+\newpage
+\subsection*{Step 3. Checking every cut}
+Continue in the same gap, with $p<k\le q$. Write $\mu^+[k]=\sum_{j\ge k}\mu(j)$ and let $\QQ_{i-1}$ or $\QQ_{i+1}$ be zero if the corresponding gap is absent. Put
+\[
+  A_k=\PP_i^+[k]-\QQ_{i-1}^+[k],
+  \qquad B_k=\PP_{i+1}[k]-\QQ_{i+1}[k].
+\]
+Both quantities are nonnegative. For example, the only part of $\QQ_{i-1}$ reaching $k$ is a possible inner ball for $p_i$. It lies in the support of $\PP_i$ and its density does not exceed that of $\PP_i$. The same argument works for $B_k$.
+
+All peak measures before $i$ are to the left of the cut and all those after $i+1$ are to its right. The only local corrections from other gaps that can cross into this one are the two just accounted for. Using \eqref{base} and $\sum_{j<i}(1-\tau d_j)=i-1-\tau(p-L)$ gives
+\begin{equation}\label{cut}
+ F_k:=\sum_j\PP_j[k]-\QQ[k]
+    =C-\tau(k-p-1)-A_k+B_k-\QQ_i[k].
+\end{equation}
+It suffices to check $p<k\le v$. Reflection sends a cut $k>v$ to the cut $N+1-k$ and negates the discrepancy.
+
+\smallhead{Upper bound.} We show $\PP_{i+1}[k]\le\tau(k-p-1)+\QQ_i[k]$. If this prefix is nonzero, write $r=r_{i+1}$, $s=r-b>0$, $h=k-(q-r)$. Then $1\le h\le s\le a-1$. The inner ball for $q$ has exactly $h$ points before the cut. By \eqref{corr} its contribution gives
+\[
+ \PP_{i+1}[k]-\QQ_i[k]
+ \le \frac{h}{2r+1}-h\left(\frac1{2r+1}-\frac{\tau(a-1)}s\right)_+
+ \le \tau\frac{(a-1)h}{s}\le \tau(k-p-1).
+\]
+The last step follows from $(a-1-s)(s-h)\ge0$. Thus $F_k\le C$.
+
+\smallhead{Lower bound.} We need $A_k+\QQ_i[k]\le1-\tau(k-p)$. The local balls are symmetric about $v$ without clipping, so $\QQ_i[k]\le(1-\tau d)/2$. If the right tail of $\PP_i$ vanishes, this suffices. Otherwise $2r_i+1\le N$ since a nonzero peak ball misses both extreme centers, and
+\[
+  A_k\le\frac12-\frac{k-p-1/2}{2r_i+1}
+    \le\frac12-\tau(k-p-1/2).
+\]
+Adding the local bound proves the claim, as $d\ge2$. Outside the span, only $\QQ_*$ can contribute on the exterior side of the cut. The endpoint bounds on the previous page finish the proof of Proposition~\ref{dual}. \hfill$\square$
+
+\smallhead{An unconditional error estimate.}
+For arbitrary peak radii let $s_i=\min(r_i,p_i-p_{i-1}-1,p_{i+1}-p_i-1)$ for $1<i<m$, with zero outer radii. For $I_i=[p_i-r_i,p_i+r_i]$, the proposition applied to $s_i$ gives
+\begin{equation}\label{error}
+ \V(g)\le(1-1/N)\V(x)+
+ 2\sum_{1<i<m}\frac{r_i-s_i}{2r_i+1}\V_{I_i}(x).
+\end{equation}
+Here $\V_I$ counts edges entirely in $I$. Indeed, the difference of the two concentric uniform measures has largest absolute prefix $(r_i-s_i)/(2r_i+1)$, attained at an edge of the smaller ball. Apply \eqref{parts} on $I_i$. This estimate assumes $m\ge2$.
+
+\newpage
+\section{A ball crossing a neighboring center}
+Here we assume $m\ge2$ and seek the factor one. We keep all contact peaks, calling their positions $A_1<\cdots<A_s$. Assume there is at most one noncontact peak in each gap $(A_j,A_{j+1})$. Write $y_j,z_j$ for its two flanking valleys, taking $y_j=z_j$ at the single valley if there is no extra peak. Set $z_0=0$ and $y_s=N$.
+
+\begin{thm}[Separated noncontact peaks]\label{cross}
+Suppose each additional peak in gap $j$ has a maximizing interval $[l_j,h_j]$ contained in $[z_{j-1},y_{j+1}]$. Then $\V(g)\le\V(x)$. In particular this holds for every output with at most three peaks, with no radius condition.
+\end{thm}
+
+For the last assertion both outer peaks are contact peaks. With just three peaks, a single noncontact peak between them automatically meets the containment condition. The one-peak and constant cases were covered earlier.
+
+\begin{center}\includegraphics[width=.89\linewidth]{figures/crossing.pdf}\end{center}
+\captionline{Figure 2. A ball may pass both anchors $A,B$. The two inner balls keep the left and right endpoints, respectively.}
+
+\subsection*{A signed measure for one gap}
+Suppress the index $j$ and write $A<y<p<z<B$, where $p$ is the additional peak. Put $a=p-y$, $b=z-p$, $l=p-r$, $h=p+r$, $w=2r+1$. We have $r>\max(a,b)$ by \eqref{long}. For $s>0$ define $\rho(t,s)=(t-2s)_+/t$ if $t>0$, and zero otherwise. Let
+\[
+ c=\rho(A-l,b),\quad d=\rho(h-B,a),\qquad
+ u=\frac{1-c}{1-cd},\qquad w'=\frac{1-d}{1-cd}.
+\]
+These numbers belong to $[0,1]$ and $u+cw'=du+w'=1$. With $\alpha=u(w-2a)/w$ and $\beta=w'(w-2b)/w$, form
+\begin{equation}\label{mu}
+ \mu=\alpha U_{l,h-2a}+(1-\alpha)\dd_y
+      +\beta U_{l+2b,h}+(1-\beta)\dd_z-U_{l,h}.
+\end{equation}
+Each positive pair is a convex combination of averages at its valley. The signed measure $\mu$ has mass one, is supported in $[l,h]$, and satisfies
+\begin{equation}\label{ranges}
+\begin{array}{c|ccccc}
+\text{cut }k & k\le A & A<k\le y & y<k\le z & z<k\le B & k>B\\ \hline
+\mu[k]&[-1/2,0]&[0,1/2]&[0,1]&[1/2,1]&[1,3/2].
+\end{array}
+\end{equation}
+
+\newpage
+\subsection*{Proof of the five ranges}
+For $k\le y$ put $t=(k-l)_+$. By \eqref{mu},
+\[
+  w\mu[k]=(u-1)t+w'(t-2b)_+.
+\]
+For $t>0$ divide by $t$. The result is $w'(\rho(t,b)-c)$, increasing with $t$ in the weak sense. Its sign is nonpositive through $A$ and nonnegative thereafter. The absolute value of $\mu[k]$ is bounded by $t/w<1/2$. Reflection gives the last two ranges.
+
+If $y<k\le z$, the first positive pair in \eqref{mu} already assigns at least $(k-l)/w$ to the prefix. Indeed, its remaining mass is $u(h-2a+1-k)_+/w\le(h+1-k)/w$. Thus $\mu[k]\ge0$. Apply the same argument to the reflected suffix to obtain $\mu[k]\le1$.
+
+\subsection*{Combining the gaps}
+Use $\mu_j$ as in \eqref{mu} in every gap with a noncontact peak and simply take $\mu_j=\dd_{y_j}$ in any other gap. The latter case satisfies the same ranges with $y_j=z_j$. Define the mass-zero measure
+\[
+ \nu=\sum_{j=1}^s\dd_{A_j}-\sum_{j=1}^{s-1}\mu_j-\tfrac12(\dd_0+\dd_N).
+\]
+By \eqref{turns}, $\V(g)/2\le\langle\nu,x\rangle$. For $A_j<k\le A_{j+1}$ the only possible corrections to $\tfrac12-\mu_j[k]$ come from the immediately preceding and following gaps. In fact,
+\[
+ \nu[k]=\tfrac12-\mu_j[k]-(\mu_{j-1}[k]-1)-\mu_{j+1}[k],
+\]
+where absent corrections are zero. The support condition in Theorem~\ref{cross} shows that all earlier gaps contribute full mass and all later ones zero.
+\begin{itemize}
+ \item For $k\le y_j$, the last correction vanishes. Both $\mu_j[k]$ and $\mu_{j-1}[k]-1$ belong to $[0,1/2]$.
+ \item For $y_j<k\le z_j$, both corrections vanish and $0\le\mu_j[k]\le1$.
+ \item For $k>z_j$, the preceding correction vanishes. The two remaining quantities $\mu_j[k]$ and $\mu_{j+1}[k]$ lie in $[1/2,1]$ and $[-1/2,0]$, respectively.
+\end{itemize}
+In all cases $|\nu[k]|\le1/2$. To the left of the first anchor, $1\le k\le A_1$ gives $\nu[k]=-1/2-\mu_1[k]$ with $-1/2\le\mu_1[k]\le0$. Use reflection at the right end. Equation \eqref{parts} finishes the proof. \hfill$\square$
+
+\smallhead{What is lost here.} At the cut immediately before an anchor, the signed correction may vanish. This gives the bound $1/2$ on the normalized discrepancy but does not supply the saving $1/(2n)$ required by \eqref{goal}.
+
+\newpage
+\section{An estimate in terms of the input blocks}
+The preceding results refer to the output. We now give an estimate that only requires the input. Subtract $b_0=\min_i x_i$ and write $X=x-b_0$. Every ball average shifts by the same amount, so variation is unchanged. Partition the positive entries of $X$ into maximal constant runs. Write their cell intervals as $I=[a,b)$, where the corresponding vertices are $a,\ldots,b-1$, and denote the height by $h_I$. Adjacent positive runs of different heights are allowed.
+
+\begin{thm}[Block estimate]\label{blocks}
+For arbitrary input,
+\begin{equation}\label{blockineq}
+ \V(g)\le\sum_{I=[a,b)}h_I\left(2-\frac{b-a}{b}-\frac{b-a}{n-a}\right).
+\end{equation}
+In particular, if every two successive positive runs have at least one zero of $X$ between them, then \eqref{goal} holds. No condition on the locations or number of output peaks is imposed.
+\end{thm}
+
+For a single block of length $w=b-a$ the bound is exact. Its maximal function is identically $h_I$ on the block and monotone on either side. The two endpoint values are $h_Iw/b$ and $h_Iw/(n-a)$. At a vertex $i<a$ the captured fraction, once positive and before the ball passes the far end, is $(i+r-a+1)/\min(2r+1,i+r+1)$. It increases with $r$, so radius $b-1-i$ is optimal. The resulting fraction $w/\min(2b-1-2i,b)$ increases weakly towards the block. Reflect for the other side.
+
+For the implication in the theorem, put $e_I=\ii_{\{a>0\}}+\ii_{\{b<n\}}$. Each parenthesis in \eqref{blockineq} is at most $(1-1/n)e_I$. Under the gap hypothesis $\sum_I e_Ih_I=\V(X)$. More generally define
+\[
+ T=\sum_{\substack{I,J\ \text{successive positive runs}\\
+                    \text{sharing a boundary}}}\min(h_I,h_J),
+ \qquad
+ S_*=\sum_{I=[a,b)}h_I
+ \left(\ii_{\{a>0\}}\frac{b-a}{b}+\ii_{\{b<n\}}\frac{b-a}{n-a}\right).
+\]
+Then $\sum_I e_Ih_I=\V(X)+2T$ by summing the jumps. In particular \eqref{goal} also follows for inputs with adjacent runs satisfying $S_*\ge2T+\V(X)/n$.
+
+\subsection*{Passing to cell intervals}
+Regard $X$ as a step function on $[0,n]$, with value $X_j$ on the cell $[j,j+1)$. At each cell center $s=j+1/2$ the supremum of averages on $[s-r,s+r]\cap[0,n]$ over real $r>0$ equals $G_j=g_j-b_0$. Indeed, between successive half-integer radii the integral and length are both affine in $r$, so their ratio is monotone or constant. On $(0,1/2]$ it equals the cell value. The half-integer radii recover precisely the discrete balls, including truncation.
+
+\newpage
+\section{Proof of the block estimate}
+Assume $G$ nonconstant. For each peak of $G$ with height $H$, take a maximizing interval with half-integer radius at a cell center of the plateau. Its geometric midpoint $c$ lies between the neighboring comparison points, which are the valley cell centers for interior valleys. Indeed, in case of clipping, the same interval is available at every center between the original center and $c$. Crossing an interior valley would contradict its strictly lower value. At the two ends use $1/2,n-1/2$ as the exterior comparison points.
+
+\smallhead{Aligning the interval.}
+Move the left endpoint if it lies inside a run of constant height $h$ (including a zero run). If $h$ is at least the current mean, extend to that run's left endpoint. Otherwise trim to its right endpoint. Trimming cannot empty the interval, since in this case some higher value must remain. The mean never decreases during the move. Use the reflected rule at the right endpoint. The midpoint moves continuously and cannot cross an interior valley center. The resulting interval $J=[A,B]$ is a union of whole runs up to null sets, has mean at least $H$, and its midpoint $p$ lies in $[1/2,n-1/2]$ between the comparison points. This is a finite-interval version of the representative selection in \cite[Lemma 3.1]{HKS}.
+
+\smallhead{Comparison on one side.}
+For a positive run $I=[a,b)$ of length $w$ define
+\[
+ T_I(t)=\frac{w}{|[t-r_I(t),t+r_I(t)]\cap[0,n]|},
+ \qquad r_I(t)=\max(|t-a|,|t-b|).
+\]
+If $v\le p$ is the left comparison point, use the interval $[\max(0,2v-B),B]$ at $v$. It contains $J$ and has length $D(v)=\min(B,2(B-v))$. Write $G(v)$ for the maximal value at this cell center. Nonnegativity gives
+\begin{equation}\label{compare}
+ H-G(v)\le\sum_{I\subset J}h_I w\left(\frac1{D(p)}-\frac1{D(v)}\right),
+ \qquad D(t)=\min(B,2(B-t)).
+\end{equation}
+For $v<t<p$, the derivative of $1/D(t)$ is zero if $2t<B$. When $2t>B$, one has $2t>b$ and $2t<A+B\le a+n$ for every $I\subset J$. The shortest centered interval covering $I$ is therefore untruncated. Its length $2r_I(t)$ is at most $2(B-t)$ because $2t\le A+B$ and $A\le a\le b\le B$. Away from the finitely many corners,
+\[
+ w\,\frac{d}{dt}\frac1{D(t)}\le |T_I'(t)|.
+\]
+Thus \eqref{compare} is bounded by $\sum_I h_I\V_{[v,p]}(T_I)$. Reflect for the other side. The comparison intervals partition $[1/2,n-1/2]$ up to endpoints. Sum using \eqref{turns}. Each $T_I$ increases weakly to $1$ at the midpoint of $I$ and then decreases weakly, with endpoint values $w/b$ and $w/(n-a)$. Its variation gives precisely \eqref{blockineq}. \hfill$\square$
+
+\newpage
+\section{An exact finite verification}
+\begin{thm}[Computer-assisted]\label{finite}
+For $2\le n\le18$, \eqref{goal} holds for every real input. If $g$ has at least two peaks, the stronger bound $\V(g)\le(1-1/(n-1))\V(x)$ holds throughout this range.
+\end{thm}
+
+\smallhead{Reduction.}
+Constant and one-peak outputs are settled in Section 1. For each peak use the representative from Section 1. An edge sign string with values $\pm1$ records motion from a valley to a peak or from a peak to a valley. On a plateau put the change of sign at the selected representative, and extend the first or last segment to the boundary. If an outer peak representative is interior to a boundary plateau, the extra segment is flat and contributes zero. Thus all choices are included in the $2^{n-1}$ sign strings.
+
+With $s_{-1}=s_N=0$, the coefficients $c_i=s_{i-1}-s_i$ of the signed increments are $+2$ or $-2$ at interior turns, and $\pm1$ at the endpoints. For a string representing $g$, $\V(g)=\sum_i c_i g_i$. The positive positions are the chosen peaks. Both outer radii are zero. Each inner radius is zero or satisfies \eqref{long}. Strings with fewer than three peaks and radius lists satisfying \eqref{condition} are already covered analytically. The programs only retain the remaining lists.
+
+\smallhead{Certificate.}
+For each remaining list and every negative position $j$, the search provides two radii $u_j,w_j$, possibly equal. Let
+\[
+ \sigma=\sum_{c_i>0}c_iU(i,r_i)
+       +\sum_{c_j<0}\frac{c_j}{2}\big(U(j,u_j)+U(j,w_j)\big).
+\]
+The verifier checks $\sigma[n]=0$ and $N|\sigma[k]|\le N-1$ at all cuts. Since $\V(g)\le\langle\sigma,x\rangle$, \eqref{parts} proves the claim for all inputs having that representation. Lists that cannot be realized cause no difficulty. All operations use integers after multiplying by $2\,\mathrm{lcm}(1,\ldots,n)\le24\,504\,480$. As $\sum|c_i|\le34$, signed 64-bit arithmetic suffices for the scaled cut tests.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Path order & Remaining lists & Lists using a distinct pair\\
+\midrule
+$3$--$13$ & $18\,697$ & $0$\\
+$14$ & $45\,770$ & $2$\\
+$15$ & $163\,635$ & $6$\\
+$16$ & $562\,946$ & $12$\\
+$17$ & $2\,044\,769$ & $22$\\
+$18$ & $7\,306\,288$ & $4$\\
+\midrule
+Total & $10\,142\,105$ & $46$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The file \texttt{finite/check.cpp} re-enumerates the lists independently of \texttt{finite/search.cpp}. Integers encode sign strings from the least significant bit upwards. Radius lists are lexicographic, and two bytes per negative position encode each pair in vertex order. The command \texttt{./verify.sh 18} regenerates the stream, checks it, and compares the counts with \texttt{finite/results.tsv}.
+
+\newpage
+\section{A stronger block bound and stability}
+\begin{thm}[Adjacent runs]\label{adjacent}
+Use $T$ from Section 5. If there is a noncontact peak, then $n\ge7$ and
+\begin{equation}\label{extra}
+ \V(g)\le \frac{n^2-4}{n(n+1)}\big(\V(x)+2T\big).
+\end{equation}
+Consequently, if $m\ge2$ and $T\le\V(x)/((n-1)(n+2))$, then
+$\V(g)\le(1-1/(n-1))\V(x)$. The condition on $T$ holds for all separated blocks.
+\end{thm}
+\begin{proof}
+Write $W=\sum_I e_I h_I=\V(x)+2T$. Let $E$ be the sum of the heights of the runs consisting of a single endpoint cell, and set $R=W-E$. In \eqref{blockineq} each such cell has coefficient $1-1/n$. Every other coefficient divided by $e_I$ is at most $1-2/(n+1)$. For boundary runs this follows from width at least two. For interior runs of width $w$, use
+\[
+ \frac{w}{2}\left(\frac1b+\frac1{n-a}\right)\ge\frac{2w}{n+w}\ge\frac2{n+1}.
+\]
+Thus $\V(g)\le(1-1/n)W-\frac{n-1}{n(n+1)}R$.
+
+Take a noncontact peak at $p$ of height $H$ after subtracting the minimum. By \eqref{long} its ball $[l,h]$ misses both endpoints and has radius at least two, so $n\ge7$. Its first two and last two entries of $X$ each have pair sum at least $2H$. Indeed, deleting either pair leaves a ball at $p+1$ or $p-1$ whose average cannot exceed $H$. Hence
+\[
+ nH\ge\sum_j X_j\ge E+4H.
+\]
+Each pair contains an entry at least $H$. These entries belong to distinct positive runs since $X_p<H$. Neither is an endpoint cell. If $E>0$, reflect so that the left endpoint is a positive singleton run. Then the run of the left chosen entry is interior, as it cannot contain $0$ or $p$. It contributes at least $2H$ to $R$, and the other at least $H$. Thus $R/W\ge3/(n-1)$, also true when $E=0$. Substitution proves \eqref{extra}. For the consequence use Theorem~\ref{geo} if every peak is a contact peak. Otherwise multiply the factor in \eqref{extra} by $1+2/((n-1)(n+2))$.
+\end{proof}
+
+\begin{cor}[Stability near equality]\label{stab}
+Suppose $n\le18$, or $T\le\V(x)/((n-1)(n+2))$, or the hypotheses of Theorem~\ref{geo} hold. If
+$\Delta=(1-1/n)\V(f)-\V(g)<\V(f)/(n(n-1))$, then after reflection and a global sign change if necessary, $f_0=H=\max x$. With $b=\min x$ and $q=(H,b,\ldots,b)$ one has
+\[
+ \V(f-q)\le2n\Delta.
+\]
+\end{cor}
+\begin{proof}
+Theorems~\ref{geo}, \ref{finite} and \ref{adjacent} exclude multiple peaks. A constant output is impossible. An interior maximizer of $x$ would give both coefficients in Lemma~\ref{outer} at most $1-1/(n-1)$. Normalize at $0$. Now $\V(g)=H-g_N$. Put $D=\V(f)-(H-b)\ge0$. The full average at $N$ gives
+\[
+ \Delta\ge(1-1/n)D+\frac1n\sum_{i=1}^N(x_i-b).
+\]
+The first edge gives $\V(f-q)=D+2(f_1-b)_+\le2n\Delta$.
+\end{proof}
+
+\newpage
+\section{Examples, equality, and scope}
+\smallhead{A genuinely new peak under averaging.}
+For $x=(0,1,0,0,0,1,0)$ the output is
+\[
+ g=(1/2,1,1/3,2/5,1/3,1,1/2).
+\]
+The middle peak uses radius two and meets both neighboring centers. This violates the strict inequalities in Theorem~\ref{geo}. Theorem~\ref{cross} gives contraction, and the block estimate gives $\V(g)\le8/3$ by summing the contributions of the two unit cells. Here $\V(g)=37/15$ and $\V(x)=4$, so \eqref{goal} alone gives $24/7$.
+
+\smallhead{No restriction on the number of input blocks.}
+For each $m\ge1$ take $m$ disjoint positive constant blocks of arbitrary widths and heights separated by at least one zero. Theorem~\ref{blocks} holds for this whole family. Adding a constant background to the nonnegative input does not change either variation. Arbitrary signs on the resulting entries are allowed because the left side depends only on absolute values.
+
+\smallhead{Equality in the sharp bound.}
+For a nonconstant input with a single output peak, or in any of the classes of Corollary~\ref{stab}, equality in \eqref{goal} holds precisely for
+\[
+        f=(H,b,\ldots,b),\qquad H>b\ge0,
+\]
+up to reflection and a global sign. Indeed, at $\Delta=0$ the stability argument gives $\V(f-q)=0$. Since $f_0=q_0$, this forces $f=q$ at every vertex. For a single peak the same proof applies without any other hypothesis. Conversely, the displayed inputs give $g_i=b+(H-b)/(i+1)$.
+
+\smallhead{Sharpness of the stability constant.}
+For $n\ge3$ take $f=(1,\varepsilon,0,\ldots,0)$ with $0<\varepsilon\le1/((n-1)(n+2))$, so the condition on $T$ holds. For fixed radius, both endpoints of the truncated ball move weakly to the right as its center increases. Averages of this nonincreasing input are therefore nonincreasing, and so is their maximum. The endpoint values are $1$ and $(1+\varepsilon)/n$. Hence $\Delta=\varepsilon/n<1/(n(n-1))$ while $\V(f-q)=2\varepsilon$. The factor $2n$ in Corollary~\ref{stab} is optimal for the stated choice of $q$.
+
+\smallhead{An input with adjacent positive runs.}
+For $n\ge4$, set $f=(1,\varepsilon,0,\ldots,0,1)$ with $0<\varepsilon\le2/((n-1)(n+2))$. Then $\V(f)=2$ and $T=\varepsilon$. There are at least two peaks since the endpoints have value one and every interior maximal average is smaller. Theorem~\ref{adjacent} gives $\V(g)\le 2(1-1/(n-1))$. More generally the proof only uses the total $T$ over shared boundaries, regardless of how many there are.
+
+\smallhead{Remaining problem.}
+For large $n$, several consecutive noncontact peaks can require simultaneous treatment. The proof of \eqref{cut} uses the absence of distant contributions. The signed measures in Section 4 allow limited crossings but do not yield the full finite saving. The tests of the explicit formulas are consistency checks. The exhaustive computation in Section 7 applies only to its stated range.
+
+\newpage
+\section{The integer line and the boundary term}
+On $\mathbb Z$ use the full interval $[i-r,i+r]$ with denominator $2r+1$. Write $G=M_{\mathbb Z}f$ for the supremum of these averages of $x=|f|$, including $r=0$. Let $f$ have finite total variation, with $a=x(-\infty)$ and $b=x(+\infty)$. The discrete version of Conjecture $\Delta$ of Hagelstein, Kosz and Stempak \cite{HKS} asks whether
+\begin{equation}\label{delta}
+ \V_{\mathbb Z}(G)\le\V_{\mathbb Z}(x)-\tfrac12|a-b|.
+\end{equation}
+Using $x$ on the right is equivalent to the formulation for all $f$, since $\V(x)\le\V(f)$. Theorem 2.2 of \cite{HKS} relates the unrestricted discrete and real-line questions. Sections 10--14 concern the discrete problem.
+
+\begin{prop}[Reduction to finite support]\label{finite-support}
+Inequality \eqref{delta} for all $BV(\mathbb Z)$ inputs is equivalent to
+$\V_{\mathbb Z}(M_{\mathbb Z}u)\le\V_{\mathbb Z}(u)$ for all nonnegative finitely supported $u$. It suffices to test nonnegative integer heights.
+\end{prop}
+\begin{proof}
+Put $c=(a+b)/2$. At each fixed site the limit of the averages as the radius tends to infinity is $c$. Moreover
+\[
+ G(-\infty)=A=\max(a,c),\qquad G(+\infty)=B=\max(b,c).
+\]
+Indeed the lower bounds use radius zero and the limiting average. Far to the left, a ball missing a fixed central window on the left has mean close to $a$. For a ball reaching that window, the fraction of sites beyond it on the right is at most one half and the fraction inside tends uniformly to zero. Approximate each tail by its limit and reflect for the other end.
+
+For $u_j=x\ii_{[-j,j]}$, the maximal values increase pointwise to $G$ by testing each fixed radius. Each $M_{\mathbb Z}u_j$ vanishes at both infinities. For fixed $k$ the assumed estimate gives
+\[
+ M_{\mathbb Z}u_j(-k)+\V_{[-k,k]}(M_{\mathbb Z}u_j)+M_{\mathbb Z}u_j(k)
+ \le \V_{[-j,j]}(x)+x_{-j}+x_j .
+\]
+Let $j$ tend to infinity first, then $k$. Since $A+B=a+b+|a-b|/2$, this proves \eqref{delta}. Integer heights give rational ones by scaling. Approximate real data on a fixed finite support by rational data and use uniform convergence of the maximal functions on each fixed window, followed by the supremum over windows. The converse is immediate.
+\end{proof}
+
+\smallhead{Connection with the path question.}
+Even the bound with factor one along an unbounded sequence of path lengths implies \eqref{delta}. Center a fixed finite support in successively longer zero-padded paths. For each fixed observation site, a finite ball covering the support eventually fits inside the path. Larger balls can only dilute its sum, so the two maximal values eventually coincide. Pass to each fixed observation window and apply Proposition~\ref{finite-support}. This expands the limiting argument in \cite{GKM} to include the boundary term.
+
+\newpage
+\section{An exact criterion using finite intervals}
+Use a window $[0,N]$, with $n=N+1\ge2$. Extend $x_0$ constantly to the left and $x_N$ constantly to the right. Let $g=G|_{[0,N]}$ for this extension. For $0\le i\le N$, let $\mathcal B_i$ consist of the averaging measures for
+\[
+ 0\le r<\max(i,N-i),\qquad\text{and}\qquad
+ U_\infty=\tfrac12(\dd_0+\dd_N).
+\]
+In these measures we assign each site outside the window to the nearest endpoint, retaining the denominator $2r+1$. This convention differs from the path average in Section 1. Starting at radius $\max(i,N-i)-1$, each subsequent enlargement adds exactly $x_0+x_N$ to the sum, so the averages move monotonically toward $c$. Thus $g_i=\max_{P\in\mathcal B_i}\langle P,x\rangle$.
+
+\smallhead{Removing the tails.}
+Up to and including $0$, $G$ is nondecreasing. At $i\le0$ a ball ending at $j\ge0$ has average
+\[
+ x_0+\frac{\sum_{h=0}^j(x_h-x_0)}{2(j-i)+1}
+\]
+using the extended sequence. Only positive numerators can improve upon $x_0$, and those improve as $i$ increases. Reflect at $N$. Consequently \eqref{delta} is exactly $S(g)\le S(x)$, where
+\begin{equation}\label{S}
+ S(z)=\frac{z_0+\V_{[0,N]}(z)+z_N}{2}
+     =z_N+\sum_{k=1}^N (z_{k-1}-z_k)_+.
+\end{equation}
+Indeed $\V_{\mathbb Z}(G)=2S(g)-A-B$. The quantity $S(z)$ is the maximum of $\sum_i z_{p_i}-\sum_j z_{v_j}$ over all lists $p_1<v_1<\cdots<v_{m-1}<p_m$ in the window, including $m=1$. This follows by choosing independently the signs of the edge increments in \eqref{S}.
+
+\begin{thm}[Prefix criterion]\label{unit}
+For a given window length, \eqref{delta} holds for all constant extensions if and only if the following test succeeds for every such list and every choice $P_i\in\mathcal B_{p_i}$. There must exist $Q_j\in\operatorname{conv}\mathcal B_{v_j}$ with
+\begin{equation}\label{unitcuts}
+ 0\le \sigma[k]\le1\quad(1\le k\le N),\qquad
+ \sigma=\sum_i P_i-\sum_j Q_j.
+\end{equation}
+\end{thm}
+\begin{proof}
+The measure has mass one, hence $\langle\sigma,x\rangle=x_N+\sum_k\sigma[k](x_{k-1}-x_k)$. For a list attaining $S(g)$, choose maximizing $P_i$. Then $S(g)\le\langle\sigma,x\rangle\le S(x)$.
+
+Conversely, the possible prefix vectors form a compact convex set. If disjoint from $[0,1]^N$, strict separation gives a vector $d$ with $\sum_k d_k\sigma[k]>\sum_k(d_k)_+$ for every choice of the $Q_j$. Choose nonnegative $x$ with $x_{k-1}-x_k=d_k$ by adding a constant. Choosing maximizing measures at the valleys yields $S(g)\ge\langle\sigma,x\rangle>S(x)$, a contradiction.
+\end{proof}
+
+\newpage
+\section{A local form and two constructions}
+\begin{cor}[A test with no prescribed endpoints]\label{hull}
+Conjecture \eqref{delta} on $\mathbb Z$ is equivalent to the following statement. For every finite alternating list of integers and every choice of finite centered intervals at its peaks, let $[L,R]$ be the smallest interval containing all chosen intervals. Each valley must admit a convex combination of centered averages supported inside $[L,R]$ so that \eqref{unitcuts} holds at every integer cut. A failed test gives a counterexample with nonnegative integer heights supported in $[L,R]$.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{unit} on $[L-1,R+1]$, translating indices. The cuts before $L$ and after $R$ force zero negative mass outside $[L,R]$, excluding the limiting average as well. Thus a failed local test gives a separating sequence on the padded window, extended by constants. Its chosen alternating sum with the prescribed peak averages and maximal valley values exceeds $S(x)$ strictly. Set all values outside $[L,R]$ to zero. The peak averages are unchanged, the valley values can only decrease, and half the variation of the new input is at most the old $S(x)$ by the triangle inequality. The strict excess persists under sufficiently close rational approximation, since each maximal value is Lipschitz in the supremum norm. Scale to integers.
+
+Conversely take a nonnegative finitely supported input. Its maximal function is monotone on both exterior tails. On a window containing the support and one zero on either side, twice $S(g)$ equals its full variation. Choose an attaining list and finite maximizing radii, available since the averages tend to zero. Apply the local test on a larger interval containing all measures and the support. The summation formula in Theorem~\ref{unit} bounds $S(g)$ by half the input variation. Use Proposition~\ref{finite-support}.
+\end{proof}
+
+\smallhead{Which lists suffice for constant extensions?}
+For nonconstant $g$, choose peak and valley representatives as in Section 1. The outer peaks again admit radius zero. In the proof of Lemma~\ref{outer}, the additional sites beyond the left endpoint have value $x_0\le g_0$, and reflection handles the right. A strict peak is above the limiting average $c$. The deletion argument of Lemma~\ref{essential} gives $p-r<v_{i-1}$ and $p+r>v_i$ for a noncontact peak. Here a ball may extend beyond either endpoint. Constant $g$ gives $S(g)\le\max x\le S(x)$.
+
+\smallhead{Two constructions for any length.}
+One peak needs no valley measure. For $m\ge2$ satisfying \eqref{condition}, take just the local measures of Section 3 with $\tau=0$. The same algebra gives \eqref{unitcuts}. In detail, the mass bound is $(2d-2)/(2d-1)<1$. The prefix in \eqref{cut} becomes $1-A_k+B_k-\QQ_i[k]$ because there is no endpoint measure. For $p<k\le v$, $B_k\le\QQ_i[k]$ and $A_k,\QQ_i[k]\le1/2$. Reflect for the remaining cuts.
+
+The separated case of Section 4 also works, allowing the two exterior support limits to be $-\infty,+\infty$. Omit the endpoint masses from $\nu$. The internal prefixes increase by $1/2$ relative to Section 4. To the left of the first anchor the prefix is $-\mu_1[k]\in[0,1/2]$, and one reflects on the right. This covers two or three peaks, including arbitrary crossings of the outer centers.
+
+\newpage
+\section{A finite theorem with two arbitrary tails}
+\begin{thm}[Computer-assisted, integer line]\label{tails}
+Let $x=|f|$ be constant on each of the two rays outside an interval of at most twelve consecutive integers. The constants on the rays may differ, and all values inside the interval are arbitrary. Then \eqref{delta} holds.
+\end{thm}
+
+\begin{proof}
+Retain one site from each ray. The window has at most fourteen sites. For $n=2$ use the single-peak or constant case. Otherwise enumerate the $2^{n-1}$ edge signs in \eqref{S}. Set the incoming sign to $+1$ and the outgoing sign to $-1$, so each coefficient $(s_{i-1}-s_i)/2$ lies in $\{-1,0,1\}$. Positive and negative coefficients mark peaks and valleys. At each interior peak $p$ retain radius zero and all integers
+\[
+ \max(p-v_{i-1},v_i-p)<r<\max(p,N-p).
+\]
+The outer radii are zero. Section 12 proves sufficiency of these choices, and treats all lists with at most three peaks or satisfying \eqref{condition}.
+
+For every remaining list the program supplies at each valley two radius codes $u,v$ and a numerator $t$ between $0$ and $60$. Code $255$ represents $U_\infty$. The checker uses $(tU_u+(60-t)U_v)/60$ at that valley and verifies \eqref{unitcuts}. As in Theorem~\ref{unit}, it is enough that each list admit one successful choice. The checker adds point masses with repeated endpoint values, whereas the search computes cumulative counts. Both use exact integers. The common denominator is $60\,\mathrm{lcm}(2,1,3,\ldots,2n-3)\le200\,783\,583\,000$. Even fourteen times this bound fits in a signed 64-bit integer.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Window length & Remaining lists & Mixed radii & Unequal weights\\
+\midrule
+$3$--$10$ & $3\,671$ & $6$ & $0$\\
+$11$ & $15\,661$ & $28$ & $0$\\
+$12$ & $81\,986$ & $136$ & $0$\\
+$13$ & $416\,557$ & $528$ & $8$\\
+$14$ & $2\,271\,356$ & $2\,096$ & $42$\\
+\midrule
+Total & $2\,789\,231$ & $2\,794$ & $50$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns count lists in the generated stream, with the last column a subset of the preceding one. The command \texttt{./verify-line.sh 14} reproduces the computation using the two programs in \texttt{integer-line/}.
+\end{proof}
+
+\smallhead{An example with unequal tails.}
+Let $x$ have value $1$ to the left and $3$ to the right of the twelve-site string $(2,7,4,1,5,2,9,1,2,6,1,4)$. The variation of the input is $48$ including the two joins, so Theorem~\ref{tails} gives the upper bound $47$. Direct evaluation gives $A=2$, $B=3$ and $\V_{\mathbb Z}(G)=361/15$. See \texttt{integer-line/examples.py}. The theorem also allows irrational heights.
+
+\newpage
+\section{Combining local certificates}
+\begin{prop}[Joining at a contact peak]\label{join}
+In the local test of Corollary~\ref{hull}, suppose the chosen average at an internal peak $p$ is $\dd_p$. Suppose every earlier peak interval ends at or before $p$ and every later one starts at or after $p$. Split the list at $p$, including it in both pieces. If both pieces admit local certificates, so does the whole list.
+\end{prop}
+\begin{proof}
+The two signed measures $\sigma_L,\sigma_R$ have mass one, with supports in $(-\infty,p]$ and $[p,\infty)$ respectively. Use $\sigma=\sigma_L+\sigma_R-\dd_p$. The valley choices are the union of those on the two lists. For $k\le p$, $\sigma[k]=\sigma_L[k]$. For $k>p$, $\sigma[k]=\sigma_R[k]$.
+\end{proof}
+
+\smallhead{A consequence without a length bound.}
+Take an eventually constant input, with one window containing the transition and one site from each tail. Choose its peak intervals as in Section 12. Split repeatedly at peaks meeting Proposition~\ref{join}. It suffices for each final piece to satisfy any one of the following conditions.
+\begin{itemize}
+\item Its peak intervals fit inside twelve consecutive sites.
+\item The intervals miss their adjacent peak centers as in \eqref{condition}.
+\item It satisfies the separated hypotheses of Section 4 with no restrictions at the two exterior ends. This includes a piece of at most three peaks.
+\end{itemize}
+
+For the first case, pad the hull by a single site on each side and use Theorems~\ref{tails} and \ref{unit}, as in Corollary~\ref{hull}. For the other two cases use the constructions of Section 12, whose measures stay inside the hull. The split points are contacts. Thus all interior noncontact peaks still have both their flanking valleys in their own piece. Combining the measures gives \eqref{unitcuts} on the original line. If any mass falls beyond the window, move it to the nearest endpoint, which leaves every internal prefix unchanged. The required estimate follows from \eqref{S}.
+
+\smallhead{Scope and prior work.}
+The reductions leave a concrete open question. Can the prefix constraints always be met on a single unsplit list with many crossing intervals? The finite computations do not address lists of arbitrary size. The integer-line criterion and the path criterion also have different boundary behavior. A bound for the constant extension does not by itself give the sharp finite-path saving.
+
+For related work on signed cumulative coefficients and peak comparisons, see the preprint \cite{edge}. An online report \cite{online} describes separate computer checks for inputs supported on eight consecutive sites. We make no claim that the verified ranges are records.
+
+\newpage
+\section{Many overlapping intervals on a path}
+Here all the interior peak intervals can cover the same gap. We bound their combined contribution by sharing the value at each valley between the two adjacent peaks.
+
+\begin{thm}[A local path estimate]\label{pathgap}
+Let $0\le A<B\le N$, $D=B-A$. Suppose $x_j\le\eta$ for $A<j<B$ and $g_j\ge\eta$ for $A\le j\le B$. Then
+\begin{equation}\label{localpath}
+ \V_{[A,B]}(g)\le g_A+g_B-\frac{x_A+x_B}{D+1}.
+\end{equation}
+There is no condition on the data outside this interval.
+\end{thm}
+\begin{proof}
+Append a value larger than $\max g$ at each end of the list $g_A,\ldots,g_B$. Merge plateaus. Denote the valleys by $v_0,\ldots,v_k$, and the intervening peaks by $p_1,\ldots,p_k$, with heights $H_i$. Subtracting the two artificial jumps gives
+\[
+ \V_{[A,B]}(g)=g_A+g_B-2\left(\sum_{j=0}^k g_{v_j}-\sum_{i=1}^k H_i\right).
+\]
+At an interior peak $p$, $H>\eta$. Its maximizing ball misses $0,N$ by the prefix argument of Lemma~\ref{essential}. It contains both $A$ and $B$. Indeed, if it misses $A$, its leftmost two points lie strictly between $A$ and $B$. Deleting them raises the mean while moving the center to $p+1$, a contradiction. Reflect if it misses $B$.
+
+Put $L=A-1/2$, $R=B+1/2$, $W=R-L$. For a peak at $p$ with radius $r$ put $s=r+1/2\ge\max(p-L,R-p)$. At its left valley $y$ use radius $r+p-y$. The enlarged ball covers the old one and contains at most $2s+2(p-y)$ sites, even with clipping. Thus
+\[
+ \frac{R-p}{W}H
+ \le \frac{R-p}{W}\left(1+\frac{p-y}{s}\right)g_y
+ \le \frac{R-y}{W}g_y .
+\]
+At its right valley $z$ the corresponding bound is $(p-L)H/W\le(z-L)g_z/W$. Add these inequalities over the peaks. The two coefficients at each shared valley sum to one, leaving
+\[
+ \sum_{j=0}^k g_{v_j}-\sum_{i=1}^k H_i
+ \ge \frac{v_0-L}{W}g_{v_0}+\frac{R-v_k}{W}g_{v_k}
+ \ge \frac{x_A+x_B}{2W}.
+\]
+For the last step take balls reaching $A$ and $B$ respectively. This also works with a single valley and no interior peak.
+\end{proof}
+
+\smallhead{A geometric version.}
+The proof only needs that each interior maximizing interval can be chosen to cover both endpoints and to be untruncated. The hypothesis on $\eta$ is one way to guarantee this directly.
+
+\newpage
+\section{An input condition allowing oscillations}
+\begin{cor}[Arbitrary intervening values below a threshold]\label{highpath}
+Subtract $\min x$ and work with the resulting nonnegative input $X$. Let its maximum $H>0$ occur on at least two maximal constant runs. Assume $X$ is zero outside the span of these runs. Between each two successive runs let $A,B$ be their facing endpoints and put $D=B-A$. Suppose
+\begin{equation}\label{lowtest}
+ \max_{A<j<B}X_j\le\frac{2H}{2D-1},\qquad
+ \V_{[A,B]}(X)\ge 2H.
+\end{equation}
+Then $\V(g)\le(1-1/(n-1))\V(X)$. The second condition holds, in particular, when every gap contains a zero.
+\end{cor}
+\begin{proof}
+Work after subtraction, so that $g$ also shifts by the same constant. Each gap site can see both endpoints with radius at most $D-1$. Thus Theorem~\ref{pathgap} gives
+\[
+ \V_{[A,B]}(g)\le 2H\left(1-\frac1{D+1}\right)
+ \le\left(1-\frac1{D+1}\right)\V_{[A,B]}(X).
+\]
+This suffices unless $D=n-1$. In that exceptional case the gap fills the path. No interior peak can have an untruncated maximizing interval covering both endpoints while missing the path ends. Hence the only peaks are the endpoint contacts, and Theorem~\ref{geo} applies.
+
+On the high runs $g=H$. On the exterior zero segments $g$ is monotone, since an additional outer peak would have to be a contact by Lemma~\ref{outer}. If the first run starts at $a>0$, the ball $[0,a]$ at zero gives a variation cost at most $(1-1/(a+1))H$, and $a+1\le n-1$. Reflect for the last segment and sum.
+\end{proof}
+
+\smallhead{Example.}
+For any $k\ge1$, take $k+1$ unit spikes at $0,4,\ldots,4k$ and fill each intervening triple with $1/4,0,1/5$. The bound in \eqref{lowtest} is $2/7$, so the corollary applies. Positive runs of different heights share boundaries. The quantity $T$ in Section 5 equals $9k/20$, while $\V(X)=2k$. This family exceeds the small-$T$ threshold in Theorem~\ref{adjacent} for every $k$.
+
+\smallhead{A version with strictly positive gaps.}
+For $n\ge 2$ write $N=n-1$. When $D+1\le N$ in every gap, the same proof only requires
+\[
+ \V_{[A,B]}(X)\ge \frac{2H}{1-1/N}\left(1-\frac1{D+1}\right).
+\]
+For example, a gap with $D+1<N$ may be constant at a sufficiently small positive height. Neither the number of oscillations nor the number of high runs enters the estimate.
+
+\newpage
+\section{A quantitative local bound on the real line}
+For a bounded measurable function $0\le x\le H$ let $G(t)$ be the supremum of its means on $[t-r,t+r]$ over $r>0$. Use pointwise variation, the supremum of the sums of absolute increments over finite ordered samples. Bilz and Weigt \cite[Proposition 1.7]{BW} prove local bounds on each half of a zero interval. We give a whole-interval estimate allowing nonzero data and an explicit remainder.
+
+\begin{thm}[Local variation on a low interval]\label{realgap}
+Let $A<B$, $D=B-A$, and suppose
+\[
+ \mathop{\rm ess\,sup}_{(A,B)} x \le q\le\inf_{[A,B]} G,\qquad 0<q<H.
+\]
+Put $m=D^{-1}\int_A^B x$ and $\rho=(q-m)/(H-m)$. Then
+\begin{equation}\label{realineq}
+ \V_{[A,B]}(G)\le G(A)+G(B)-q\,F(\rho),\qquad
+ F(t)=\begin{cases}
+ t^2/(1-t),& 0\le t\le1/2,\\
+ 3t-1,& 1/2\le t\le1.
+ \end{cases}
+\end{equation}
+\end{thm}
+\begin{proof}
+Take any finite sample including $A,B$. Append two artificial high values as in Theorem~\ref{pathgap} and use the same valley and peak notation. At a sampled interior peak $p$, choose a centered interval whose average $h$ exceeds both flanking valley values and tends to $G(p)$. In particular $h>q$. This interval contains $[A,B]$. If it misses $A$, it must pass $B$ to have mean above $q$. Move the center to the right valley while keeping the right endpoint fixed. This deletes only values at most $q$ almost everywhere and produces a larger mean at that valley, a contradiction. Reflect for the other end. No attainment of the supremum is needed.
+
+Its radius $r$ satisfies $r\ge\max(p-A,B-p)$ and
+\[
+ 2rq\le 2rh\le Dm+(2r-D)H,\qquad D/(2r)\le 1-\rho .
+\]
+Use $t=(s-A)/D$ for a point $s$ of the interval and put $\psi(t)=(\rho-2(1-\rho)|t-1/2|)_+$. For $s\le p$,
+\[
+ 1-\frac{B-p}{r}\ge\max\{0,1-2(1-\rho)(1-t)\}\ge\psi(t).
+\]
+As on the path, enlarging to the left valley $y$ gives $h\le(1+(p-y)/r)G(y)$. Multiply by $(B-p)/D$, use the preceding bound and pass to the supremum to obtain
+\[
+ \frac{B-p}{D}G(p)
+ \le \frac{B-y}{D}G(y)-\frac qD\int_y^p \psi((s-A)/D)\,ds.
+\]
+Reflect at the right valley. Sum over all peaks. On the two unused end segments $[A,v_0]$ and $[v_k,B]$, the remaining valley terms pay for the same integrals because $\psi\le1$ and $G\ge q$. This includes $k=0$. Therefore
+\[
+ \sum_{j=0}^k G(v_j)-\sum_{i=1}^k G(p_i)
+ \ge q\int_0^1\psi(t)\,dt=q\,F(\rho)/2.
+\]
+The integral is a triangle area for $\rho\le1/2$ and a trapezoid integral on each half otherwise. Subtract the artificial jumps and take the supremum over samples.
+\end{proof}
+
+\newpage
+\section{Positive gaps on the real and integer lines}
+\begin{cor}[Plateaus with variable gaps]\label{positive}
+Suppose $x=|f|\in BV(\mathbb R)$ equals $H>0$ on finitely many ordered high intervals of positive length, with positive distances between successive intervals. Either outer interval may extend to infinity. On any remaining exterior ray let $x=0$. Take the values at the finite ends of the high intervals to be $H$. In each bounded gap $(A,B)$ of length $D$, choose lengths $u,v>0$ available in the neighboring high intervals. With $m$ the gap mean, set
+\[
+ q=\frac{H(u+v)+Dm}{2(D+\max(u,v))},\qquad \rho=(q-m)/(H-m).
+\]
+Assume $0\le x\le q$ in the gap, $m<H$, and in every gap
+\begin{equation}\label{mingap}
+ 2\inf_{(A,B)}x\le q\,F(\rho).
+\end{equation}
+Then with $a=x(-\infty)$, $b=x(+\infty)$,
+\[
+ \V_{\mathbb R}(G)\le\V_{\mathbb R}(x)-\tfrac12|a-b|.
+\]
+This holds also for integer data, with lengths counting sites.
+\end{cor}
+\begin{proof}
+At every point of $[A,B]$ a centered interval of radius $D+\max(u,v)$ covers the gap and both selected portions. Thus $G\ge q$. It equals $H$ in the interiors of the high intervals. Include the jumps at the two ends of the gap. Its contribution to the output variation is
+\[
+ H-G(A)+\V_{[A,B]}(G)+H-G(B)\le 2H-q\,F(\rho),
+\]
+which is at most the variation of the input between the two high intervals by \eqref{mingap}.
+
+On a left exterior zero ray the output is nondecreasing. A ball with positive mean can be moved toward the support keeping the right end fixed, deleting only zeros. Reflect on the right. The limits at infinity are $\max(a,(a+b)/2)$ and $\max(b,(a+b)/2)$ by the argument of Proposition~\ref{finite-support} with lengths replacing counts. The two exterior variation costs together are therefore smaller than the corresponding input costs by $|a-b|/2$. Infinite high intervals contribute zero on their exterior sides. Summing proves the claim.
+
+For integer data put $x_j$ on the cell $[j-1/2,j+1/2)$, choosing the high value at a shared high-low boundary. This preserves input variation. At cell centers the real maximal values equal the discrete ones by the half-integer radius argument in Section 5. Sampling can only decrease variation, and the tail limits of the input are unchanged.
+\end{proof}
+
+\smallhead{A uniform example.}
+If both neighboring plateaus have length at least $D$, any $BV$ profile in $[0,H/10]$ is allowed between them. Indeed, take $u=v=D$. With $t=m/H\le1/10$ one gets
+\[
+ q=H(2+t)/4,\quad \rho=\frac{2-3t}{4(1-t)}\in[17/36,1/2],\quad
+ qF(\rho)\ge \frac{289H}{1368}>\frac H5.
+\]
+This gives \eqref{mingap} even for strictly positive gaps with infinitely many oscillations. The threshold $H/10$ is sufficient. We do not claim it is optimal.
+
+\newpage
+\section*{Reproducing the results}
+The accompanying repository includes the proofs, the source of this document, two vector figures and the verification code. All verification programs use integer or exact rational arithmetic. The C++17 programs use only the standard library. Python 3.9 or later suffices for the mathematical examples and regression tests.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Command & Purpose\\
+\midrule
+\texttt{make check} & Run the smaller checks for both operators.\\
+\texttt{make full} & Reproduce the full counts and test reports.\\
+\texttt{./verify.sh 18} & Check all remaining path lists through order 18.\\
+\texttt{./verify-line.sh 14} & Check the two-tail windows through length 14.\\
+\texttt{python3 gaps.py} & Test the local bounds on explicit profiles.\\
+\texttt{make paper} & Rebuild this document in two pdf\LaTeX{} passes.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallhead{What the programs check.}
+The two search programs stream witnesses to separate checkers. A checker enumerates the required geometries and verifies every inequality on the cumulative sums. The reductions to those geometries are mathematical arguments in Sections 1--3, 7 and 10--13. The computational results depend on those arguments and on the correct operation of the checkers.
+
+The Python programs have a different role. They test the explicit constructions and evaluate examples. The real-line tests evaluate maximal averages of step functions at specified sample points by checking every radius at which an interval endpoint passes a step. The resulting variation sums are lower bounds for the full variation. Section 17 proves the bound for every finite sample without a grid restriction.
+
+\smallhead{Limits of the results.}
+The local argument uses either the geometry of the peak intervals or a bound on the input inside a gap. It leaves open the case where the input in the gap is high enough to produce peaks with short maximizing intervals alongside peaks with long ones. No computer check relies on an assumed solution of either unrestricted conjecture.
+
+\subsection*{References}
+\begingroup\small
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{9}
+\bibitem{GKM} C. Gonz\'alez-Riquelme, V. Kova\v c and J. Madrid.
+\emph{Sharp variational inequalities for the Hardy--Littlewood maximal operator on finite undirected graphs}. 2026. \href{https://arxiv.org/abs/2603.12462}{arXiv:2603.12462}, Conjecture 5.
+\bibitem{HKS} P. Hagelstein, D. Kosz and K. Stempak.
+\emph{Variation of the one-dimensional centered maximal operator on simple functions with gaps between pieces}. \href{https://arxiv.org/abs/2407.06734}{arXiv:2407.06734v3}, Lemmas 3.1--3.2.
+\bibitem{edge} S. Raghava.
+\emph{A conditional edge-flux reduction for the centered discrete Hardy--Littlewood maximal variation problem}. Preprint, May 2026. \href{https://doi.org/10.13140/RG.2.2.25326.57925}{doi:10.13140/RG.2.2.25326.57925}.
+\bibitem{online} The Clankers. \emph{Centered maximal variation: exact certificates through eight sites}. \href{https://www.reddit.com/r/LLMmathematics/comments/1v6me4a/}{Online report}, 2026. Its calculations are not used in our proofs.
+\bibitem{BW} C. Bilz and J. Weigt. \emph{The one-dimensional centred maximal function diminishes the variation of indicator functions}. \href{https://arxiv.org/abs/2107.12404}{arXiv:2107.12404}, Proposition 1.7.
+\end{thebibliography}
+\endgroup
+\end{document}

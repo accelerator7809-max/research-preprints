@@ -1,0 +1,14 @@
+n= 3         1 configurations   PASS
+n= 4         4 configurations   PASS
+n= 5        12 configurations   PASS
+n= 6        32 configurations   PASS
+n= 7        85 configurations   PASS
+n= 8       220 configurations   PASS
+n= 9       574 configurations   PASS
+n=10      1492 configurations   PASS
+n=11      3891 configurations   PASS
+n=12     10146 configurations   PASS
+n=13     26510 configurations   PASS
+n=14     69254 configurations   PASS
+Exhaustive total: 112221
+Seeded larger configurations: 2000   PASS

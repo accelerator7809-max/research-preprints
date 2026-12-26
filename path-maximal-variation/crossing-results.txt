@@ -1,0 +1,2 @@
+Local configurations (B < 24, radius <= 24): 151184   PASS
+Seeded larger configurations: 2000   PASS

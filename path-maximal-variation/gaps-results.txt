@@ -1,0 +1,4 @@
+Admissible intervals in ternary inputs of lengths 2 to 9: 430424   PASS
+Repeated four-site pattern with 2 to 21 high runs: PASS
+Sampled local bounds with short step profiles: 477   PASS
+Seeded positive gaps with equal high plateaus and arbitrary outer ray types: 2000   PASS

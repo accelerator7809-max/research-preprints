@@ -1,0 +1,5 @@
+Signed inputs through length 8: 87376   PASS
+Seeded inputs of lengths 7 to 80: 4000   PASS
+Inputs with a noncontact peak: 2195
+Stability checks with strictly positive deficit: 2002
+Sharp stability example for lengths 3 to 100: PASS
