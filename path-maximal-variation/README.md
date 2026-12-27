@@ -2,6 +2,8 @@
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Path checks](finite/results.tsv) · [Integer-line checks](integer-line/results.tsv)
 
+**Correction to pages 1 and 12.** For a unit point mass at vertex zero, the smallest centered ball at vertex $i$ reaching zero is $[0,\min(2i,n-1)]$. Its size is $\min(2i+1,n)$. The two formulas now use this denominator, including the version with a constant background in Section 9. The output still decreases from $1$ to $1/n$ for the unit point mass, so the sharpness and equality statements are unchanged.
+
 This repository studies two sharp variation conjectures for the centered Hardy–Littlewood maximal operator.
 
 - **Finite paths.** For [Conjecture 5 of González-Riquelme, Kovač and Madrid](https://arxiv.org/pdf/2603.12462#page=4), we give proofs for several infinite families, estimates for arbitrary inputs, a stability result and a computer-assisted verification for all real inputs through length 18.

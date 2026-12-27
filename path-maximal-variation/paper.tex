@@ -60,7 +60,7 @@ Truncated averages use the actual number of vertices in the interval. Conjecture
 \begin{equation}\label{goal}
  \V(g)\le (1-1/n)\V(f).
 \end{equation}
-The point mass at $0$ gives $g_i=1/(i+1)$ and shows sharpness. We prove our bounds with $\V(x)\le\V(f)$ on the right. The authors of \cite{GKM} explain the connection between uniform contraction on paths and the centered variation problem on the line.
+The point mass at $0$ gives $g_i=1/\min(2i+1,n)$ and shows sharpness. We prove our bounds with $\V(x)\le\V(f)$ on the right. The authors of \cite{GKM} explain the connection between uniform contraction on paths and the centered variation problem on the line.
 
 \subsection*{Guide to the results}
 \begin{itemize}
@@ -420,7 +420,7 @@ For a nonconstant input with a single output peak, or in any of the classes of C
 \[
         f=(H,b,\ldots,b),\qquad H>b\ge0,
 \]
-up to reflection and a global sign. Indeed, at $\Delta=0$ the stability argument gives $\V(f-q)=0$. Since $f_0=q_0$, this forces $f=q$ at every vertex. For a single peak the same proof applies without any other hypothesis. Conversely, the displayed inputs give $g_i=b+(H-b)/(i+1)$.
+up to reflection and a global sign. Indeed, at $\Delta=0$ the stability argument gives $\V(f-q)=0$. Since $f_0=q_0$, this forces $f=q$ at every vertex. For a single peak the same proof applies without any other hypothesis. Conversely, the displayed inputs give $g_i=b+(H-b)/\min(2i+1,n)$.
 
 \smallhead{Sharpness of the stability constant.}
 For $n\ge3$ take $f=(1,\varepsilon,0,\ldots,0)$ with $0<\varepsilon\le1/((n-1)(n+2))$, so the condition on $T$ holds. For fixed radius, both endpoints of the truncated ball move weakly to the right as its center increases. Averages of this nonincreasing input are therefore nonincreasing, and so is their maximum. The endpoint values are $1$ and $(1+\varepsilon)/n$. Hence $\Delta=\varepsilon/n<1/(n(n-1))$ while $\V(f-q)=2\varepsilon$. The factor $2n$ in Corollary~\ref{stab} is optimal for the stated choice of $q$.
