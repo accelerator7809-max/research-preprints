@@ -1,0 +1,1025 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+
+\usepackage{microtype,graphicx,booktabs,array,xcolor,fancyhdr,enumitem,titlesec}
+\definecolor{ink}{HTML}{16334E}
+\definecolor{sea}{HTML}{066E67}
+\definecolor{quiet}{HTML}{466277}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={Sharp peak counts for centered maximal averages}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Sharp peak counts for centered maximal averages}
+\fancyhead[R]{\sffamily\footnotesize\color{sea}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Working draft \enspace / \enspace Harmonic analysis}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\newtheoremstyle{plainnote}{6pt}{6pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{plainnote}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\setlist{leftmargin=1.55em,topsep=4pt,parsep=1pt,itemsep=3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\dd}{\delta}
+\newcommand{\ii}{\mathbf{1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\QQ}{\mathsf{Q}}
+\newcommand{\smallhead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\captionline}[1]{{\small\sffamily\color{quiet}#1\par}}
+\newcommand{\blank}{\par\vspace{2pt}}
+\raggedbottom
+\begin{document}
+
+\thispagestyle{plain}
+{\color{sea}\sffamily\bfseries\small HARMONIC ANALYSIS \quad / \quad WORKING DRAFT\par}
+\vspace{7pt}
+{\LARGE\sffamily\bfseries\color{ink}Sharp peak counts for centered maximal averages\par}
+\vspace{7pt}
+{\color{sea}\hrule height 1pt}
+\vspace{9pt}
+\smallhead{Abstract.} If $|f|$ has $k$ peaks, its centered maximal function has at most $k(k+1)/2$ peaks. We prove sharpness on finite paths, the integer line and the real line. The proof assigns each noncontact peak to a pair of input peaks by using two different superlevel sets. For $|f|$ with at most two interior peaks we prove the conjectured variation bound on paths and a strengthened inequality on both lines. We also give a dual transport formula, a rank obstruction to failure, and a variation estimate for arbitrarily interlaced short and long intervals.
+
+\section{Counting peaks}
+For an ordered set $E$, let $\mathcal P_E(x)$ be the largest $k\ge1$ for which some $t_1<\cdots<t_{2k-1}$ in $E$ satisfy
+\begin{equation}\label{alt}
+               x(t_1)>x(t_2)<x(t_3)>\cdots<x(t_{2k-1}).
+\end{equation}
+For $k=1$ the pattern is just a single site. Use infinity if there is no finite bound. A constant function counts as one peak. On a finite path this counts maximal constant plateaus higher than their neighbors, including boundary peaks. Indeed the successive peaks and valleys give \eqref{alt}. Conversely, the sites with even subscripts in \eqref{alt} separate the path into pieces whose maxima yield distinct peaks.
+
+Let $P_n=\{0,\ldots,N\}$ with $N=n-1$, $n\ge3$. For a real input $f$ set $x=|f|$. Write $U(i,r)$ for uniform probability on $[i-r,i+r]\cap P_n$, and put
+\[
+ g_i=Mf(i)=\max_{0\le r\le N}\langle U(i,r),x\rangle,\qquad
+ \langle\mu,x\rangle=\sum_j\mu(j)x_j,\qquad \V(f)=\sum_{j=1}^N|f_j-f_{j-1}|.
+\]
+Radii are integral. On $\mathbb Z$ and $\mathbb R$ use the full centered maximal operators $M_E$ of Section~\ref{integer}. On the path write $M_E=M$.
+
+\begin{thm}[Sharp peak count]\label{count}
+Let $E=P_n,\mathbb Z$ or $\mathbb R$. On the lines assume $f$ has bounded variation. For every positive integer $k$,
+\[
+             \mathcal P_E(|f|)\le k
+       \quad\Longrightarrow\quad
+             \mathcal P_E(M_E f)\le \frac{k(k+1)}{2}.
+\]
+For every $k$ equality is attained on a sufficiently long finite path and on each of the two lines.
+\end{thm}
+
+An interior peak on a path is a peak plateau disjoint from the endpoints. On the lines we count interior peaks by the alternating patterns of Section~\ref{integer}. A contact is a site of an output peak where $x=g$. A valley is a chosen minimum between successive peaks. An attaining radius realizes the maximal average at the chosen site. Theorem~\ref{pairing} proves the counting argument on paths. Sections~\ref{sharp} and~\ref{midpoints} prove the transfer and sharpness.
+
+\smallhead{Status.} This AI-assisted research draft has not undergone peer review. No priority claim is made. The variation problem for general inputs remains unresolved here.
+
+\newpage
+\section{Variation estimates and scope}\label{overview}
+Conjecture 5 of Gonz\'alez-Riquelme, Kova\v c and Madrid \cite{GKM} asks whether $\V(g)\le (1-1/n)\V(f)$ on every finite path. For $\delta_0$, the smallest ball at $i$ reaching zero is $[0,\min(2i,N)]$, so $g_i=1/\min(2i+1,n)$. It decreases weakly from one to $1/n$, giving sharpness. When there are at least two output peaks, our estimates below give the stronger bound
+\begin{equation}\label{goal}
+             \V(g)\le \left(1-\frac1N\right)\V(x).
+\end{equation}
+This stronger bound is asserted only for the stated classes. The reverse triangle inequality gives $\V(x)\le\V(f)$.
+
+\subsection*{Results independent of radius}
+\begin{itemize}
+\item Theorem~\ref{input} proves the conjectured inequality when $x$ has at most two interior peaks. Either or both endpoints can also be peaks. This covers every input for which $x$ changes on at most five edges. Theorem~\ref{stabilitythm} gives a sharp local stability bound.
+\item Theorem~\ref{line} proves the estimate with the additional subtraction $\tfrac12|x(+\infty)-x(-\infty)|$ on both lines under the same interior peak condition. This is the form proposed in \cite{HKS}.
+\item Theorem~\ref{exact} expresses the sharp constant as twice a minimum congestion maximized over alternating lists and choices of peak averages. If the conjectured bound fails, Corollary~\ref{obstruction} forces a worst input with at least six jumps and at least five independent ties of averages.
+\end{itemize}
+
+\subsection*{A range of radii with unbounded peak count}
+\begin{thm}[Two scales in any order]\label{main}
+Suppose $g$ has at least two peaks. Choose contacts $L<R$ on its first and last peaks, put $D=R-L$, and choose the valleys. Fix integers $h\ge1$ and $2\le t\le2h$. Each intervening peak must admit a site $p$ with an attaining radius $r$ of one of the following types.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A short interval has $h+1\le r\le 3h+1$. If $a,b$ are the distances from $p$ to the preceding and following valleys, then
+\[
+                       h\le a,b\le r-t+1.
+\]
+\item A long interval has $r\ge (6h+3)D/t$.
+\end{enumerate}
+If at least one long interval occurs, then \eqref{goal} holds.
+There is no bound on the number of peaks or on how often the types alternate.
+\end{thm}
+For $h=1$, noncontact peaks with radii $2,3,4$ may be mixed freely with radii at least $9D/2$. For arbitrary $h$ the choice $t=2h$ reduces the long threshold to $(3+3/(2h))D$ under the displayed valley condition.
+
+
+The two-scale argument starts in Section~\ref{kernel}. Corollary~\ref{var} allows unequal short scales under an order assumption. Proposition~\ref{family} constructs examples with arbitrarily many peaks and both ranges of radii tending to infinity.
+
+\newpage
+\section{An exact transport formulation}\label{dual}
+For a signed measure $\mu$ set $\mu[k]=\sum_{j<k}\mu(j)$ and $\mu^+[k]=\sum_{j\ge k}\mu(j)$. If $\mu$ has mass zero, then
+\begin{equation}\label{parts}
+ \langle\mu,x\rangle=\sum_{k=1}^N\mu[k](x_{k-1}-x_k).
+\end{equation}
+The net flow across the edge from $k-1$ to $k$ with supply $\mu$ is necessarily $\mu[k]$. Conversely these edge values have divergence $\mu$. Thus the smallest possible maximum absolute edge flow is $\max_k|\mu[k]|$.
+
+Let $\mathcal B_v$ be the convex hull of all ball probabilities at $v$. A schedule consists of any list
+\[
+       0\le p_1<v_1<p_2<\cdots<v_{m-1}<p_m\le N,\qquad m\ge1,
+\]
+and arbitrary ball probabilities $P_i$ at $p_i$. Define
+\[
+ \mathcal Q=\tfrac12\mathcal B_0+\tfrac12\mathcal B_N+
+                   \sum_{i<m}\mathcal B_{v_i},\qquad
+ \rho=\min_{Q\in\mathcal Q}\max_{1\le k\le N}
+                 \left|\left(\sum_iP_i-Q\right)[k]\right| .
+\]
+Sums of sets here mean that the measures may be chosen independently and then added.
+
+\begin{thm}[Congestion and separation]\label{exact}
+The best constant $C_n$ in $\V(Mf)\le C_n\V(f)$ equals $2\max\rho$, with the maximum over all schedules. Equivalently, $C_n\le c$ holds if and only if for every schedule the prefix vectors obtained as $Q$ runs over $\mathcal Q$ intersect the closed cube $[-c/2,c/2]^N$.
+\end{thm}
+\begin{proof}
+For any real sequence $g$ we have
+\begin{equation}\label{turn}
+  \sum_i g_{p_i}-\sum_{i<m}g_{v_i}-\tfrac12(g_0+g_N)\le \tfrac12\V(g).
+\end{equation}
+Indeed twice the left side is the sum of the signed increments from the endpoints and valleys up to the adjacent peaks. Using all actual peaks and valleys gives equality by monotonicity between successive turns. A constant sequence also gives equality.
+
+Choose attaining $P_i$ on actual peaks of $g=Mf$. For every $Q\in\mathcal Q$, its pairing with $x$ is bounded by the sum of the subtracted terms of \eqref{turn}. Minimizing congestion in \eqref{parts} gives $\V(g)/2\le \rho\,\V(x)\le\rho\,\V(f)$.
+
+Conversely, fix a schedule and suppose $\rho>0$. The compact convex set of prefix vectors of $\sum_iP_i-Q$ misses the open cube $(-\rho,\rho)^N$. A separating hyperplane gives a vector $d$ with $\sum_k|d_k|=1$ such that every vector in this set pairs with $d$ to at least $\rho$, the supremum on the cube. Choose $x\ge0$ with $x_{k-1}-x_k=d_k$ by adding a constant. At each subtracted site use an attaining average. Equation~\eqref{parts} and \eqref{turn} give $\V(Mx)/2\ge\rho$ even if the prescribed peaks do not attain their maxima. The case $\rho=0$ needs no lower bound.
+\end{proof}
+
+Theorem~\ref{exact} is a finite-path version of a dual approach to variation. For related Abel-summation methods on the integer line see \cite{Rag}. The endpoint measures here carry half a unit each.
+
+\newpage
+\section{A restriction on possible extremizers}\label{ties}
+The same convex formulation places a rank condition on a worst input. Let a \emph{jump} be an edge across which the input changes. For an input $x$, let $\mathcal A_v(x)$ consist of the ball probabilities at $v$ attaining $Mx(v)$.
+
+\begin{prop}[Rank of ties]\label{rank}
+There is a nonnegative extremizer $x$ with $\V(x)=1$ and a schedule realizing $C_n/2$ with the following property. If $J$ is the jump set of $x$, the vectors
+\begin{equation}\label{tiespan}
+  \big((U-U')[k]\big)_{k\in J},
+  \quad U,U'\in\mathcal A_v(x),\quad v\in\{0,N,v_1,\ldots,v_{m-1}\}
+\end{equation}
+span a space of dimension exactly $|J|-1$. The schedule attains equality in \eqref{turn}, so redundant turns on flat pieces are allowed.
+\end{prop}
+\begin{proof}
+Fix a maximizing schedule from Theorem~\ref{exact}. For each choice of one ball at every subtracted site, denote the resulting prefix vector by $a$. The finite family of these vectors suffices for linear optimization over the convex set. The proof of Theorem~\ref{exact} gives
+\[
+ \max_{\|d\|_1\le1}\ \min_a a\cdot d=\rho=C_n/2>0.
+\]
+Choose a closed orthant containing an optimizer. Within it take an extreme point of the nonempty compact set $\|d\|_1\le1$, $a\cdot d\ge\rho$ for every $a$. Necessarily $\|d\|_1=1$. Choose $x$ from its differences as in Theorem~\ref{exact}.
+
+On the coordinates $J$ every active row has dot product $\rho$ with $d$, so their differences have rank at most $|J|-1$. If their rank were smaller, there would be a nonzero direction on $J$ annihilating all differences and the linear form giving the norm in this orthant. All active rows have the same derivative along this direction. A nonzero derivative would allow an improvement in one direction by a sufficiently small step, since the inactive family is finite. A zero derivative allows steps in both directions, contradicting extremality.
+
+A row is active precisely when each of its subtracted balls attains the maximum at its own site. Row differences therefore span exactly \eqref{tiespan}, since one ball at a time can be changed and the endpoint coefficients are nonzero. The lower bound of Theorem~\ref{exact} must be an equality throughout.
+\end{proof}
+
+\smallhead{Interpretation.}
+If there are $q$ jumps, this extremizer requires $q-1$ independent equalities among maximizing averages at subtracted sites. Identical balls with several radius labels give zero vectors and do not count. The result concerns a choice of extremizer. An arbitrary input that violates a proposed inequality need not have this many ties.
+
+We next study connected components of superlevel sets of the input. They limit the number of output peaks and yield a lower bound on the jump count in a possible counterexample.
+
+\newpage
+\section{Peak geometry and superlevel components}
+For the rest of the proof we use actual peaks of $g$ and actual valleys. We record the geometric facts that this entails.
+
+\begin{lem}\label{geo}
+The first and last peaks of a nonconstant output have contacts. Every attaining ball at an intervening peak misses both path endpoints. At a peak without a contact each such ball contains the neighboring valleys strictly in its interior.
+\end{lem}
+\begin{proof}
+Let $p$ be the right end of the first peak of height $H$. If $p<N$ and a positive radius attains $H$, move to $p+1$ and shrink by one. This deletes at most two sites, all at or to the left of $p$, with $x_i\le g_i\le H$. The new average is at least $H$, a contradiction. If $p=N$, the plateau contains a global maximum of $x$ since $\max g=\max x$. Reflect for the last peak.
+
+A ball at an intervening peak reaching zero is either the entire path or a prefix ending at a site at least twice the center. The preceding valley can use the same prefix. This contradicts its lower value, and reflection excludes the other endpoint.
+
+In the absence of a contact, every input value between the two flanking valleys, inclusive, is strictly below the peak height. Indeed equality would require the site to be on the peak plateau. If the ball started at or after the left valley, moving one step right and shrinking by one would delete two values strictly below its average, raising the average above the peak. Reflect to finish.
+\end{proof}
+
+\begin{thm}[Counting noncontact peaks]\label{pairing}
+Let $s$ be the number of peak plateaus of $x$ that meet neither path endpoint. The noncontact peaks of $g$ admit an injection into the pairs of distinct interior peaks of $x$. In particular there are at most $\binom{s}{2}$ noncontact peaks, with no restriction on the attaining radii.
+\end{thm}
+
+\begin{proof}
+For each noncontact peak of height $H$, choose its \emph{rightmost} site $p$ and an attaining ball $[l,h]$. Put $u_i=x_i-H$. Write $u(I)$ for its sum on a set $I$, intersecting all intervals with the path. Lemma~\ref{geo} gives $l>0$, $h<N$, and radius at least two. At $p+1$ and $p-1$, shrink or enlarge the radius by one to obtain
+\begin{equation}\label{shells}
+ \begin{array}{ll}
+  u([l,l+1])>0,& u([l-2,l-1])\le0,\\
+  u([h-1,h])\ge0,&u([h+1,h+2])<0 .
+ \end{array}
+\end{equation}
+Indeed $u([l,h])=0$, $g_{p+1}<H$ and $g_{p-1}\le H$. An exterior pair may consist of a single site. Both strict inequalities are on moves to the right.
+
+Choose $i\in[l,l+1]$ with $x_i>H$ and $j\in[h-1,h]$ with $x_j\ge H$. The component of $\{x>H\}$ containing $i$ misses both endpoints. It is bounded on the left by the first exterior comparison and on the right by $x_p<H$. Similarly the component of $\{x\ge H\}$ containing $j$ is bounded by $p$ and the right exterior comparison. Each component contains an interior peak of $x$, for instance a plateau of its largest value. Assign one from each, in left-to-right order.
+
+The difference between the two thresholds matters. On the left we use a strict superlevel set and on the right a weak one. The respective exterior comparisons exclude crossing those components even when some input entries equal $H$.
+
+\newpage
+\section{Why a pair cannot be used twice}
+Suppose a second peak with height $H'\ge H$, represented in the same way by $[l',h']$, has the same assigned pair. Use $i',j'$ for its two marked sites. For each assigned peak the two components intersect on its plateau. Since $H'\ge H$, the component used at $H'$ is contained in the corresponding component at $H$. Thus every site between $i,i'$ has $u>0$, and every site between $j,j'$ has $u\ge0$.
+
+By \eqref{shells}, at least one available site of $[l-2,l-1]$ has $u\le0$. Hence $i'\ge l-1$, so $l'\ge l-2$. By the strict right exterior bound $j'\le h+1$, so $h'\le h+2$. We also have $l'\le i'<p<j'\le h'$. We will move the endpoints of $[l',h']$ separately in steps of two. Each move preserves odd length, changes the center by one and never decreases the sum of $u$ on the interval.
+
+\smallhead{Left endpoint.}
+If $l'=l-2$, remove $[l-2,l-1]$ by \eqref{shells}. If $l'\ge l+2$, decrease the endpoint by two repeatedly until it is $l$ or $l+1$. The pairs added have nonnegative sum. In fact a pair beginning at $l$ is covered by \eqref{shells}, and all other added sites lie between $i$ and $i'$. In the remaining cases leave the endpoint fixed. The new left endpoint differs from $l$ by at most one.
+
+\smallhead{Right endpoint.}
+If $h'=h+2$, remove the exterior pair. If $h'\le h-2$, increase the endpoint by two repeatedly until it is $h$ or $h-1$. The pair ending at $h$ is covered by \eqref{shells}, and all other added sites lie between $j'$ and $j$. Otherwise leave it fixed. Throughout, all intervals contain $p$ and stay inside the path.
+
+The initial excess is $(h'-l'+1)(H'-H)\ge0$. At the final center, which is within one step of $p$, the maximal function is at most $H$. Thus a positive initial excess is impossible. If $H'=H$, every center visited has maximal value at least $H$. The visited centers, together with $p$, connect the two peak plateaus by steps of at most one, contradicting the strictly lower valley between them.
+\end{proof}
+
+\begin{cor}\label{few}
+If $x$ has at most two peaks in total, or at most one interior peak, then $g$ has at most three peaks. The same conclusion holds when $x$ has at most four jumps.
+\end{cor}
+\begin{proof}
+A contact peak contains an entire peak plateau of $x$. Indeed the constant input run through the contact cannot leave the output peak without forcing a neighboring output value at least as high. The input runs immediately adjacent to that constant run must be lower, since an input value above the peak height would also force a higher output. Distinct contact peaks give distinct input peaks. For a nonconstant $x$ there are at most two boundary peaks. Thus Theorem~\ref{pairing} gives the first assertion.
+
+With four or fewer jumps, two interior peaks require all four jumps, two per peak. In that case there can be no boundary peak, as the signs of the jumps must be $+,-,+,-$. The other cases have at most one interior peak. Constant inputs are immediate.
+\end{proof}
+
+\newpage
+\section{A common contribution at the endpoints}\label{base}
+For the transport estimates below, suppose there are at least two peaks. Choose contacts $L,R$ on the first and last peaks and use $\delta_L,\delta_R$ at the outer peaks. We may reverse the path at any stage. Set $\tau=1/N$, $C=(1-\tau)/2$. A measure of mass $m$ at a site $v$ means an element of $m\mathcal B_v$. We must use mass one at each valley and half a unit at each endpoint.
+
+\begin{lem}\label{baselem}
+Assign a total of $\tau D$ to the valleys in any shares $t_v\ge0$ summing to $\tau D$. Use each share on the smallest ball at $v$ covering $[L,R]$. There are measures of mass $1/2$ at each path endpoint such that the total $Q_*$ satisfies
+\begin{align}
+ Q_*[k]&= C+\tau(k-L) && (L<k\le R),\label{baseeq}\\
+ Q_*[k]&\le C &&(1\le k\le L), \qquad
+ Q_*^+[k]\le C\quad(R<k\le N).\nonumber
+\end{align}
+\end{lem}
+\begin{proof}
+Write the covering balls as $[L-l_v,R+e_v]$. Put
+\[
+ S=D+1,\quad d_v=t_v/(S+l_v+e_v),\quad
+ u=\sum_v l_v d_v,\quad w=\sum_v e_v d_v.
+\]
+At the endpoints use densities $\lambda_0=(u+\tau/2)/S$ on $[0,R]$ and $\lambda_N=(w+\tau/2)/S$ on $[L,N]$, placing the unused part of each half at its endpoint. Since $l_v,e_v\le D-2$,
+\[
+ 2(R+1)\lambda_0\le \frac{R+1}{N}
+ \left(1-\frac{3D}{(D+1)(2D-1)}\right)
+ \le \frac{N+1}{N}\left(1-\frac1{N+1}\right)=1 .
+\]
+Reflect for the other budget. At cuts $L\le k\le R+1$ within $1,\ldots,N$, we have
+\[
+ Q_*[k]=\tfrac12-S\lambda_0+u+(k-L)
+                 \left(\lambda_0+\lambda_N+\sum_v d_v\right)
+            =C+\tau(k-L)
+\]
+since $S\sum_v d_v+u+w=\tau D$. Monotonicity and the total mass $1+\tau D$ give the exterior bounds.
+\end{proof}
+
+Let $M$ be the remaining valley measures minus the intervening peak probabilities. Its mass is $1-\tau D$. The net supply in Theorem~\ref{exact} is $\nu=\delta_L+\delta_R-Q_*-M$. It suffices that
+\begin{equation}\label{target}
+\begin{aligned}
+ &M[k]=0 &&(k\le L),\\
+ &0\le M[k]\le1-\tau D &&(L<k\le R),\\
+ &-C\le M^+[k]\le0 &&(k>R).
+\end{aligned}
+\end{equation}
+Indeed, on the middle range $\nu[k]=C-\tau(k-L-1)-M[k]$ lies in $[-C,C]$. On the right the two suffix terms of $Q_*$ and $M$ have opposite signs and magnitudes at most $C$. The left side is immediate. This gives \eqref{goal} via \eqref{parts} and \eqref{turn}.
+
+\newpage
+\section{Variation for at most three output peaks}\label{three}
+We include the transport argument needed to turn Corollary~\ref{few} into a variation bound. It develops the two-valley construction of \cite[Section 4]{paths}. All estimates below are proved directly.
+
+\begin{prop}\label{small}
+If $g$ has at most three peaks, then $\V(g)\le(1-1/n)\V(x)$. The stronger bound \eqref{goal} holds for two or three peaks.
+\end{prop}
+\begin{proof}
+A constant output is immediate. With one peak of height $H$ and contact $p$, put $b_0=\min_{[0,p]} x$, $b_N=\min_{[p,N]}x$. Using those intervals at the path endpoints gives
+\[
+ \V(g)=2H-g_0-g_N\le(1-1/n)(2H-b_0-b_N)\le(1-1/n)\V(x).
+\]
+
+If all peaks are contacts and there are at least two, place point masses at the contact sites. In each successive gap $[A,B]$ with valley $v$, send $\tau(B-A)$ to Lemma~\ref{baselem} and keep the rest at $v$. At $A<k\le B$, subtracting the full retained weights in earlier gaps gives
+\[
+ \nu[k]=C-\tau(k-A-1)-(1-\tau(B-A))\ii_{\{v<k\}}\in[-C,C].
+\]
+Only $Q_*$ contributes on the exterior, so \eqref{goal} follows.
+
+\smallhead{A single noncontact peak.}
+Write $L<y<p<z<R$, use its attaining interval $[l,h]=[p-r,p+r]$ and put $P=U(p,r)$, $w=2r+1$, $a=p-y$, $b=z-p$, $\theta=\tau D$. We have $a,b<r$. For $d>0$ define $c_d(t)=(t-2d)_+/t$ when $t>0$, and zero otherwise. Take
+\[
+ c=c_b(L-l),\quad d=c_a(h-R),\qquad u=\frac{1-c}{1-cd},\quad v=\frac{1-d}{1-cd}.
+\]
+Then $0\le u,v\le1$, $u+cv=du+v=1$. With $\alpha=u(w-2a)/w$, $\gamma=v(w-2b)/w$ put
+\[
+ \mu=\alpha U(y,r-a)+(1-\alpha)\delta_y+
+        \gamma U(z,r-b)+(1-\gamma)\delta_z-P .
+\]
+It has mass one and satisfies
+\begin{equation}\label{mu}
+ -C\le\mu[k]\le0\ (k\le L),\quad
+ 0\le\mu[k]\le1\ (L<k\le R),\quad -C\le\mu^+[k]\le0\ (k>R).
+\end{equation}
+Indeed, for $k\le y$, $t=(k-l)_+$, we have $w\mu[k]=(u-1)t+v(t-2b)_+=vt(c_b(t)-c)$. Monotonicity gives the sign and $t/w\le r/w\le C$. Reflect for $k>z$. For $y<k\le z$ the first valley probability alone has suffix $u(h-2a+1-k)_+/w\le P^+[k]$. Thus $\mu[k]\ge0$ and reflection gives $\mu^+[k]\ge0$.
+
+\newpage
+\section{Supplying the covering averages}
+For a remaining signed valley measure $M$ of mass $1-\theta$, the exact condition for $|\nu[k]|\le C$ on $L<k\le R$ is
+\begin{equation}\label{inner}
+               -\tau(k-L-1)\le M[k]\le1-\tau(k-L)
+\end{equation}
+by \eqref{baseeq}. On either exterior it suffices that its corresponding prefix or suffix lie in $[-C,0]$.
+
+\smallhead{At least one contact is missed.}
+Put
+\[
+ T_y=\frac{w-2a}{w}U(y,r-a)+\frac{2a}{w}\delta_y-P,\qquad
+ T_z=\frac{w-2b}{w}U(z,r-b)+\frac{2b}{w}\delta_z-P.
+\]
+The first moves the last $2a$ uniform sites to $y$ and has nonnegative prefixes. The second moves the first $2b$ sites to $z$ and has nonpositive prefixes. If $h<R$, $T_y$ is supported on $[L,R]$ and
+\[
+ T_y[k]\le\frac{R-k}{R-l}\qquad(L<k\le R).
+\]
+Indeed this is immediate outside $y<k\le h$. Inside, the remaining fraction $(h+1-k)/w$ only increases on extending the right endpoint to $R-1$. Similarly, if $l>L$, $T_z$ is supported on $[L,R]$ and $-T_z[k]\le(k-L-1)/(h-L)$.
+
+Use $T=\lambda T_y+(1-\lambda)T_z$. Take $\lambda=1$ if $l\le L$, $\lambda=0$ if $h\ge R$, and $\lambda=(R-l)/(D+h-l)$ if both contacts are missed. These choices give
+\[
+             -(k-L-1)/D\le T[k]\le(R-k)/D .
+\]
+Thus $M=(1-\theta)\mu+\theta T$ satisfies \eqref{inner} and the exterior conditions. Supply $\theta\lambda$ at $z$ and $\theta(1-\lambda)$ at $y$ to Lemma~\ref{baselem}. Each valley now has unit weight, and the peak is subtracted exactly once.
+
+\smallhead{Both contacts are reached.}
+Use $M=(1-\theta)\mu$ and supply $\theta W$ instead of the covering balls, where
+\[
+                   W=U(y,r+a)+U(z,r+b)-P .
+\]
+The enlarged balls contain $[l,h]$, each has length below $2w$, and their combined density there exceeds $1/w$. Hence $W$ is a probability constant on $[L,R]$. Its left exterior mass is at most that of the first ball, since the second extends $P$ only to the right. That fraction is at most $1/2-3/(2n)$, since the first ball has at least as many sites to the right of $y$ as to its left, and $y\ge L+1$. Reflect for the other exterior.
+
+The proof of Lemma~\ref{baselem} now applies with $u,w$ there the exterior masses of $\theta W$. Indeed $2(R+1)\lambda_0\le(n/N)(1-3D/(n(D+1)))\le1$, and likewise on the right. This gives \eqref{baseeq}, and \eqref{mu} gives the desired bounds on $M$. All valley and peak coefficients are again correct.
+\end{proof}
+
+\newpage
+\section{Two interior input peaks}\label{twoinside}
+An interior input peak is a peak plateau of $x$ disjoint from both endpoints. The boundary peaks can increase the output count from three to five. We handle the extra contacts directly.
+
+\begin{thm}\label{twoinsidethm}
+If $x$ has at most two interior peaks and $g$ has at least two peaks, then \eqref{goal} holds.
+\end{thm}
+
+\begin{proof}
+By Theorem~\ref{pairing} there is at most one noncontact peak. Proposition~\ref{small} handles up to three output peaks. Its all-contact argument works for any number of peaks. We can therefore assume at least four peaks, exactly one of them without a contact.
+
+Use the rightmost site $p$ of this noncontact peak and the interval $[l,h]$ in Theorem~\ref{pairing}. The two assigned input peaks exhaust the interior input peaks, one strictly to either side of $p$. Each contact peak contains a whole input peak plateau by the proof of Corollary~\ref{few}. If that input plateau reaches a path endpoint we use the endpoint itself as representative.
+
+Let $A,B$ be the contact representatives immediately to either side of $p$. The only possible further representatives are $0$ before $A$ and $N$ after $B$. At least one of these extra contacts occurs. We call the corresponding intervals $[0,A]$ and $[B,N]$ the outer gaps, using each only when its extra contact occurs. Write
+\[
+             A<y<p<z<B,\qquad d=B-A,\qquad \theta=\tau d .
+\]
+The two valleys $y,z$ flank the noncontact peak. Keep the notation $P,w,a,b$ of Section~\ref{three}. Apply the formula for $\mu$ in that section with $A,B$ replacing $L,R$. Its mass is one and
+\begin{equation}\label{muAB}
+ \begin{aligned}
+   -C\le\mu[k]\le0\ &(k\le A), &0\le\mu[k]\le1\ &(A<k\le B),\\
+   -C\le\mu^+[k]\le0\ &(k>B). &&
+ \end{aligned}
+\end{equation}
+All its terms are supported on $[l,h]$.
+
+\smallhead{Choosing the point masses in the outer gaps.}
+If the left gap occurs, choose an input minimum $m_-$ on $[0,A]$. We may assume $m_-\le l$. Indeed, if $l<A$, then $A$ belongs to the assigned left plateau. Every site of $[l+1,A]$ has $x>g_p$ because the marked site $i$ from Theorem~\ref{pairing} is $l$ or $l+1$ and the entire interval from $i$ to $A$ is in that component. Some available site of $[l-2,l-1]$ has $x\le g_p$ by \eqref{shells}. The claim follows. On the right we similarly obtain a minimum $m_+\ge h$ on $[B,N]$ using $x\ge g_p$ on $[B,h-1]$ and a strict inequality $x<g_p$ in the outer pair.
+
+At the actual outer valley $v_-$ we can use a fraction of $\delta_{m_-}$ in place of the same fraction of $\delta_{v_-}$, since $x(m_-)\le x(v_-)\le g(v_-)$. All ball averages are still taken at the actual valley. The same rule applies on the right. This comparison depends on $x$ and is used directly in \eqref{turn} and \eqref{parts}.
+
+\newpage
+\section{One interval and additional boundary contacts}
+\smallhead{If $[l,h]$ misses $A$ or $B$.}
+Use the first construction following \eqref{inner}, with $A,B,d$ in place of $L,R,D$. It allocates $\theta$ of the two valleys to covering balls, leaving
+\[
+ M_c=(1-\theta)\mu+\theta T,\qquad
+ -\tau(k-A-1)\le M_c[k]\le1-\tau(k-A)\quad(A<k\le B).
+\]
+Here $T$ has zero mass and is supported in $[A,B]$. Send a fraction $\tau$ times the length of each outer gap from its own valley to a covering ball and put the rest at its chosen minimum. Use Lemma~\ref{baselem} for all these covering balls on the \emph{full} span $[L,R]$, including the shares at $y,z$. The sum of the shares is $\tau D$.
+
+On $A<k\le B$ the net prefix of peak measures minus comparison measures is $C-\tau(k-A-1)-M_c[k]$, which has magnitude at most $C$. When the left gap occurs it is
+\[
+      C-\tau(k-1)-(1-\tau A)\ii_{\{m_-<k\}}-(1-\theta)\mu[k]
+                                               \qquad (1\le k\le A).
+\]
+Without the last term this is in $[-C,C]$. The last term is nonnegative, and when it is positive we have $k>l\ge m_-$. The available increase up to $C$ is then $1-\tau(A-k+1)>1/2$ since $A-k+1\le A-l<r<N/2$. This suffices by \eqref{muAB}. With no left gap, $L=A$ and the only terms are $-Q_*[k]$ and $-(1-\theta)\mu[k]$, which have opposite signs and magnitudes at most $C$. Use reflected suffixes on the right. This finishes the case.
+
+\smallhead{If $[l,h]$ reaches both contacts.}
+Now $0<A<B<N$. Put
+\[
+ W=U(y,r+a)+U(z,r+b)-P,\qquad
+ \xi=W(p),\qquad S=d+1 .
+\]
+As in Section~\ref{three}, $W$ is a probability, constant of density $\xi$ on $[l,h]$, and its masses strictly to the left of $A$ and to the right of $B$ are at most $1/2$. For $0\le\eta\le\theta$ set
+\[
+ Z=(\theta-\eta)W-\eta P,\qquad
+ \lambda=\tau-(\theta-\eta)\xi+\eta/w .
+\]
+Take the least $\eta$ for which $\lambda\ge\tau/2$. This exists since at $\eta=\theta$ we have $\lambda>\tau$. Hence $\tau/2\le\lambda\le\tau$ and $\eta>0$ implies $\lambda=\tau/2$.
+
+On $[l,h]$ the density of $Z$ is $\tau-\lambda\ge0$, and off it only the nonnegative multiple of $W$ remains. In particular $Z$ is nonnegative with mass $\theta-2\eta$. Write $Z_-=Z[A]$ and $Z_+=Z^+[B+1]$. Each lies in $[0,\theta/2]$. The purpose of $\lambda$ is to supply exactly the missing density on $[A,B]$.
+
+\newpage
+\section{Balancing the two sides}
+We use the signed central contribution
+\[
+                            (1-\theta)\mu+Z.
+\]
+It already subtracts one copy of $P$, since $(1-\theta)+(\theta-\eta)+\eta=1$. Each of $y,z$ has spent $1-\eta$ of its unit in nonnegative averages and has $\eta$ available. Set
+\begin{equation}\label{tsides}
+ t_-=\tfrac{\tau}{2}+\lambda A+Z_-,\qquad
+ t_+=\tfrac{\tau}{2}+\lambda(N-B)+Z_+ .
+\end{equation}
+Using $Z_-+Z_+=\theta-2\eta-S(\tau-\lambda)$ gives
+\begin{equation}\label{balance}
+                         t_-+t_++2\eta=n\lambda .
+\end{equation}
+Both $t_-$ and $t_+$ are at most one. For instance $t_-\le\tau(A+(d+1)/2)\le1$. If $\lambda=\tau/2$ both are at most $1/2$, since then $t_-\le\tau(B+1)/2$ and $t_+\le\tau(N-A+1)/2$.
+
+\smallhead{First allocation.}
+On either side having an outer gap, use $t_\pm$ of its valley on the uniform whole path and put $1-t_\pm$ at the selected minimum. On a side without an outer gap, use $t_\pm$ of the endpoint budget on the uniform whole path and keep the balance at that endpoint. On a side having a gap the endpoint keeps its full half-unit. Use $\eta$ at each of $y,z$ on the uniform whole path. For now assume the endpoint budgets suffice. The total whole-path density is $\lambda$ by \eqref{balance}.
+
+For bookkeeping regard the comparison on each side as a point weight $1-t_\pm$ at $m_\pm$ or $1/2-t_\pm$ at the endpoint, together with the uniform terms already counted. On a side with a gap the extra peak at the endpoint and its half-unit comparison leave a positive half-unit there. Thus on $A<k\le B$ in either case,
+\begin{align*}
+ \nu[k]&=\tfrac12+t_- -\lambda k-Z[k]-(1-\theta)\mu[k]\\
+       &=\tfrac12+\tfrac{\tau}{2}-\tau(k-A)-(1-\theta)\mu[k].
+\end{align*}
+Here $Z[k]=Z_-+(\tau-\lambda)(k-A)$. The last line lies in $[-C,C]$, by $0\le\mu[k]\le1$ and $\theta=\tau d$.
+
+Without a left gap, the negative of the prefix at $1\le k\le A$ is
+\[
+            (1/2-t_-)+\lambda k+Z[k]+(1-\theta)\mu[k].
+\]
+The first three terms form a nonnegative increasing sum with value $C$ at $A$. The last term lies in $[-C,0]$, proving the bound. An identical argument applies to the right suffix without a right gap.
+
+\newpage
+\section{The exterior cuts and a clipped covering ball}
+\smallhead{A side with an outer gap.}
+On the left, for $1\le k\le A$ we have $\nu[k]=1/2-F(k)$, where
+\[
+   F(k)=(1-t_-)\ii_{\{m_-<k\}}+\lambda k+Z[k]+(1-\theta)\mu[k].
+\]
+The first three terms are bounded above by $1-\tau/2$ by \eqref{tsides}, and $\mu[k]\le0$. For the lower bound $F(k)\ge\tau/2$, use $\lambda k\ge\tau/2$ when $\mu[k]=0$. Otherwise $k>l\ge m_-$. Consequently
+\[
+\begin{aligned}
+ F(k)&\ge1-\tau/2-\lambda(A-k)-Z_--(1-\theta)C\\
+     &\ge1-\tau/2-(1/2-\tau)-\theta/2-(1-\theta)/2
+       =\tau/2 .
+\end{aligned}
+\]
+Indeed $A-k\le r-1\le N/2-1$ and $Z_-\le\theta/2$. Reflection proves the identical bound for a right gap.
+
+\smallhead{A half-unit budget is insufficient.}
+There is at least one outer gap, so this can happen on only one side. The minimum locations have already been established on both sides, so reflection preserves all required comparisons. Assume the left gap is absent and $t_->1/2$. Necessarily $\lambda>\tau/2$ and $\eta=0$. The right gap is present. Denote its valley by $v>B$. Its smallest ball covering $[A,N]$ is $[q,N]$ with $q=\min(A,\max(0,2v-N))$. Write $E=A-q$, $D=N-A$. We have
+\[
+      E\le\max(0,D-2d-2),\qquad D-d=N-B\ge2 .
+\]
+Replace the whole-path allocation by density $\lambda_0$ on $[0,N]$ at the left endpoint and density $\lambda-\lambda_0$ on $[q,N]$ at $v$, where
+\[
+               \lambda_0=\frac{\tau/2+Z_-+\lambda E}{n-q}.
+\]
+The latter measure has mass $(\lambda-\lambda_0)(n-q)=n\lambda-t_-=t_+$ by \eqref{balance}. Thus $0\le\lambda_0\le\lambda$. The endpoint budget holds since
+\[
+       2n\lambda_0\le\frac nN\frac{1+d+2E}{D+1+E}\le1.
+\]
+For the last inequality, $D-d-E\ge2$ and $D+1+E=n-q\le n$.
+
+Keep the remaining $1/2-n\lambda_0$ at zero. At cut $A$ the sum of the new terms before the cut is
+\[
+   \tfrac12-n\lambda_0+A\lambda_0+(\lambda-\lambda_0)E
+                  =\tfrac12-\tau/2-Z_- .
+\]
+After adding $Z_-$ this is $C$. For earlier cuts the positive comparison only decreases. On $[A,N]$ its density apart from $Z$ remains $\lambda$, so the interior and right-side proofs are unchanged. This completes all cases of Theorem~\ref{twoinsidethm}.
+\end{proof}
+
+\newpage
+\section{Consequences independent of radius}\label{consequences}
+\begin{thm}[Few input peaks]\label{input}
+Let $x=|f|$. If $x$ has at most two interior peak plateaus, then
+\[
+               \V(Mf)\le (1-1/n)\V(x)\le(1-1/n)\V(f).
+\]
+This holds in particular whenever $x$ has at most five jumps. With at least two output peaks the stronger factor $1-1/(n-1)$ holds. No restrictions on the lengths, heights or slopes of the monotone pieces are needed.
+\end{thm}
+\begin{proof}
+Use Proposition~\ref{small} for at most one output peak and Theorem~\ref{twoinsidethm} otherwise. Each interior peak consumes a distinct upward jump and a distinct downward jump of $x$. Three such peaks require at least six jumps.
+\end{proof}
+
+\begin{cor}[A necessary configuration for failure]\label{obstruction}
+If $C_n>1-1/n$, there is a nonnegative extremizer $x$ with the following properties.
+\begin{enumerate}
+\item It has at least three interior peak plateaus. Its maximal function has at least four peak plateaus.
+\item Its jump count $q$ is at least six. For a schedule attaining equality in \eqref{turn}, the ties at its subtracted sites give $q-1\ge5$ independent relations in \eqref{tiespan}.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{input} and Proposition~\ref{small} to the extremizer in Proposition~\ref{rank}.
+\end{proof}
+
+\subsection*{What the rank condition says about the input}
+On the jump coordinates, the orthogonal complement of the vectors in \eqref{tiespan} is a line. Thus once the jump set, the schedule and these ties are fixed, the successive differences of the extremizer are determined up to a scalar. Since all the ball probabilities are rational, this line has a rational generator. Choosing its sign and integrating the differences, we can take a nonnegative integer extremizer after scaling and subtracting the minimum.
+
+With exactly six jumps, a possible extremizer would have three interior peaks and no boundary peak. Its jumps would alternate in sign starting with an increase. Theorem~\ref{pairing} then allows at most three noncontact output peaks. The possible number of output peaks is between four and six, and the rank required in \eqref{tiespan} is five.
+
+These are necessary conditions. The passage from the number of ties to the rank of their restrictions to actual jump edges is essential. Repeated equalities that induce the same linear relation on these edges contribute only one dimension.
+
+\smallhead{Next argument.}
+We use the stronger factor in \eqref{goal} to study near equality. We then transfer the interior peak condition to the lines and prove sharpness of the peak count.
+
+\newpage
+\section{Equality and sharp stability at an endpoint}\label{stability}
+An additional consequence of the stronger factor in \eqref{goal} is quantitative control near equality in the original inequality. This argument refines the estimate for a prescribed comparison profile in \cite{paths} by optimizing the size of the endpoint jump.
+
+Let $\mathcal E_n$ be the family consisting of $(H,b,\ldots,b)$, $H\ge b\ge0$, and the sequences obtained by reflection and overall sign change. Write
+\[
+ \Delta(f)=(1-1/n)\V(f)-\V(Mf),\qquad
+ d(f,\mathcal E_n)=\inf_{q\in\mathcal E_n}\V(f-q).
+\]
+This distance uses the variation seminorm, which ignores additive constants.
+
+\begin{thm}[Optimal local constant]\label{stabilitythm}
+Suppose $|f|$ has at most two interior peaks. Then $\Delta(f)=0$ exactly for $f\in\mathcal E_n$. Whenever $f$ is nonconstant and
+\[
+                 \Delta(f)<\frac{\V(f)}{n(n-1)},
+\]
+we have
+\begin{equation}\label{stabilitybound}
+                  d(f,\mathcal E_n)\le n\,\Delta(f).
+\end{equation}
+The coefficient $n$ is optimal for each $n\ge3$, even along sequences with $\Delta(f)/\V(f)\to0$. 
+\end{thm}
+
+\begin{proof}
+An output with at least two peaks would give $\Delta(f)\ge\V(f)/(nN)$ by \eqref{goal}. A constant output also contradicts the strict assumption. For a single peak, if any maximizer of $x$ were interior, the two intervals used in the single-peak proof of Proposition~\ref{small} would have lengths at most $N$. This again gives \eqref{goal}.
+
+After reflection and a global sign change let $H=f_0=\max x$ and $b=\min x$. The output is nonincreasing and $\V(g)=H-g_N$. The nonnegative excess $F=\V(f)-(H-b)$ satisfies
+\[
+       \Delta(f)\ge(1-1/n)F+\frac1n\sum_{i=1}^N(x_i-b)
+\]
+by the whole-path average at $N$. If $\Delta(f)=0$, all $x_i=b$ for $i\ge1$ and $\V(f)=H-b$. The first jump alone costs at least $H-b$, with equality requiring $f_1=b$. Thus all other entries equal $b$. Conversely, a constant plus a nonnegative endpoint spike has output $b+(H-b)/\min(2i+1,n)$ in this orientation, proving equality. Constant inputs also belong to the family.
+
+To prove \eqref{stabilitybound} use $q=(H-f_1)\delta_0\in\mathcal E_n$. Matching the first jump gives
+\[
+          \V(f-q)=\V(f)-(H-f_1)=F+f_1-b\le n\Delta(f).
+\]
+For sharpness take $f=(1,c,0,\ldots,0)$ with $0<c<1/N$. The output is nonincreasing by shifting a ball left and shrinking it by one, or using the singleton for radius zero. The largest suffix mean at $N$ is $(1+c)/n$, so $\Delta(f)=c/n$. A profile that changes only at the first edge leaves the second jump of size $c$ unchanged. A profile that changes only at the last edge leaves the first jump of size $1-c\ge c$. Hence $d(f,\mathcal E_n)=c$.
+\end{proof}
+
+\newpage
+\section{Asymmetric intervals on the integer line}\label{integer}
+Define $\mathcal I_E(x)$ to be the largest number $s$ for which some $2s+1$ ordered sites have values alternating strictly as
+\begin{equation}\label{lowhigh}
+                    x(t_0)<x(t_1)>x(t_2)<\cdots>x(t_{2s}).
+\end{equation}
+Use zero when there is no such peak, and infinity when there is no finite bound. On a finite path this counts precisely the interior peak plateaus. Each high site forces a peak between the two lower sites. Conversely one can choose a lower site between successive interior peaks and also on their two outer sides. The condition $\mathcal I_E(x)\le2$ thus excludes a seven-site pattern. It is preserved by restriction. Padding with zeros could create additional interior peaks.
+
+For $E=\mathbb Z$ or $\mathbb R$ let $\V_E$ be the supremum of sums of absolute increments along finite increasing lists in $E$. Let $M_E$ use full centered balls, of integral radius at least zero on $\mathbb Z$ and of positive real radius on $\mathbb R$, with counting and Lebesgue measure respectively.
+
+\begin{thm}[Transfer with the boundary term]\label{line}
+Let $f\in BV(E)$ for $E=\mathbb Z$ or $\mathbb R$. Write $x=|f|$, $a=x(-\infty)$ and $b=x(+\infty)$. If $\mathcal I_E(x)\le2$, then
+\begin{equation}\label{strength}
+           \V_E(M_E f)+\tfrac12|a-b|\le\V_E(x).
+\end{equation}
+With no peak restriction the left side is bounded by $(\liminf_{n\to\infty} C_n)\V_E(x)$ when that lower limit is finite, where $C_n$ is the optimal path constant of Theorem~\ref{exact}.
+\end{thm}
+
+The first estimate is the form of Conjecture $\Delta$ of Hagelstein, Kosz and Stempak \cite{HKS} for this class. They prove the bound for alternating constant pieces separated by zero gaps and develop transference between the two lines. Here asymmetric intervals retain both the shape of the input and the correction for unequal tails.
+
+\begin{proof}[Proof for $E=\mathbb Z$]
+Reflect so that $a\le b$. For each $n$ let $j=\lfloor\sqrt n\rfloor$, $m=n-1-j$ and use $x$ restricted to $[-m,j]$ with its path maximal function $G_n$. Put $G=M_{\mathbb Z}f$. We claim
+\begin{equation}\label{padded}
+              G_n(s)\to G(s)\quad(s\text{ fixed}),\qquad G_n(-m)\to a .
+\end{equation}
+For the first limit, every fixed radius is eventually available, giving the lower limit. For the upper limit take attaining radii along a subsequence approaching the upper limit. Bounded radii have a constant subsequence. For radii tending to infinity, the lengths diverge, and the part on the positive half-line has limiting upper fraction at most $1/2$. Indeed the right boundary is nearer to $s$ for large $n$, so there are at most as many sites to its right as to its left within the ball, relative to its center. The shift by $s$ is fixed. On deleting a fixed middle interval and approximating both tails by their limits, the upper limit of the averages is therefore at most $(a+b)/2\le G(s)$.
+
+\newpage
+\section{Endpoint limits and the real line}
+At $-m$ all balls are prefixes. Given $\varepsilon>0$, choose $K$ with $|x_i-a|<\varepsilon$ for $i<-K$. A prefix reaching $-K$ has at most $j+K+1$ sites at or to the right of $-K$ and at least $m-K+1$ sites in total. The ratio tends to zero since $j/m\to0$. Boundedness of $x$ proves the second limit of \eqref{padded}, using also the singleton.
+
+Fix sites $s_1<\cdots<s_k$. If $\mathcal I_{\mathbb Z}(x)\le2$, apply Theorem~\ref{input} to the restricted inputs. In the unrestricted case use a sequence of lengths along which $C_n$ tends to its lower limit. Writing $K_*$ for one or that lower limit, respectively, \eqref{padded} gives
+\[
+ |G(s_1)-a|+\sum_{i<k}|G(s_{i+1})-G(s_i)|
+                          \le K_*\,\V_{\mathbb Z}(x).
+\]
+The first term is at least $(b-a)/2$, since the full averages at $s_1$ tend to $(a+b)/2$ as their radii grow. Take the supremum over the lists.
+\end{proof}
+
+\begin{proof}[Proof for $E=\mathbb R$]
+Use pointwise bounded variation as in Section~\ref{integer}. In particular, one-sided limits exist everywhere. For $\delta>0$ define
+\[
+      X_\delta(j)=\frac1\delta\int_{-\delta/2}^{\delta/2}x(j\delta+u)\,du,
+      \qquad j\in\mathbb Z .
+\]
+For any alternating pattern among cell means, choose an interior point of each high cell with value at least its mean, and one of each low cell with value at most its mean. Thus both counts $\mathcal I$ and $\mathcal P$ cannot increase. Integrating the variation inequality for each translated lattice gives $\V_{\mathbb Z}(X_\delta)\le\V_{\mathbb R}(x)$. The tails are still $a,b$. The integer result therefore applies uniformly in $\delta$.
+
+\smallhead{Approximating a specified point.}
+Fix $s\in\mathbb R$. Of the two one-sided limits $x(s-),x(s+)$, choose a side with the smaller value, choosing either if equal. Let $s_\delta=j_\delta\delta$ be a closest lattice point to $s$ on that closed side. We claim
+\begin{equation}\label{approx}
+           M_{\mathbb Z}X_\delta(j_\delta)\longrightarrow M_{\mathbb R} f(s).
+\end{equation}
+The lattice averages equal interval averages at $s_\delta$ with radii $(r+1/2)\delta$, $r=0,1,\ldots$. Approximating any fixed positive radius gives the lower limit.
+
+For the upper limit take a sequence $\delta\downarrow0$ approaching the upper limit and radii achieving the lattice suprema within $\delta$. Pass to a subsequence on which the radii tend to a finite positive value, to infinity, or to zero. In the first case continuity of the integral in its endpoints gives an average at $s$. In the second the averages converge to $(a+b)/2$, which is at most the maximal function at $s$.
+
+In the last case at least half of each interval lies on the side with the smaller one-sided limit. Both endpoints approach $s$. Thus the upper limit of the averages is at most $(x(s-)+x(s+))/2$, also a limit of centered averages at $s$. A value assigned at $s$ itself does not affect the integrals. This proves \eqref{approx} without a continuity hypothesis.
+
+Apply \eqref{approx} simultaneously to any finite ordered list of real sites. The approximating lattice sites are in the same strict order for all sufficiently small $\delta$. The uniform integer bound passes to the sum of absolute increments, giving \eqref{strength} after taking the supremum.
+\end{proof}
+
+\newpage
+\section{Proof and sharpness of the peak count}\label{sharp}
+\begin{proof}[Proof of Theorem~\ref{count}]
+On a path there are at most $k$ contact peaks by the proof of Corollary~\ref{few}, and at most $\binom{k}{2}$ noncontact peaks by Theorem~\ref{pairing}. A constant output also satisfies the claimed bound.
+
+\smallhead{Passage to both lines.}
+The approximation in Theorem~\ref{line} preserves any upper bound $k$ on peak count. A strict alternating pattern of length $2k+1$ cannot appear under restriction unless it was present to begin with. Nor can it appear in cell means unless it already occurs in the function, by selecting values at least the mean in the high cells and at most the mean in the low cells. A strict alternating pattern of \emph{output} values persists under sufficiently close approximation on its finite list of sites.
+
+Thus a violation on $\mathbb Z$ would persist on a sufficiently large asymmetric interval by \eqref{padded}. A violation on $\mathbb R$ would persist on a lattice by \eqref{approx}. Both are impossible.
+
+\subsection*{A construction with every pair represented}
+Fix $k\ge1$. Write $Q=64\cdot4^k$ and
+\[
+                  p_i=Q^i,\qquad w_i=p_i/4^i\quad(1\le i\le k).
+\]
+Place masses $x(p_i)=w_i$ at these sites and set all other entries to zero, either on $[0,2p_k]\cap\mathbb Z$ or on $\mathbb Z$. Write $G$ for the corresponding maximal output. We use only
+\begin{equation}\label{geomseries}
+     \sum_{l\le j} w_l< 2w_j,\qquad
+     p_{j-1}=p_j/Q\quad(j\ge2),\qquad w_i\ge Q/4 .
+\end{equation}
+The first inequality is a geometric sum with ratio $4/Q$ in reverse order.
+
+We will show that each $p_i$ and each midpoint $m_{ij}=(p_i+p_j)/2$ for $i<j$ is a strict local maximum. All these sites are integral, distinct and separated by at least two. Indeed the midpoints for a fixed $j$ lie strictly between $p_{j-1}+1$ and $p_j-1$ and are spaced by at least $(p_2-p_1)/2$ when there are two or more of them.
+
+\smallhead{The original sites.}
+At $p_i$ the singleton gives $w_i$. A ball at $p_i$ or either immediate neighbor seeing a later site $p_l$ as its last marked site has length at least $p_l-p_i\ge p_l/2$. Its mean is less than $4/4^l<1$ by \eqref{geomseries}. Without a later site the input values it sees are at most $w_i$, with strict inequality at the neighboring center itself. Hence $G(p_i)=w_i$ with strict decrease to each neighbor. On $\mathbb Z$ strictness also follows for the supremum since the input has finite support and averages tend to zero.
+
+\newpage
+\section{The midpoint calculation}\label{midpoints}
+Fix $i<j$, put $m=m_{ij}$, $d=p_j-p_i$, $S=\sum_{i\le l\le j}w_l$, and take $e\in\{-1,0,1\}$. We claim
+\begin{equation}\label{threevalues}
+                      G(m+e)=\frac{S}{d+1+2|e|}.
+\end{equation}
+The smallest ball centered at $m+e$ containing both $p_i,p_j$ has this average. It lies inside the finite path, contains no further marks, and its length is at most $d+3<p_j$. Its mean therefore exceeds $4^{-j}$.
+
+\smallhead{Later marks or a missing right mark.}
+A ball reaching a later mark $p_l$, with $l>j$ maximal, has length at least $p_l/2$ and mean less than $4/4^l\le4^{-j}$. A ball missing $p_j$ and all later marks either has zero mean or has length at least $p_j/2-p_{j-1}\ge p_j/3$. Its mean is at most $6w_{j-1}/p_j=24\cdot4^{-j}/Q<4^{-j}$.
+
+\smallhead{Reaching the right mark alone among the two.}
+A ball containing $p_j$ and missing $p_i$, without later marks, has length at least $d-1$. Indeed the first ball reaching $p_j$ starts at $p_i+2e>0$ and ends at $p_j$. Such an average is at most $(S-w_i)/(d-1)$, strictly below $S/(d+3)$, since
+\[
+                w_i(d+3)>4S .
+\]
+For this inequality use $d\ge p_j/2$, $w_i\ge Q/4$ and $S<2w_j\le2p_j$.
+
+\smallhead{Earlier marks.}
+A ball containing both marks and reaching an earlier one, with no later mark, has length at least $p_j-p_{i-1}+1$ when $i>1$. This exceeds the proposed length by at least $p_i-p_{i-1}-2\ge p_i/2$. Its extra sum is below $2w_{i-1}\le2p_i/Q$, whose ratio to that extra length is below $4/Q<4^{-j}$. It therefore strictly lowers the average. If there are no extra marks, the smallest possible length is best. These comparisons prove \eqref{threevalues}, including for clipped competitors.
+
+\smallhead{Conclusion.}
+The $k+\binom{k}{2}$ strict local maxima give that many peaks in the sense of \eqref{alt}. Between consecutive listed sites take a neighbor of the lower one in the direction of the other. Its value is strictly below both.
+
+For the real line extend the integer input constantly on the half-open unit cells centered at the integers. Its peak count is $k$. At every integer center the real maximal value equals the discrete one. Between consecutive half-integer radii, the integral and length are affine in the radius, so their ratio is monotone or constant. Radii up to $1/2$ give the singleton. Thus the same alternating pattern is realized on $\mathbb R$.
+\end{proof}
+
+\newpage
+\section{A convex construction at a valley}\label{kernel}
+We now turn to Theorem~\ref{main}. Begin with a list consisting only of the short intervening peaks. Allow the valleys to be any interlacing sites, even when other peaks have been omitted. Write
+\[
+ L=p_0<y_1<p_1<y_2<\cdots<y_m<p_m<z=y_{m+1}<p_{m+1}=R .
+\]
+Use $P_i=U(p_i,r_i)$ with $l_i=p_i-r_i$, $h_i=p_i+r_i$, $w_i=2r_i+1$ and intervals contained in the path. Here $r_0=r_{m+1}=0$. Put
+\[
+    a_i=p_i-y_i,\qquad b_i=y_{i+1}-p_i\qquad(1\le i\le m).
+\]
+All these distances are positive. An interval need not contain its two comparison sites. In particular $b_i$ may grow when a long peak is removed.
+
+\begin{lem}\label{convex}
+There is a probability $V_i\in\mathcal B_{y_i}$ between $P_{i-1}$ and $P_i$ with
+\begin{align}
+ V_i[k]&=\max\{P_i[k],P_{i-1}[k-2(y_i-p_{i-1})]\} &&(k\le y_i),\label{left}\\
+ V_i^+[k]&=\max\{P_{i-1}^+[k],P_i^+[k+2(p_i-y_i)]\} &&(k>y_i).\label{right}
+\end{align}
+In particular $V_{m+1}$ puts at least $\min(1,2b_m/w_m)$ of its mixture weight on the singleton at $z$.
+\end{lem}
+\begin{proof}
+For a neighboring peak of radius $r$ whose center is distance $a$ from $y_i$, put
+\[
+                T_{r,a}(u)=(r-a-u)_+/(2r+1),\qquad u\ge-1/2.
+\]
+If $r<a$, set $T_{r,a}\equiv0$. Let $T$ be the maximum of the two functions. This is a nonincreasing convex function vanishing eventually, and $T(-1/2)\le1/2$.
+
+Take point weight $d_0=1-2T(0)$ at the center and $d_j=T(j-1)-T(j)$ at each site at distance $j\ge1$. Then $d_j\ge d_{j+1}\ge0$ for $j\ge1$ and
+\[
+         d_1\le2(T(-1/2)-T(0))\le d_0.
+\]
+Every nonzero radius used fits inside one of the two original intervals, since its size is at most the larger of the two positive parts $(r-a)_+$. The weights sum to one. They are obtained by placing mass $(2j+1)(d_j-d_{j+1})$ on each $U(y_i,j)$, by telescoping. This proves realizability.
+
+The left tail at $k=y_i-u$ and the right tail at $k=y_i+1+u$ both equal $T(u)$ for integers $u\ge0$, giving \eqref{left} and \eqref{right}. At $z$ the right neighbor is a point mass. The only possible positive radius is $r_m-b_m$ if it is positive, with density $1/w_m$. This gives the stated singleton weight.
+\end{proof}
+
+We use the word \emph{prefix} for the sum before a cut even if the shifted cut lies outside the path. In that case the sum is either zero or the full mass.
+
+\newpage
+\section{How much mass can be removed?}\label{short}
+Assume $m\ge1$. Let $W\ge\max_{1\le i\le m}w_i$ and let $0<t\le W/2$. Define $\epsilon=t/W$, $\beta=1-\epsilon$. We give a geometric test for removing $\epsilon$ of the mass at $z$ without losing the two bounds on cumulative sums.
+
+\begin{prop}[A quantitative margin]\label{reserve}
+Assume for $1\le i\le m$ that
+\begin{align}
+ 2b_i&\ge t,\qquad r_i-a_i+1\ge t,\label{depth}\\
+ l_i+2b_i&\ge L,\qquad l_i+2b_i\ge l_j+t\quad(1\le j<i),\label{shiftL}\\
+ h_i-2a_i&\le R,\qquad h_i-2a_i\le h_j\quad(i<j\le m).\label{shiftR}
+\end{align}
+Using Lemma~\ref{convex}, form the signed measure
+\[
+     M_S=\sum_{i=1}^{m+1}V_i-\epsilon\delta_z-\sum_{i=1}^mP_i .
+\]
+The valley mixture at $z$ remains nonnegative and has mass $\beta$. The measure $M_S$ is supported in $[L,R]$, has mass $\beta$, and satisfies $0\le M_S[k]\le\beta$ at every cut.
+\end{prop}
+
+\subsection*{Comparing shifted prefixes}
+Fix $1\le i\le m$, $k\le y_{i+1}$ and write $u=P_i[k-2b_i]$. If $u>0$, then
+\begin{equation}\label{strict}
+                   P_j[k]\ge u+\epsilon\qquad(1\le j\le i).
+\end{equation}
+To see this, the interval giving $u$ has center $q=p_i+2b_i$ and left endpoint $l'=l_i+2b_i$. Write $\Delta=q-p_j$, $\delta=l'-l_j$. Both are at least $t$, also for $j=i$ by \eqref{depth}. Since $k<q$, we have $u<1/2$. Thus $P_j[k]=1$ is immediate.
+
+If $P_j[k]<1$ and $k>p_j$, the difference of the two prefixes is
+\[
+       \frac{k-p_j-1/2}{w_j}+\frac{q-k+1/2}{w_i}
+                      \ge \frac{\Delta}{W}.
+\]
+If $k\le p_j$, put $s=k-l_j>0$. Then $2s\le w_j$ and $w_i=w_j+2(\Delta-\delta)$. Therefore
+\[
+        P_j[k]-u=\frac{s}{w_j}-\frac{s-\delta}{w_i}
+                  =\frac{\delta(w_j-2s)+2\Delta s}{w_jw_i}
+                  \ge\frac{t}{w_i}.
+\]
+This proves \eqref{strict}. The same argument with $t=0$ gives the weak comparison when the shifted left endpoint only equals or exceeds all earlier left endpoints. We will use that form after reflection.
+
+\newpage
+\section{Keeping the margin through the list}
+\begin{proof}[Proof of Proposition~\ref{reserve}]
+First put $M_*=M_S+\epsilon\delta_z$, of mass one. At a cut $L<k\le R$ write
+\[
+ B_i=1+\sum_{j=1}^i(P_j[k]-V_j[k]),\qquad
+ S=1-M_*[k]=B_m-V_{m+1}[k].
+\]
+If $k>z$, \eqref{right} gives $P_{i-1}[k]\ge V_i[k]$ for every $i$, hence $S\ge0$.
+
+Suppose $k\le z$. Let $s$ be the last index with $y_s<k$, or zero if none. If $s\ge1$, the same comparison up to $s$ gives $B_s\ge P_s[k]$. Since $k\ge y_s+1$, \eqref{depth} gives $P_s[k]\ge\epsilon$. If $s=0$, \eqref{left} gives $V_1[k]=P_1[k]$, so $B_1=1$.
+
+Starting with $b=\max(1,s)$, we claim inductively that for $b\le i\le m$,
+\begin{equation}\label{running}
+                 B_i\ge\epsilon,\qquad B_i\ge\min_{b\le j\le i}P_j[k].
+\end{equation}
+At the next step put $u=P_i[k-2b_i]$. By \eqref{left},
+\[
+              B_{i+1}=B_i-\big(u-P_{i+1}[k]\big)_+ .
+\]
+If there is no loss, both bounds persist. If there is a loss, \eqref{strict} and the second bound in \eqref{running} give $B_i\ge u+\epsilon$. Hence $B_{i+1}\ge P_{i+1}[k]+\epsilon$. At the final valley $V_{m+1}[k]=P_m[k-2b_m]$, since $P_{m+1}=\delta_R$. The same comparison gives $S\ge\epsilon$.
+
+Two weaker statements will be useful. With only the weak version of \eqref{shiftL}, the argument gives $S\ge0$ at every interior cut, since the initial bound $B_s\ge P_s[k]$ needs no depth assumption. Also, when $k\le y_1$, it gives $S\ge1/2$. Indeed $B_1=1\ge1/2+P_1[k]$, and the weak comparison preserves the extra $1/2$ above the running minimum at every step, including the final subtraction.
+
+Reflecting the latter statements is legitimate by \eqref{shiftR}. Reflection sends $k$ to $N+1-k$ and replaces $S$ by $1-S$. We conclude that $S\le1$ throughout, and $S\le1/2$ when $k>z$. Thus $M_*[k]=1-S$ is between zero and $1-\epsilon$ for $k\le z$, and between $1/2$ and one for $k>z$. Removing $\epsilon\delta_z$ proves the interior bounds for $M_S$.
+
+For $k\le L$ all shifted prefixes in \eqref{left} vanish by \eqref{shiftL}, hence $M_*[k]=0$. Reflection gives $M_*^+[k]=0$ for $k>R$. Finally Lemma~\ref{convex} and \eqref{depth} guarantee the required singleton weight at $z$.
+\end{proof}
+
+\newpage
+\section{Allocating weights to the long intervals}\label{long}
+Return to the original list. Index only the long peaks by $i=1,\ldots,q$ in increasing order, $q\ge1$. Write their centers as $c_i$, their attaining radii as $r_i'$, and their original preceding valleys as $v_i$. Let $z$ be the final valley in the entire list. Put
+\[
+ \begin{gathered}
+ s=R-z,\quad e=2z-L-R,\quad
+ d_i=c_i-v_i,\quad U=\sum_i d_i,\\
+ w_i'=2r_i'+1,\qquad w=\min_i w_i',\qquad
+ H_i=c_i+r_i',\qquad P_i'=U(c_i,r_i').
+ \end{gathered}
+\]
+Here $U$ without arguments denotes a sum of distances.
+
+\begin{lem}\label{longlemma}
+Suppose $2U\le e$, $r_i'\ge 3D/2$ and
+\begin{equation}\label{length}
+                   (2D+1-e+2U)/w\le\epsilon\le 1/2.
+\end{equation}
+At the valleys $v_i$ and $z$ one can assign $\tau D$ to Lemma~\ref{baselem}, leave mass $\beta=1-\epsilon$ free at $z$, and use the remainder so that, after subtracting the $P_i'$, the resulting $M_L$ satisfies
+\[
+ M_L[k]=0\ (k\le L),\qquad
+ 0\le M_L[k]\le\epsilon-\tau D\ (L<k\le R),\qquad
+ -C\le M_L^+[k]\le0\ (k>R).
+\]
+\end{lem}
+
+\begin{proof}
+Write $u_i=\sum_{j\le i}d_j$, $u_0=0$, $b_i'=H_i-R$ and $F=\sum_i 2d_i/w_i'$. Since $c_i-L\ge u_i$ and $u_i\le D/2$,
+\begin{equation}\label{depthlong}
+       b_i'\ge D/2+u_i\ge2u_i,\qquad
+       0<F\le 2U/w\le e/w\le D/w\le C .
+\end{equation}
+The last bound uses $3D+1\le w\le N$, since the intervals miss both endpoints.
+
+\smallhead{Shortening at the preceding valley.}
+The probability
+\[
+ A_i=\frac{w_i'-2d_i}{w_i'}U(v_i,r_i'-d_i)+\frac{2d_i}{w_i'}\delta_{v_i}
+\]
+moves the last $2d_i$ sites of $P_i'$ to $v_i$. Set $T_i=A_i-P_i'$. By \eqref{depthlong} all removed sites lie beyond $R$. Hence $T_i[k]=(2d_i/w_i')\ii_{\{v_i<k\}}$ for $k\le R+1$.
+
+\smallhead{The exterior tail.}
+For integer $a\ge0$ set
+\[
+       G(a)=\sum_i T_i[R+1+a]
+            =\sum_i\frac{\min\{2d_i,(b_i'-a)_+\}}{w_i'} .
+\]
+We claim $(F-a/w)_+\le G(a)\le F$. For the lower bound consider the loss in each numerator from its value at $a=0$. If any loss is positive take the last such index $i$. Earlier losses sum to at most $2u_{i-1}$. The loss at $i$ is at most $a-(b_i'-2d_i)\le a-2u_{i-1}$ by \eqref{depthlong}. Dividing the total by $w$ bounds the weighted loss as required.
+
+\newpage
+\section{The last valley and the total mass}
+\smallhead{A probability mixture with the prescribed tail.}
+Put $q_*=wF$. By \eqref{depthlong}, $q_*\le e$. Also $q_*\le N-R$, since $G(N-R)=0$ and $G(a)\ge(F-a/w)_+$. Let $p$ be supported on the nearest integers $\lfloor q_*\rfloor,\lceil q_*\rceil$, with probabilities giving mean $q_*$. For each $p$ put density $1/w$ on
+\[
+                      [L+e-p,R+p].
+\]
+These intervals lie in the path and are centered at $z$. Let $V$ be the expected measure. Its mass $H$ and its right tails are
+\begin{equation}\label{last}
+        H=2F+(2s+1)/w,\qquad V^+[R+1+a]=(F-a/w)_+\qquad(a\in\mathbb Z_{\ge0}).
+\end{equation}
+In fact the suffix lengths are $(p-a)_+$, an affine function between any consecutive integers because the cut is integral. This is an exact convex combination. In particular $V^+[k]\ge F$ on all interior cuts.
+
+\smallhead{Allocation.}
+Let $\chi=\min(F,\tau D)$ and choose numbers $0\le\chi_i\le2d_i/w_i'$ summing to $\chi$. One may take them proportional to $2d_i/w_i'$. Use the covering balls of Lemma~\ref{baselem} with weight $\chi_i$ at each $v_i$ and $\tau D-\chi$ at $z$. This leaves mass $J=1-\tau D+\chi$ at $z$. We need $H+\beta\le J$.
+
+Since $w\le N$ and $F\le D/w$, we have $J\ge1-D/w+F$. Using $2s=D-e$,
+\[
+   J-H\ge1-\frac{D}{w}-F-\frac{D+1-e}{w}
+          \ge1-\frac{2D+1-e+2U}{w}\ge\beta .
+\]
+Keep $A_i-\chi_i\delta_{v_i}$ at $v_i$ and $V+(J-H-\beta)\delta_z$ at $z$. The remaining $\beta$ at $z$ is available for the short list. Subtracting the long peaks gives
+\[
+          M_L=V+(J-H-\beta)\delta_z+\sum_i(T_i-\chi_i\delta_{v_i}).
+\]
+Its mass is $\epsilon-\tau D$. For $k\le L$ the prefix vanishes. On $L<k\le R$ every summand has nonnegative prefix, and the suffix is at least $V^+[k]-F\ge0$. This proves both interior bounds.
+
+For $k=R+1+a$ with $a\ge0$, the suffix is $(F-a/w)_+-G(a)$ by \eqref{last}. The two bounds on $G(a)$ put this difference in $[-F,0]\subseteq[-C,0]$.
+\end{proof}
+
+\smallhead{Why a single tail suffices.}
+The only information about the relative positions of the long intervals used in the exterior estimate was $b_i'\ge2u_i$. The sequence of their right endpoints can change direction arbitrarily.
+
+\newpage
+\section{Proof of the two-scale theorem}\label{assemble}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $A$ be the sum of the distances of all intervening peak sites to their original preceding valleys, and $A'$ the sum of the distances to their following valleys. For the two orientations, the possible values of $e$ are $2z-L-R$ and $L+R-2y$, where $y$ is the original first valley. Their sum is $2(z-y)=2(A+A')$. Choose an orientation with $2A\le e$. From here on use that orientation for both lists.
+
+\smallhead{The short list.}
+Suppose at least one short peak occurs. Keep every short center $p_i$ and its original preceding valley $y_i$, append $z$ as the last valley, and use the notation of Section~\ref{kernel}. Each $a_i$ is unchanged from the original list. Each $b_i$ is at least the original distance to the following valley. Thus $a_i,b_i\ge h$, $r_i-a_i+1\ge t$ and $p_{i+1}-p_i\ge2h$ between successive short peaks.
+
+Put $W=6h+3$ and $\epsilon=t/W$. Then $w_i\le W$. Moreover
+\[
+ l_i+2b_i\ge p_i-h-1\ge L,\qquad
+ h_i-2a_i\le p_i+h+1\le R,
+\]
+since the distances to the outer contacts are at least $h+1$. The two sequences $l_i,h_i$ are nondecreasing along the short list, because the radii differ by at most $2h$. Thus $l_i+2b_i\ge l_j+2h$ for $j<i$, and $h_i-2a_i\le h_j$ for $j>i$. Proposition~\ref{reserve} applies with the indicated $\epsilon$.
+
+\smallhead{The long list.}
+Use the original preceding valley of each long peak. These valleys are distinct from those retained at the short peaks. The final valley $z$ is the only site shared by the two constructions. In Lemma~\ref{longlemma} we have $2U\le2A-2h\le e-2h$. Also $w\ge 2D/\epsilon+1$. It follows that
+\[
+        \frac{2D+1-e+2U}{w}\le\frac{2D-1}{w}<\epsilon.
+\]
+Every long radius is at least $3D$, so the remaining hypotheses hold.
+
+\smallhead{Adding the two measures.}
+Lemma~\ref{longlemma} leaves exactly $\beta$ at $z$, as required by Proposition~\ref{reserve}. Every valley now supplies one unit. The sum $M=M_S+M_L$ satisfies \eqref{target} since the short measure has total mass $\beta$, vanishes outside $[L,R]$ and has prefixes in $[0,\beta]$. This proves \eqref{goal}.
+
+If there are only long peaks, take $\epsilon=1/2$ in Lemma~\ref{longlemma}. Then $2U\le e$ and $w\ge6D+1$, giving \eqref{length}. Place the remaining half at $z$ to get \eqref{target} directly.
+\end{proof}
+
+The condition $h=1$, $t=2$ requires $1\le a,b\le r-1$ for short peaks. Lemma~\ref{geo} supplies precisely this for any noncontact peak with radius two, three or four.
+
+\newpage
+\section{Variable scales and nested intervals}\label{extensions}
+The margin need not be computed using a common width $W$. Write $P_i$ for the short intervals only and use the original distances to both valleys in the next statement.
+
+\begin{cor}[A scale-independent condition]\label{var}
+Take $0<\lambda\le 1/2$. Suppose the short list is nonempty, is contained in $[L,R]$, and both its endpoint sequences are nondecreasing. For each short peak and each of its two original valley distances $a$ require
+\begin{equation}\label{localratio}
+                  \min\{2a,r_i-a+1\}\ge\lambda(2r_i+1).
+\end{equation}
+All other intervening peaks may have arbitrary attaining radii at least $D/\lambda$. If there are no such other peaks, assume $N\ge D/\lambda$. Then \eqref{goal} holds.
+
+In particular, $r_i/4\le a\le r_i/2$ at both neighbors suffices with $\lambda=1/5$ for $r_i\ge2$. The short radii can have arbitrarily large ratios to one another.
+\end{cor}
+\begin{proof}
+Choose the orientation and retain the valleys as in Section~\ref{assemble}. We verify the proof of Proposition~\ref{reserve} with $\epsilon=\lambda$. Every earlier short interval has both endpoints no farther right than those of $P_i$. Moving either endpoint of a uniform interval to the right decreases its prefix weakly. Thus $P_j[k]\ge P_i[k]$ for $j\le i$.
+
+When $u=P_i[k-2b_i]>0$ and $k\le y_{i+1}$, either $P_i[k]=1$ and $u<1/2$, or $P_i[k]-u=2b_i/w_i\ge\lambda$. This gives \eqref{strict} with the same $\lambda$ for all widths. Also $P_i[k]\ge\lambda$ for $k>y_i$ by \eqref{localratio}. The reflected weak comparison and the exterior conditions hold by endpoint order and containment. Lemma~\ref{convex} gives enough of the atom at $z$. These are all the ingredients used in the proof of the margin.
+
+If there are long intervals, then $2U\le e-2$ and $w\ge 2D/\lambda+1$, so Lemma~\ref{longlemma} applies with $\epsilon=\lambda$. If there are none, use $D/N$ of the freed $\lambda$ at $z$ for Lemma~\ref{baselem} and put the remaining $\lambda-D/N$ at $z$ itself. Both cases give \eqref{target}. Finally $\min\{2a,r_i-a+1\}\ge r_i/2\ge(2r_i+1)/5$ in the displayed example.
+\end{proof}
+
+\subsection*{Allowing strict containment within the short list}
+For a concrete unordered case let the short radii lie in $[h+1,4h]$, with both valley distances between $h$ and $r_i-1$. Suppose also that each short center is at least $2h$ from $L,R$. Then long radii at least $(8h+1)D/2$ suffice when at least one is present. Indeed $l_i+2b_i\ge p_i-2h\ge L$ and $h_i-2a_i\le p_i+2h\le R$. For $j<i$,
+\[
+       l_i+2b_i-l_j\ge 2h+2h-4h+(h+1)=h+1\ge2 .
+\]
+The reflected bound is identical. Use Proposition~\ref{reserve} with $t=2$, $W=8h+1$ and finish as in Section~\ref{assemble}. Adjacent radii can differ by more than the spacing $2h$ when $h>1$.
+
+\newpage
+\section{An input family at arbitrarily large scales}\label{example}
+We construct exact examples for Theorem~\ref{main}, with $t=2h$. We use long averages to create peaks at regularly spaced sites. A second set of peaks arises at the midpoints by averaging neighboring high entries of a periodic pattern.
+
+\begin{prop}\label{family}
+For any integers $h,b\ge1$ there is an input with $D=100bh$ and $2b+1$ intervening peaks. In order, their unique attaining radii are
+\[
+ r_{2j+1}=5D+6hj\quad(0\le j\le b),\qquad
+ r_{2j}=3h\quad(1\le j\le b).
+\]
+Both valley distances at every short peak equal $h$. No intervening peak is a contact peak.
+\end{prop}
+
+\begin{proof}
+Set $P=5D+1$, $H=10D+1$, $N=H+12bh+1$, $L=P-D/2$, $R=P+D/2$, $K=6bh+4h$ and
+\[
+ \eta=\frac1{1024h(N+1)},\qquad
+ G=\frac{9D+4-(2K+1-b)\eta}{10D-K},\qquad
+ \xi=\frac{1-G}{24h}.
+\]
+Then $7/8<G<19/20$, so $\xi>1/(480h)>2\eta(N+1)$.
+
+\smallhead{Defining the input.}
+Take $x_0=0$ and use ones on $[1,H]$. Raise the sites $L,R$ to two and set the open gap between them to zero except on $[P-2h,P+6bh+2h]$. On this central interval put
+\begin{equation}\label{signal}
+ x_{P+j}=G-2\eta+\eta\ii_{\{6h\mid j\}}
+                     \qquad(-2h\le j\le6bh+2h).
+\end{equation}
+The two extra stretches of length $2h$ make room for balls near the first and last marked sites. To the right of $H$ use
+\[
+ x_{H+k}=G-\xi+12h\xi\ii_{\{12h\mid k\}}
+                     \qquad(1\le k\le12bh+1).
+\]
+The sum in \eqref{signal} is $(K+1)G-(2K+1-b)\eta$, so $[1,H]$ has mean exactly $G$. Each full period of the appended part has the same mean. The full path has mean $(NG-\xi)/(N+1)>5/6$, hence $g>5/6$ everywhere.
+
+\smallhead{Balls containing both contacts.}
+Every interval containing $L,R$ has mean at most $G$. Relative to $[1,H]$, each missing one costs $1-G$ in the sum of $x_i-G$, the initial zero costs $G$, and an incomplete appended period costs at least $\xi$. Equality therefore holds precisely on
+\begin{equation}\label{longattain}
+                 [1,H+12hj]\quad(0\le j\le b).
+\end{equation}
+All these intervals miss the path endpoints, so each is available only at its midpoint $P+6hj$. Every other interval containing both contacts has mean at most $G-\xi/(N+1)<G-2\eta$.
+
+\newpage
+\subsection*{Evaluating the central interval}
+A ball centered strictly between $L,R$ that meets the central interval and just one contact has length $w\ge42bh+1$. It is untruncated, since clipping would also reach the other contact. Fewer than half its sites are strictly beyond the contact. Its mean is bounded by
+\[
+                    \frac12+\frac{10bh+3}{42bh+1}<\frac56 .
+\]
+At $P+j$ with $0\le j\le6bh$ and $6h\mid j$, \eqref{longattain} thus gives the unique attaining ball with mean $G$. At other sites of this segment a maximizing ball must miss both contacts, since the singleton gives at least $G-2\eta$.
+
+Let $d\in\{1,\ldots,3h\}$ be the distance of such a site to the nearest site of the form $P+6hj$. We claim that the maximal value is
+\begin{equation}\label{pattern}
+ G-2\eta+\eta\max\left\{\frac1{2d+1},\frac2{12h-2d+1}\right\}.
+\end{equation}
+For the upper bound, extend the central pattern periodically throughout the gap, which only increases the input there. Balls seeing one or two marked sites have radii at least $d$ and $6h-d$, respectively. Three marks require length at least $12h+3$, since at length $12h+1$ the center itself would be marked. For $s\ge4$ marks the length is at least $6h(s-1)+1$. The fractions
+\[
+ \frac3{12h+3},\qquad \frac{s}{6h(s-1)+1}\quad(s\ge4)
+\]
+are strictly below $2/(8h+1)$, a lower bound on the maximum in \eqref{pattern}. For $d\le2h-1$ use the first fraction in \eqref{pattern}, and for $d\ge2h$ use the second.
+
+For attainment, the two fractions exchange order at $d=2h-1/6$. For integral $d<2h$ use the ball of radius $d$, which fits between the neighboring marks. For $d\ge2h$ use radius $6h-d$. This ball extends past the nearer mark by $6h-2d\le2h$, so both marks and the entire ball are inside the padded central interval. This proves \eqref{pattern}.
+
+The first fraction decreases strictly up to $d=2h-1$, where $1/(4h-1)>2/(8h+1)$. The second increases strictly from $d=2h$. Thus the valleys occur at $d=2h$ and the short peaks at $d=3h$. At each midpoint the unique maximizing radius is $3h$, since shorter balls see no marks, larger balls seeing two have smaller density, and three or more were already excluded.
+
+\smallhead{The padding.}
+For a site at distance $1\le k\le2h$ outside the first or last mark, a ball containing either contact loses to the singleton by the same estimates. A ball missing both contacts but leaving the padded central interval includes a zero. Its deficit from $G-2\eta$ at that zero exceeds $(b+1)\eta$, the largest possible total excess from all marks. Thus it loses to the singleton. A ball confined to the padding and central pattern can reach only the nearest mark. It can do so precisely when $k\le h$, and then radius $k$ is best. Consequently the output on each padded stretch is monotone toward the nearest mark and stays strictly below $G$.
+
+\newpage
+\subsection*{Excluding other peaks}
+The only sites attaining two are $L,R$. On either wing of ones the output is at least one up to the contact of height two. A contact peak of height one there is impossible. Every appended site can use $[R,N]$, of mean above $G+(12h-1)\xi$, because
+\[
+          (12h+1)(H-R+1)>12h(12bh+1).
+\]
+This follows by comparing each wing entry with $1=G+24h\xi$ and each appended entry with $G-\xi$. Hence the appended sites have no contacts either. Lemma~\ref{geo} gives the outer peaks $L,R$.
+
+A further peak strictly between the contacts and outside the padded central interval would have no contact. Its attaining ball would miss the endpoints. If the ball misses both contacts, at most half of it could be in the padded central interval and the average would be below $5/6$. A ball meeting just one contact and some of the central interval was already excluded. If it meets just one contact and misses the central interval, moving toward that contact and shrinking by one deletes two zeros, raising its mean. Here the radius is at least two by Lemma~\ref{geo}.
+
+Finally a ball meeting both contacts and centered before $P$ must end by $H-2$ since it misses zero. Moving one step right and increasing the radius by one adds two ones and raises its mean. At a center beyond $P+6bh$, a ball missing $N$ starts at or after $3$, so the reflected move works. These moves contradict the peak property.
+
+The long centers $P+6hj$ have the unique intervals \eqref{longattain}, with radii $5D+6hj$. At the short centers the two valleys are $h$ steps away. The output at all these centers strictly exceeds the input. Since $(6h+3)/(2h)\le9/2<5$, Theorem~\ref{main} applies as claimed.
+\end{proof}
+
+\subsection*{What remains}
+Theorem~\ref{exact} reduces the unrestricted question to intersection with a cube for every schedule. The sharp count in Theorem~\ref{count} measures the number of peaks, but gives no control of the sum of their rises above the adjacent valleys. Proposition~\ref{rank} limits the possible geometry of an extremizer if the conjectured bound fails. Neither result guarantees the required intersection in general. The direct proof needs enough mass at the final valley to compensate for long intervals. When the two scales approach each other, inequality \eqref{length} may fail. In particular, failure of this particular allocation has no implication for the optimal congestion in Theorem~\ref{exact}.
+
+\smallhead{Relation to the earlier draft.}
+The preceding construction develops the shortening argument for finite paths in \cite{previous}. It allows a range of short radii at arbitrary scales. The earlier bound $2D$ for long radii when every short radius is exactly two is stronger in that special case.
+
+\begingroup\small
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{9}
+\bibitem{GKM} C. Gonz\'alez-Riquelme, V. Kova\v c and J. Madrid.
+\emph{Sharp variational inequalities for the Hardy--Littlewood maximal operator on finite undirected graphs}.
+\href{https://arxiv.org/abs/2603.12462}{arXiv:2603.12462}, Conjecture 5.
+\bibitem{HKS} P. Hagelstein, D. Kosz and K. Stempak. \emph{Variation of the one-dimensional centered maximal operator on simple functions with gaps between pieces}. \href{https://arxiv.org/abs/2407.06734}{arXiv:2407.06734v3}.
+\bibitem{Rag} S. Raghava. \emph{A conditional edge-flux reduction for the centered discrete Hardy--Littlewood maximal variation problem}. Preprint, 2026. \href{https://doi.org/10.13140/RG.2.2.25326.57925}{doi:10.13140/RG.2.2.25326.57925}.
+\bibitem{previous} \emph{Variation on paths by comparing tails of interval averages}. Unpublished companion draft, Sections 4--10.
+\bibitem{paths} \emph{Variation of centered maximal averages on paths and lines}. \href{https://github.com/accelerator7809-max/research-preprints/tree/main/path-maximal-variation}{Working draft}, Sections 4 and 8.
+\end{thebibliography}
+\endgroup
+\end{document}
+
+
