@@ -1,0 +1,476 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=25mm,right=25mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype,xcolor,enumitem,titlesec,fancyhdr}
+\definecolor{ink}{HTML}{172F49}
+\definecolor{sea}{HTML}{006859}
+\definecolor{ash}{HTML}{4C6175}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Variation of centered maximal averages across positive components}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Centered maximal averages on paths and lines}
+\fancyhead[R]{\sffamily\footnotesize\bfseries\color{sea}POSITIVE COMPONENTS}
+\fancyfoot[L]{\sffamily\footnotesize\color{ash}Harmonic analysis \enspace / \enspace Working draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{3pt}{9pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\newtheoremstyle{clean}{6pt}{5pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{clean}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlist{leftmargin=1.6em,topsep=4pt,parsep=1pt,itemsep=3pt}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\E}{\mathcal E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\sffamily\bfseries\small HARMONIC ANALYSIS \quad / \quad WORKING DRAFT\par}
+\vspace{6pt}
+{\LARGE\sffamily\bfseries\color{ink}Variation of centered maximal averages\\[3pt]across positive components\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{7pt}
+\lead{Abstract.} We give a sufficient condition for the sharp variation bound on a finite path that permits arbitrarily many positive components, each with two peaks and arbitrary slopes. The condition compares excess mass with the length of the intervening gaps. The proof separates averages confined to one component from those meeting several. A quantitative inequality keeps the error when this separation fails. We obtain corresponding results on both lines and a necessary condition on extremizers for the unrestricted path problem.
+
+\section{A condition on the input}
+On $P_n=\{0,\ldots,N\}$, $N=n-1\ge1$, set $B(p,r)=[p-r,p+r]\cap P_n$ for integral $r\ge0$. Write
+\[
+ Mf(p)=\max_r\frac{1}{|B(p,r)|}\sum_{j\in B(p,r)} |f_j|,\qquad
+ \V(f)=\sum_{j=1}^{N}|f_j-f_{j-1}|,\qquad c_n=1-\frac1n .
+\]
+Set $x=|f|-\min|f|$ and $g=Mx$. This normalization gives $\V(g)=\V(Mf)$ and $\V(x)\le\V(f)$. Exclude the trivial case $x=0$. Let $q=\min\{x_j:x_j>0\}$. In increasing order, the positive components $I_i=[a_i,b_i)\cap\Z$ are the maximal consecutive runs of positive sites. Write $w_i=b_i-a_i$, $m_i=\sum_{I_i}x_j$, and $d_i=a_{i+1}-b_i$.
+
+A peak is a maximal constant run higher than its neighbors. A peak touching a path endpoint has only one neighbor. All other peaks are interior.
+
+\begin{thm}[Positive components]\label{main}
+Each component may contain up to two interior peaks of $x$ if it misses both path endpoints, and up to one if it meets an endpoint. A peak touching a path endpoint is allowed in addition. Suppose that for every $s<t$,
+\begin{equation}\label{span}
+ \sum_{i=s}^{t}(m_i-qw_i)\le q\sum_{i=s}^{t-1}d_i .
+\end{equation}
+Then $\V(Mf)\le c_n\V(x)$. In fact, with $\I$ the indices of components missing both path endpoints,
+\begin{equation}\label{sharp}
+ \V(g)\le c_n\V(x)-\frac{2}{n}\sum_{i\in\I}
+                  \sum_{j=a_i+1}^{b_i-1}\min(x_{j-1},x_j).
+\end{equation}
+\end{thm}
+
+The constant is attained by a point mass at zero, whose output is $1/\min(2p+1,n)$. Theorem~\ref{main} is a partial answer to Conjecture 5 of \cite{GKM}. This AI-assisted manuscript has not been peer-reviewed. No priority claim is made.
+
+\newpage
+\section{A quantitative reduction for arbitrary data}
+Condition \eqref{span} says that the mean on $[a_s,b_t)$ is at most $q$. It is equivalent to the same assertion for every interval meeting at least two components. Indeed, given a larger mean, discard exterior zeros and fill in the missing parts of the two end components. The sum of $x-q$ remains positive. Conversely, each of the displayed spans is itself a test interval.
+
+For an input-only sufficient condition, it is enough to impose
+\[
+               qd_i\ge (m_i-qw_i)+(m_{i+1}-qw_{i+1})
+\]
+at each gap. Summing counts every intermediate excess twice. For example, take any number of copies of $(1,3,2,4,1)$, with at least twelve zeros between copies and a zero on each exterior side. Each copy has mass $11$ and excess $6$. Theorem~\ref{main} saves $12/n$ per copy beyond the conjectured estimate. The components may also vary independently in shape and width.
+
+\subsection*{Choosing a threshold and the isolated components}
+Use a number $Q\ge q$ such that each nonconstant positive component has minimum at least $Q$. Constant components impose no restriction. We may take $Q=q$, or the smallest value in the nonconstant components, with $Q=\max x$ if every component is constant.
+
+Choose any $\mathcal J\subseteq\I$. For $i\in\mathcal J$ we will use the full integer-line maximal function of the isolated component. Write $x^{(i)}=x\1_{I_i}$, $V_i=\V(x^{(i)})$ on the path and $G_i=M_{\Z}x^{(i)}$ on $\Z$, extending by zero and using all integral radii including zero. Set
+\[
+ W_i=\begin{cases}
+       \V_{\Z}(G_i),& i\in\mathcal J,\\
+       V_i,&i\in\I\setminus\mathcal J.
+     \end{cases}
+\]
+Variation on an ordered set is the supremum of sums of absolute increments on finite increasing lists. We have $\sum_i V_i=\V(x)$ by the intervening zeros.
+
+For nonconstant $g$ choose one site on each peak. On a contact peak choose $p$ with $H_p=g_p=x_p$. On any other peak choose its rightmost site $p$ and an attaining ball. Mark this noncontact peak unless $p\in I_i$ for some $i\in\mathcal J$ and every positive site in its ball belongs to $I_i$. With $\A$ the marked sites, put
+\begin{equation}\label{error}
+ \E=\sum_{p\in\A}\big(H_p-\max(Q,x_p)\big)_+ .
+\end{equation}
+
+\begin{thm}[Component comparison]\label{master}
+For every normalized input, with no restriction on peaks, gaps or radii,
+\begin{equation}\label{mastereq}
+ \V(g)\le c_n\sum_{i\notin\I}V_i
+          +\sum_{i\in\I}\left(W_i-\frac{2m_i}{n}\right)+2\E .
+\end{equation}
+For constant $g$ take $\E=0$. The bound then follows from $W_i\ge2\max_{I_i}x\ge2m_i/n$.
+\end{thm}
+
+\newpage
+\section{Peak intervals and the alternating sum}
+For a nonconstant output use peak representatives $p_1<\cdots<p_m$ as above, and choose a minimum $v_i$ between $p_i$ and $p_{i+1}$. Monotonicity between turns gives
+\begin{equation}\label{turn}
+ \V(g)=2\sum_{j=1}^m H_{p_j}-2\sum_{j=1}^{m-1}g_{v_j}-g_0-g_N .
+\end{equation}
+This identity counts a peak plateau once, even if a path endpoint lies on it.
+
+\begin{lem}[Two sites in the attaining interval]\label{shell}
+The first and last peaks are contacts. At a noncontact representative $p$ every attaining interval $[l,h]=[p-r,p+r]$ misses both path endpoints. It contains two sites $i<p<j$ with $x_i>H_p$ and $x_j\ge H_p$. These belong to different interior input peaks in the following sense. The component of $\{x>H_p\}$ containing $i$ and that of $\{x\ge H_p\}$ containing $j$ are disjoint, miss the path endpoints and each contain a peak of $x$.
+\end{lem}
+\begin{proof}
+At the right end of the first peak of height $H$, moving one step right and shrinking a positive attaining radius by one would delete only values at most $H$. Every deleted site is at or before that center. This contradicts the strict drop. If the plateau ends at $N$, it contains a global maximum of $x$ since $\max g=\max x$. Reflect for the last peak.
+
+A ball at an intervening peak reaching zero is a prefix also available at the preceding valley, or the whole path. Both are impossible. Reflect at $N$. In particular there is no clipping at the chosen peak. Radius one is impossible since the singleton at $p+1$ would be below $H_p$, that at $p-1$ at most $H_p$, and $x_p<H_p$.
+
+Write $u=x-H_p$ and use $u(J)$ for its sum on an interval intersected with the path. At $p+1$ the radii $r-1,r+1$ give the two strict inequalities below. At $p-1$ they give the weak ones.
+\begin{equation}\label{pairs}
+\begin{array}{ll}
+ u([l,l+1])>0,&u([l-2,l-1])\le0,\\
+ u([h-1,h])\ge0,&u([h+1,h+2])<0 .
+\end{array}
+\end{equation}
+This follows by removing or adding the indicated sites to the zero sum on $[l,h]$. Take $i\in[l,l+1]$ and $j\in[h-1,h]$ with the stated values. The outer comparisons bound the two components on their exterior sides, and $x_p<H_p$ separates them. A plateau of the largest value in each component gives the claimed peak.
+\end{proof}
+
+\lead{Consequence.}
+In Theorem~\ref{main} choose $\mathcal J=\I$ and $Q=q$. Each marked interval must meet at least two components. Otherwise both sites in Lemma~\ref{shell} belong to one component, which also contains $p$. It cannot be a boundary component, and an interior component would have left the peak unmarked. Hence \eqref{span} forces $\E=0$.
+
+
+\newpage
+\section{Reducing the list and moving a center}
+Start from \eqref{turn}. At marked sites replace the heights by
+\[
+              \widehat H_p=\max\{x_p,\min(H_p,Q)\}.
+\]
+The decrease is exactly $2\E$. Call a site local if it is a contact, an unmarked peak without contact, or a marked site with modified height $x_p$. Each local site lies in a positive component. Call all remaining representatives external. Each has modified height at most $Q$. The first and last peaks are local by Lemma~\ref{shell}.
+
+If an external height is at most an adjacent subtracted value, delete that site together with this comparison. The modified alternating sum cannot decrease. Repeat until every surviving external height strictly exceeds both adjacent comparisons.
+
+\lead{Separation.}
+No external representative or surviving comparison adjacent to one can lie in a component containing a local site. For a component with minimum at least $Q$, this follows from $g\ge x$ and the definitions. The only other possibility is a constant component of height $c<Q$. An unmarked noncontact there is impossible, since its ball would have mean at most $c$. A marked noncontact there has modified height strictly above $c$. Thus a local site there must be a contact. Its output peak plateau contains the entire component, since $g\ge c$ throughout the component and the neighboring values outside that peak are lower. It contains neither another peak representative nor any original comparison between peaks.
+
+Local sites in a fixed component therefore form a single group. Keep all comparisons within each group, and call the comparisons immediately outside it the left and right comparisons. Use the path endpoints when the group is first or last. Consecutive groups share a comparison, counted once on each side.
+
+\subsection*{Averages on real intervals}
+Put the value $x_j$ on the unit cell $[j,j+1)$ in $[0,n]$. We use the coordinate $t_j=j+1/2$. At $t_j$ the supremum of centered averages clipped to $[0,n]$ is $g_j$. Indeed the numerator and denominator are affine between successive half-integer radii and their ratio is monotone or constant. Up to radius $1/2$ one gets the singleton.
+
+Let a surviving external site $p$ have modified height $h$ and comparison coordinates $y<t_p<z$. Its original attaining interval has mean at least $h$. If an endpoint cuts a component, extend to include the whole component when its minimum is at least $h$. Otherwise the component is constant below $h$, so trim away the included part. Trimming cannot exhaust the interval since some values are at least $h$. These moves keep the mean at least $h$ throughout. The midpoint moves continuously and cannot cross $y$ or $z$, where every centered mean is strictly below $h$. We obtain an interval $J=[A,B]$ of mean at least $h$, with midpoint $s$ in $(y,z)$, containing only whole positive components and portions of the zero set up to null sets.
+
+\newpage
+\section{Variation used by the external sites}
+For a component $I_i$ write $a=a_i$, $b=b_i$. On $[1/2,n-1/2]$ put
+\[
+ T_i(t)=\frac{m_i}{|[t-r_i(t),t+r_i(t)]\cap[0,n]|},\qquad
+ r_i(t)=\max(|t-a|,|t-b|).
+\]
+The denominator is $\min(b,2(b-t))$ to the left of $(a+b)/2$ and $\min(n-a,2(t-a))$ to the right. Thus $T_i$ rises weakly to $m_i/w_i$ and then falls weakly. At every cell center $g_j\ge T_i(t_j)$ by nonnegativity. The endpoint values of $T_i$ are $m_i/b$ and $m_i/(n-a)$.
+
+\begin{lem}\label{charge}
+For a surviving external site with $J,s,h,y,z$ as above,
+\[
+                 2h-g(y)-g(z)
+                 \le\sum_{I_i\subset J}\V_{[y,z]}(T_i).
+\]
+Here $g(y),g(z)$ denote the values at the corresponding vertices, and containment refers to the union of the component's cells.
+\end{lem}
+\begin{proof}
+At $y$ use the interval $[\max(0,2y-B),B]$ containing $J$. Writing $D(t)=\min(B,2(B-t))$, we have
+\[
+ h-g(y)\le\sum_{I_i\subset J}m_i\left(\frac1{D(s)}-\frac1{D(y)}\right).
+\]
+On $y<t<s$ the derivative of $1/D(t)$ vanishes if $2t<B$. When $2t>B$, each included component satisfies $b\le B<2t<A+B\le a+n$. Its shortest covering interval is untruncated and $r_i(t)\le B-t$. Away from finitely many corners,
+\[
+                  m_i(1/D)'(t)=\frac{m_i}{2(B-t)^2}
+                            \le |T_i'(t)|.
+\]
+Integrate and reflect for the other comparison. The intervals $[y,z]$ for different external sites have disjoint interiors.
+\end{proof}
+
+\subsection*{Components without local sites}
+For such a component the total charge is at most
+\[
+                2m_i/w_i-m_i/b_i-m_i/(n-a_i).
+\]
+For $i\in\I$ this is at most $W_i-2m_i/n$. Indeed $W_i\ge 2\max_{I_i}x$ in both cases. If $a_i=0$, it equals $m_i/w_i-m_i/n\le c_n V_i$, since $V_i\ge\max_{I_i}x$ and $w_i\ge1$. Reflect for $b_i=n$. No component occupies the entire path under our normalization.
+
+\newpage
+\section{The comparisons outside a local group}
+Fix a component with local sites. Let $u,v$ be the coordinates of its left and right comparisons. Let $C_-,C_+$ be the contributions assigned to this component by Lemma~\ref{charge} from earlier and later external sites. They are sums of variations of $T_i$ over the corresponding intervals. We claim
+\begin{equation}\label{reserve}
+       g(u)-C_-\ge m_i/n\quad(a_i>0),\qquad
+       g(v)-C_+\ge m_i/n\quad(b_i<n).
+\end{equation}
+For the left side write $a=a_i$, $b=b_i$, $w=w_i$. Each earlier interval $[y,z]$ used in Lemma~\ref{charge} ends before $a$. Its right comparison precedes the first local site in $I_i$, and Section 4 excludes that comparison from $I_i$. All these intervals end at or before $u$. If $u<a$, monotonicity yields
+\[
+ C_-\le T_i(u)-T_i(1/2)\le g(u)-m_i/n .
+\]
+If $u$ lies inside the component, every earlier right comparison is at most $a-1/2$, and
+\[
+ C_-\le T_i(a-1/2)-m_i/b
+      =\max\{0,m_i/(2w+1)-m_i/b\}.
+\]
+The whole path and the ball covering the component give $g(u)\ge\max\{m_i/n,m_i/(2w-1)\}$. This proves \eqref{reserve} even in the presence of clipping. Reflect for the other side. If $a_i=0$, the group must be first, $C_-=0$ and $g(u)=g_0$. The analogous statement holds at $n$.
+
+\subsection*{An interior component}
+Let $F_i$ be the sum of local heights in the group minus its internal comparison values. For $i\in\mathcal J$ every local height is at most $G_i(p)$. This is immediate for a height $x_p$. Otherwise the attaining ball misses both path endpoints by Lemma~\ref{shell} and sees no positive data outside $I_i$. At each comparison $g_j\ge G_i(j)$, since discarding zeros outside the path can only increase a nonnegative average.
+
+For $i\in\I\setminus\mathcal J$ use $x^{(i)}$ itself in place of $G_i$, since every local height is now $x_p$ and $g\ge x$. Both comparison functions tend to zero on the two exterior rays. The alternating sum estimate on $\Z$ gives $2F_i\le W_i$. Combining it with \eqref{reserve} gives
+\[
+       2F_i-g(u)-g(v)+C_-+C_+\le W_i-2m_i/n .
+\]
+This uses the variation of each isolated component only once, even when many intervals from other components pass through it.
+
+\newpage
+\section{A one-sided estimate for a boundary component}
+Use prefix notation $\mu[k]=\sum_{j<k}\mu(j)$ for a signed measure on the path. If $\mu$ has total mass zero, then
+\begin{equation}\label{parts}
+    \langle\mu,z\rangle=\sum_{k=1}^N\mu[k](z_{k-1}-z_k).
+\end{equation}
+Write $U(i,r)$ for the uniform probability on $B(i,r)$ and $\delta_i$ for point mass at $i$.
+
+\begin{lem}\label{boundary}
+Let $z\ge0$, $z_N=0$ and $M_0=\sum_j z_j$. For any list
+$L=p_1<v_1<p_2<\cdots<v_{t-1}<p_t=R$,
+\[
+ 2\sum_{i=1}^t z_{p_i}-2\sum_{i<t} Mz(v_i)-Mz(0)-M_0/n\le c_n\V(z).
+\]
+\end{lem}
+\begin{proof}
+For one site put $b=\min_{[0,L]}z$. The prefix reaching $L$ gives $Mz(0)\ge b+(z_L-b)/n$. Use $M_0\ge z_L$ and $\V(z)\ge2z_L-b$.
+
+Otherwise put $\tau=1/n$, $C=(1-\tau)/2$, $D=R-L$ and $S=D+1$. At $v_i$ give weight $t_i=\tau(p_{i+1}-p_i)$ to its smallest ball covering $[L,R]$. Place the remaining weight $1-t_i$ at $v_i$. The sum $W$ of the weighted covering balls has mass $\tau D$ and constant density on $[L,R]$. Write $u,w$ for its masses strictly to the left and right of that span. Each exterior portion of a covering ball has less than half its mass. Indeed its exterior length is at most $D-2$, even before clipping. Thus $u,w\le\tau D/2$.
+
+Define measures $E_0,E_N$ of mass $1/2$ by placing respective densities
+\[
+         \lambda_0=(u+\tau/2)/S,\qquad \lambda_N=(w+\tau/2)/S
+\]
+on $[0,R]$ and $[L,N]$, and placing each remaining mass at its own endpoint. Both densities are at most $\tau/2$, so the budgets suffice. In particular
+\begin{equation}\label{rightpay}
+           2\langle E_0,z\rangle\le Mz(0),\qquad
+           2\langle E_N,z\rangle\le M_0/n .
+\end{equation}
+The second bound uses $z_N=0$ and the density bound. This is the reason for using $\tau=1/n$ here.
+
+\newpage
+\section{Balancing the cuts}
+Let $Q_*=W+E_0+E_N$. The density contributed on the span, apart from the two possible endpoint atoms, is
+\[
+            \frac{\tau D-u-w}{S}+\lambda_0+\lambda_N=\tau .
+\]
+For $L<k\le R$, direct addition gives
+\[
+ Q_*[k]=\tfrac12-S\lambda_0+u+\tau(k-L)=C+\tau(k-L).
+\]
+For $1\le k\le L$ the prefix is at most $C$, by the same identity at $L$ when $L>0$ and monotonicity. Reflect for the suffix at $R<k\le N$.
+
+Subtract the comparison measures from the point masses at the selected sites. The signed measure
+\[
+           \nu=\sum_{i=1}^t\delta_{p_i}-Q_*-\sum_{i<t}(1-t_i)\delta_{v_i}
+\]
+has total mass zero. At $p_i<k\le p_{i+1}$,
+\[
+      \nu[k]=C-\tau(k-p_i-1)-(1-t_i)\1_{\{v_i<k\}} .
+\]
+Before the last subtraction this is between $-C$ and $C$. When the subtraction is present, the value is $-C+\tau(p_{i+1}-k)$. Exterior cuts are controlled by the corresponding exterior bounds on $Q_*$. Hence $|\nu[k]|\le C$ everywhere. Apply \eqref{parts}, \eqref{rightpay} and the defining comparison at each $v_i$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{master}]
+A component meeting zero has only local heights $x_p$ in its group, because the marking rule does not accept a noncontact average as local there. Apply Lemma~\ref{boundary} with $z=x^{(i)}$. Since $g\ge Mz$ and $C_-=0$, the right inequality in \eqref{reserve} gives
+\[
+             2F_i-g_0-g(v)+C_+\le c_n V_i .
+\]
+Use reflection for a component meeting $N$. If the list consists of a single local group, both outside comparisons are the actual endpoints and the same estimates apply.
+
+Every external comparison in the reduced list has now been used once for each adjacent group or external site. Every internal comparison of a group has coefficient two, and each path endpoint has coefficient one. The estimates for components with and without local sites cover all the charges from Lemma~\ref{charge}. Summing them bounds the reduced alternating sum. Restoring the cost $2\E$ proves \eqref{mastereq}.
+\end{proof}
+
+\lead{Relation to earlier arguments.}
+The moving interval argument is related to the block comparison in \cite{HKS,paths}. The prefix estimate refines the endpoint calculation in \cite{peaks}. In \eqref{mastereq}, one component can pay for many distinct contact peaks, and for an interior component the cost of internal noncontact peaks is isolated on the integer line.
+
+\newpage
+\section{Two input peaks on the integer line}
+We include a short proof of the special case of \cite[Theorem 14]{peaks} needed here.
+
+\begin{lem}\label{two}
+If $z\ge0$ is finitely supported on $\Z$ and has at most two peak plateaus, then $\V_{\Z}(M_{\Z}z)\le\V_{\Z}(z)$.
+\end{lem}
+\begin{proof}
+Suppose $z$ is nonzero and write $G=M_{\Z}z$. The tails tend to zero. They are monotone since moving toward the support and shrinking a positive radius by one deletes only zeros while the center remains exterior. Every maximum over radii is attained, since the averages tend to zero. The proof of Lemma~\ref{shell} applies on $\Z$, with no clipping. Contact peaks of $G$ use distinct peaks of $z$. Indeed, the input plateau through a contact cannot leave the output plateau without forcing an adjacent output value at least as high. Its neighboring input values must be lower for the same reason.
+
+\lead{Uniqueness of a peak without contact.}
+Each such peak uses both input peaks in the two components from Lemma~\ref{shell}. Suppose two exist, with heights $H'\ge H$, attaining intervals $[l',h']$ and $[l,h]$ and rightmost centers $p',p$. For the lower one use $u=z-H$ and the sites $i,j$ of \eqref{pairs}. Use $i',j'$ for the other. The strict left components are nested, since they meet the same input peak. The same holds for the weak right components. Consequently $u>0$ between $i,i'$ inclusive and $u\ge0$ between $j,j'$ inclusive. Also $i'<p<j'$.
+
+The outer inequalities in \eqref{pairs} imply $i'\ge l-1$ and $j'\le h+1$, hence $l'\ge l-2$ and $h'\le h+2$. Modify the endpoints of $[l',h']$ in steps of two. If $l'=l-2$ remove the exterior pair. If $l'\ge l+2$ add pairs on the left until the endpoint is $l$ or $l+1$. Each added site lies between $i$ and $i'$, except possibly the first site of a pair starting at $l$, whose sum is positive by \eqref{pairs}. The cases $l'=l-1,l,l+1$ require no move. Reflect this procedure at the right endpoint using the weak inner and strict outer inequalities there.
+
+Every step preserves odd length and does not decrease the sum of $u$. The initial sum is nonnegative. The final center is within one step of $p$, where $G\le H$. Thus $H'>H$ is impossible. For $H'=H$ every visited center has $G\ge H$. These unit steps connect the two peaks without passing a lower valley, again impossible.
+
+\lead{The remaining case.}
+For contact peaks alone, use the input at those peaks and bound the output valleys below by the input. The alternating sum gives the claim. Otherwise there are exactly three output peaks, with contacts $L,R$ and one noncontact between them.
+
+\newpage
+\section{The two valleys beside a single noncontact peak}
+Write $L<y<p<s<R$ for the three representatives and two comparisons. Use the noncontact interval $[l,h]=[p-r,p+r]$, $P=U(p,r)$ on $\Z$, $w=2r+1$, $a=p-y$, $b=s-p$. We have $a,b<r$. In fact every input value between the two comparisons is strictly below $G(p)$, since equality would give a contact. If $l\ge y$, moving right and shrinking by one removes two such values, which is impossible. Reflect for $h>s$.
+
+Define $\phi_d(t)=(t-2d)_+/t$ for $t>0$ and zero otherwise. Put
+\[
+ c=\phi_b(L-l),\qquad d=\phi_a(h-R),\qquad
+ u=\frac{1-c}{1-cd},\qquad v=\frac{1-d}{1-cd}.
+\]
+These lie in $[0,1]$, with $u+cv=du+v=1$. Take
+\[
+ \begin{split}
+ \alpha&=u(w-2a)/w,\qquad \beta=v(w-2b)/w,\\
+ Q_y&=\alpha U(y,r-a)+(1-\alpha)\delta_y,\qquad
+ Q_s=\beta U(s,r-b)+(1-\beta)\delta_s,\\
+ \mu&=Q_y+Q_s-P .
+ \end{split}
+\]
+For $k\le y$ set $t=(k-l)_+$. The two shortened intervals have left endpoints $l$ and $l+2b$. Hence
+\[
+          w\mu[k]=(u-1)t+v(t-2b)_+=vt(\phi_b(t)-c).
+\]
+Since $\phi_b$ is nondecreasing, $\mu[k]\in[-1/2,0]$ for $k\le L$ and $\mu[k]\in[0,1/2]$ for $L<k\le y$. Reflect for the suffix at $k>s$, where the suffix means mass at sites $\ge k$. For $y<k\le s$ the suffix of $Q_y$ is at most that of $P$, so $\mu[k]\ge0$. The prefix of $Q_s$ is at most that of $P$, so $\mu[k]\le1$.
+
+Therefore $\sigma=\delta_L+\delta_R-\mu$ has mass one and every prefix lies in $[0,1]$. The three peak heights minus the two valley heights are at most $\langle\sigma,z\rangle$, which by summation by parts is at most $\sum_k(z_{k-1}-z_k)_+=\V_{\Z}(z)/2$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemma~\ref{shell} and \eqref{span} give $\E=0$. For $i\in\I$, Lemma~\ref{two} gives $\V_{\Z}(G_i)\le V_i$. Moreover
+\[
+       2m_i-V_i=2\sum_{j=a_i+1}^{b_i-1}\min(x_{j-1},x_j)
+\]
+by expanding each absolute difference, including the two edges to zero. Insert this identity in \eqref{mastereq}.
+\end{proof}
+
+\newpage
+\section{Consequences for the integer and real lines}
+\begin{cor}\label{lines}
+On $\Z$ take a nonnegative finitely supported input with at most two peaks in each positive component. Suppose \eqref{span} holds. Then
+\[
+                            \V_{\Z}(M_{\Z}x)\le\V_{\Z}(x).
+\]
+On $\R$ take a nonnegative function of bounded variation supported on a finite union of bounded intervals $[a_i,b_i]$ with positive distances between them. Suppose $x\ge q>0$ in their interiors, and on each interior there are no five ordered points with values alternating strictly high, low, high, low, high. If
+\begin{equation}\label{continuum}
+                \int_{a_s}^{b_t}x\le q(b_t-a_s)\qquad(s<t),
+\end{equation}
+then $\V_{\R}(M_{\R}x)\le\V_{\R}(x)$ for the centered operator over positive real radii.
+\end{cor}
+\begin{proof}
+Restrict the integer input to $[-K,K]$ for increasing $K$ containing the support strictly inside. The path maximal values converge to the full values at every fixed site. Indeed every fixed ball is eventually available, and balls whose radii diverge have means tending to zero by finite total mass. Apply Theorem~\ref{main} and pass to the limit on arbitrary finite lists.
+
+For the real case, take lattice spacing $\delta>0$. On cells centered at $j\delta$ with length $\delta$ whose interiors lie in one of the given intervals, let $X_\delta(j)$ be the cell mean. Give all other cells value zero. Use small enough $\delta$ that each interval retains a cell and consecutive intervals remain separated by a zero cell.
+
+The retained averages are at least $q$. Trimming the ends removes only values at least $q$ almost everywhere, and any omissions inside a span only decrease its integral. Thus \eqref{continuum} gives the discrete span condition on the retained cells. Increasing $q$ to the smallest positive cell mean preserves that condition. Three peaks in a component would give a forbidden five-point pattern by selecting a value at least the mean in each high cell and at most the mean in each low cell, in the cell interiors.
+
+We have $\V_{\Z}(X_\delta)\le\V_{\R}(x)$. For almost every common offset in $(-\delta/2,\delta/2)$, use the corresponding samples in all retained cells. The intervening and exterior zeros can be represented by points of the actual zero gaps and exterior rays, in order. Averaging over offsets and using the triangle inequality proves the bound. Apply the integer result.
+
+\newpage
+\section{Passage to real centers and two examples}
+Fix any $s\in\R$. Choose a nearest lattice center $s_\delta=j_\delta\delta$ on the closed side of $s$ with the smaller one-sided limit of $x$, choosing either at equality. We claim that
+\[
+                M_{\Z}X_\delta(j_\delta)\longrightarrow M_{\R}x(s).
+\]
+The lattice averages are integrals of $x$ with the discarded cells set to zero, divided by length, on intervals at $s_\delta$ of radii $(r+1/2)\delta$. The discarded mass tends to zero since at most two partial cells per component are discarded and $x$ is bounded. Approximating any fixed positive radius gives the lower bound for the limit inferior.
+
+For the upper bound take near-maximizing radii along a subsequence approaching the limit superior. Radii tending to a positive finite limit give an allowed average. Divergent radii give zero. For radii tending to zero, discarding cells only decreases a mean. At least half of each averaging interval lies on the chosen side. The limit superior is therefore at most the arithmetic mean of the two one-sided limits, itself the limit of centered averages at $s$. These cases exhaust the subsequential limits. Passing to the limit on each finite ordered set proves the assertion.
+\end{proof}
+
+\subsection*{A family on the real line}
+On each of finitely many unit intervals use a continuous, piecewise linear profile joining the five heights $1,3,2,3,1$ at equal spacing. Set $x=0$ off the intervals. Each profile has integral $9/4$ and two peaks. Gaps of length at least $5/2$ imply \eqref{continuum} with $q=1$, since $5k/4\le 5(k-1)/2$ for every $k\ge2$. This example has nonconstant profiles and admits any number of peaks in total.
+
+\subsection*{Allowing a positive error on paths}
+For arbitrary inputs choose $\mathcal J$ to consist of the interior components having at most two peaks. Lemma~\ref{two} gives $W_i\le V_i$ there, and the other interior components use $W_i=V_i$ directly. Without any further assumptions, \eqref{mastereq} yields
+\begin{equation}\label{slack}
+ \V(g)-c_n\V(x)\le
+ 2\E-\frac2n\sum_{i\in\I}\sum_{j=a_i+1}^{b_i-1}\min(x_{j-1},x_j).
+\end{equation}
+Only marked peaks above $Q$ can give a positive term. For example the estimate allows a total excess of $6k/n$ for $k$ interior copies of $(1,3,2,4,1)$, with no spacing assumption. When all components are constant, choose $Q=\max x$ and the error vanishes.
+\newpage
+\section{An infinite family with a positive error}
+The allowance in \eqref{slack} can be used even when the spanning average exceeds the threshold. For an integer $d\ge3$ let
+\[
+ n=12d+1,\qquad h=\frac{2}{2d+1},\qquad
+ q=Q=h\left(1-\frac1{2n}\right).
+\]
+Use the four nonzero entries
+\[
+                 x_d=x_{3d}=1,\qquad x_{9d}=q,\qquad x_{9d+1}=2q .
+\]
+The first two components violate \eqref{span}, since the span has mean $h>q$. All three components are interior, and each has one peak. We show that there is exactly one noncontact peak of height greater than $q$. It is marked and has excess $h-q$.
+
+\lead{Intervals reaching the last component.}
+Any interval meeting the last component and either earlier component has length at least $6d+1$. Its mean is at most $(2+3q)/(6d+1)<q$, since $(6d-2)q>2$. A ball meeting only a single component cannot attain a noncontact peak at its rightmost site by Lemma~\ref{shell}, because the two indicated superlevel components would then require two input peaks there.
+
+\lead{The midpoint.}
+At $2d$ the ball of radius $d$ has mean $h$. Smaller radii give zero and larger radii seeing only the first two spikes have smaller means. At either neighboring site a ball seeing one of the first two spikes alone has length at least $2d-1$, and one seeing both has length at least $2d+3$. These lower bounds follow by taking the first radius that reaches the corresponding sites, which is untruncated here. Therefore both neighboring values are at most
+\[
+              \max\left(q,\frac1{2d-1},\frac2{2d+3}\right)<h.
+\]
+This proves strict maximality. Any other noncontact peak above $q$ would require an untruncated ball meeting the first two spikes and missing the last component. At a different integral center such a ball has length at least $2d+3$, giving mean at most $2/(2d+3)<q$.
+
+The adjacent positive pair contributes $q$ to the double sum in \eqref{slack}. Since $\E=h-q=h/(2n)<q/n$, we obtain the strict estimate
+\[
+                \V(g)\le c_n\V(x)-\frac{2q-h}{n}<c_n\V(x).
+\]
+The example establishes strict inclusion between the hypotheses of the span test and the test of \eqref{slack}. It makes no claim about the scope of other comparison methods.
+\newpage
+\newpage
+\section{A necessary increase in the number of peaks}
+There is a different restriction on any worst counterexample. For a nonconstant sequence $z$, count each interior peak plateau once and each peak plateau meeting a path endpoint with weight $1/2$. Write $K(z)$ for this sum. The same weighted count of minimum plateaus equals $K(z)$. Indeed the turns alternate after merging consecutive equal values, with the two outer runs carrying half weight. Set $K(z)=0$ for a constant sequence.
+
+Let $C_n$ be the best path variation constant and let $x\ge0$ be a nonconstant maximizer. Such a maximizer exists by normalizing $\min x=0$, $\V(x)=1$ and using compactness. Absolute values suffice by the reverse triangle inequality. Write $g=Mx$. For each extremal plateau $B$ of $g$ let $w_B$ be its weight in this count. Denote the peak plateaus by $\mathcal H$ and the minimum plateaus by $\mathcal L$.
+
+\begin{thm}[Perturbing input minima]\label{perturb}
+Let $A$ be any nonempty union of minimum plateaus of $x$, and let $K_A$ be their total weight. For a vertex $v$ define
+\[
+ D_A(v)=\max_{\substack{r\ \mathrm{attaining}\\ \mathrm{at}\ v}}
+             \frac{|A\cap B(v,r)|}{|B(v,r)|}.
+\]
+Then
+\begin{equation}\label{pert}
+ C_n K_A\le\sum_{B\in\mathcal L} w_B\min_{v\in B}D_A(v)
+                    -\sum_{B\in\mathcal H}w_B\max_{v\in B}D_A(v).
+\end{equation}
+In particular, if $d$ is the largest size of a minimum plateau of $x$ and $r_*$ is the number of noncontact peaks of $g$, then
+\begin{equation}\label{worst}
+ C_n K(x)\le \min\left(1-\frac1n,\frac{2d}{2d+1}\right)K(g)
+              -\frac{r_*}{n}.
+\end{equation}
+Thus $C_n>c_n$ would imply $K(g)>K(x)$ for every maximizer.
+\end{thm}
+
+\begin{proof}
+Perturb to $x+\epsilon\1_A$ for small positive $\epsilon$. Each edge leaving a selected plateau shortens by $\epsilon$, and all other differences are unchanged. Input variation decreases by $2\epsilon K_A$. At every vertex the new output is exactly $g(v)+\epsilon D_A(v)$ for sufficiently small $\epsilon$, since a finite maximum of affine functions has right derivative given by the largest active slope.
+
+\newpage
+\section{What the perturbation excludes}
+Choose a representative on each output extremal plateau, maximizing $D_A$ on each peak and minimizing it on each minimum. In the original output the variation on just this list is the full variation, including the first and last runs. In the new output it is a lower bound, even if a plateau breaks up. The changes along the list sum to twice $\epsilon$ times the peak sum minus twice $\epsilon$ times the minimum sum in \eqref{pert}. Optimality bounds the change above by $-2\epsilon C_n K_A$. This proves \eqref{pert} with the indicated signs.
+
+Now use all input minimum plateaus. No attaining ball is supported entirely on them. Such a ball would be contained in one constant minimum run, and the first larger ball reaching beyond that run would add at least one strictly higher neighbor and no lower value. Thus at least one site of every attaining ball lies outside $A$. If there are $s\ge1$ such sites, at most $(s+1)d\le2sd$ lie in $A$. This proves both upper bounds on the fraction of $A$.
+
+At the rightmost site of a noncontact peak, Lemma~\ref{shell} supplies two sites of the ball with values strictly above $x_p$, one on each side. A minimum between them occurs on an interior minimum plateau of $x$. Therefore $D_A(p)\ge1/n$. All noncontact peaks have full weight. Inserting these bounds gives \eqref{worst}.
+\end{proof}
+
+\lead{Example of the restriction.}
+If all minimum plateaus of a maximizer are singletons, failure requires
+\[
+          K(g)>\frac32\left(c_nK(x)+\frac{r_*}{n}\right).
+\]
+This is a restriction on a maximizer. It need not hold for every function violating a proposed estimate.
+
+\subsection*{The remaining problem}
+The two reductions test different features. Equation \eqref{mastereq} leaves isolated variation terms and the excess of the marked peaks above the threshold. Equation \eqref{pert} imposes simultaneous conditions for every union of input minima. These arguments do not give a bound on the total excess by the available savings in general. In particular, a ball can cut through a lower part of another component and still attain an average above $Q$. Enlarging such a ball can lower its mean past a neighboring comparison. The unrestricted conjecture remains unresolved in this work.
+
+\begingroup\small
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{9}
+\bibitem{GKM} C. Gonz\'alez-Riquelme, V. Kova\v c and J. Madrid.
+\emph{Sharp variational inequalities for the Hardy--Littlewood maximal operator on finite undirected graphs}.
+\href{https://arxiv.org/abs/2603.12462}{arXiv:2603.12462}, Conjecture 5.
+\bibitem{HKS} P. Hagelstein, D. Kosz and K. Stempak. \emph{Variation of the one-dimensional centered maximal operator on simple functions with gaps between pieces}. \href{https://arxiv.org/abs/2407.06734}{arXiv:2407.06734v3}.
+\bibitem{paths} \emph{Variation of centered maximal averages on paths and lines}. \href{https://github.com/accelerator7809-max/research-preprints/tree/main/path-maximal-variation}{Working draft}, Sections 2 and 5.
+\bibitem{peaks} \emph{Sharp peak counts for centered maximal averages}. \href{https://github.com/accelerator7809-max/research-preprints/tree/main/sharp-peak-counts}{Working draft}, Sections 5--8 and 16.
+\end{thebibliography}
+\endgroup
+\end{document}

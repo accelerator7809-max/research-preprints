@@ -1,0 +1,520 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=25mm,right=25mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype,xcolor,enumitem,titlesec,fancyhdr}
+\definecolor{ink}{HTML}{172F49}
+\definecolor{sea}{HTML}{0C655E}
+\definecolor{ash}{HTML}{4C6175}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={A level-set bound for the variation of centered maximal averages}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Centered maximal averages on paths and lines}
+\fancyhead[R]{\sffamily\footnotesize\bfseries\color{sea}LEVEL SETS}
+\fancyfoot[L]{\sffamily\footnotesize\color{ash}Harmonic analysis \enspace / \enspace Working draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{3pt}{9pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\newtheoremstyle{clean}{6pt}{5pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{clean}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlist{leftmargin=1.6em,topsep=4pt,parsep=1pt,itemsep=3pt}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\E}{\mathcal E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\sffamily\bfseries\small HARMONIC ANALYSIS \quad / \quad WORKING DRAFT\par}
+\vspace{6pt}
+{\LARGE\sffamily\bfseries\color{ink}A level-set bound for the variation\\[3pt]of centered maximal averages\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+\lead{Abstract.} For the centered maximal function on a path of $n$ vertices, we prove the sharp variation bound with factor $1-1/n$ when the magnitude of the input, after subtraction of its minimum, is unimodal on each positive component. The components may have arbitrary heights, slopes and spacing. Our proof assigns two input peaks to each output peak without a contact. A level-set argument bounds the total change in these assignments. We deduce the boundary-corrected estimate on the integer and real lines for the analogous class. A second argument covers multiple peaks of different heights above an arbitrarily large common base on a finite interval.
+
+\section{The path theorem}
+Write $P_n=\{0,\ldots,N\}$, $N=n-1\ge1$. For a real function $f$ define
+\[
+  B(p,r)=[p-r,p+r]\cap P_n,\qquad Mf(p)=\max_{r\in\Z_{\ge0}}
+                     \frac{\sum_{j\in B(p,r)}|f_j|}{|B(p,r)|}.
+\]
+Put $x=|f|-\min|f|$, $g=Mx$, $c_n=1-1/n$ and $\V(f)=\sum_{i=1}^N|f_i-f_{i-1}|$. We have $\V(g)=\V(Mf)$ and $\V(x)\le\V(f)$.
+
+A peak is a maximal constant run higher than its neighbors, with one neighbor at a path endpoint. Write $\mathcal P(x)$ for a set of representatives, one per peak of $x$. A positive component is a maximal run of strictly positive sites. A sequence is unimodal if it is nondecreasing up to some site and nonincreasing thereafter.
+
+\begin{thm}[Peak heights and variation]\label{main}
+For every nonconstant $x$ as above,
+\begin{equation}\label{envelope}
+             \V(g)\le c_n\left(2\sum_{q\in\mathcal P(x)}x_q-x_0-x_N\right).
+\end{equation}
+If each positive component of $x$ is unimodal, then
+\begin{equation}\label{path}
+                \V(Mf)\le c_n\V(x)\le c_n\V(f).
+\end{equation}
+There is no restriction on the number of output peaks or the attaining radii.
+\end{thm}
+
+This proves a case of Conjecture 5 of \cite{GKM}. A unit point mass at zero has maximal values $1/\min(2p+1,n)$ and gives equality. The general input problem remains open here. This AI-assisted draft has not undergone peer review. No priority claim is made.
+
+\newpage
+\section{Contact representatives and the local estimate}
+For a contact peak of $g$, some site satisfies $g=x$ on the peak. The first and last output peaks are contacts. Indeed, if the right end $p$ of the first peak satisfies $p<N$, shifting right and shrinking a positive attaining radius by one deletes only sites at or before $p$, all with $x_j\le g_p$. This contradicts the drop at $p+1$. If the first peak ends at $N$ it contains a global maximum of $x$ since $\max g=\max x$. Reflect for the last peak.
+
+A contact belongs to an input peak plateau contained in the output peak. The constant input run through that contact cannot leave the output peak since at the first site outside it the output would have to be lower. Any adjacent input value outside that run must be lower. A larger one would force a higher output on the plateau or at its immediate neighbor. Choose a representative from one such input plateau for each contact peak. Use these choices also in $\mathcal P(x)$. Call these representatives $A_1<\cdots<A_s$ and their heights $h_j=x_{A_j}$. The remaining input representatives will be called unused. This usage refers only to the initial choice. They can still contribute to the proof.
+
+Consider a gap $A=A_j<B=A_{j+1}$ between contacts. There are $m\ge0$ intervening output peaks, all without contact. Use their rightmost sites $p_1,\ldots,p_m$, with heights $H_i=g_{p_i}$. Choose a minimum between each successive pair of output peaks, including the contacts on the two sides. Write $v_i$ for these sites and $V_i=g_{v_i}$, so for $m\ge1$,
+\[
+                  A<v_0<p_1<v_1<\cdots<p_m<v_m<B .
+\]
+If $m=0$ there is one minimum $v_0$. Let $\mathcal Q$ be the unused input representatives strictly between $A,B$.
+
+\begin{prop}[The gap estimate]\label{gap}
+Put $D=B-A+1$ and $c_D=1-1/D$. For every such gap we have
+\begin{equation}\label{local}
+      F:=\sum_{i=0}^{m}V_i-\sum_{i=1}^m H_i
+                      \ge\frac{x_A+x_B}{2D}-c_D\sum_{q\in\mathcal Q}x_q .
+\end{equation}
+\end{prop}
+
+When $m=0$ the smallest ball at $v_0$ containing $A,B$ has at most $2D-3$ sites. Hence $V_0\ge (x_A+x_B)/(2D-3)$, which suffices. For $m\ge1$ the proof occupies Sections~\ref{visible}--\ref{ends}. The main issue is that a single input peak can lie in many attaining intervals. We count changes in the choice of two surrounding input peaks at each output level.
+
+\newpage
+\section{Choosing the two surrounding sites}\label{visible}
+Call $q\in\mathcal Q$ visible from $p_i$ if the minimum of $g$ on the closed segment between $q$ and $p_i$ is strictly less than $x_q$. Use the nearest visible site to the left as $L_i$, and the nearest to the right as $R_i$. If no such site exists on the corresponding side, put
+\[
+                   L_i=A-\tfrac12\quad\text{or}\quad R_i=B+\tfrac12 ,
+\]
+respectively. The half units include the full cells of the two original contacts.
+
+\begin{lem}\label{order}
+Both sequences $L_i,R_i$ are nondecreasing and
+\begin{equation}\label{inside}
+                       L_i<v_{i-1}<p_i<v_i<R_i .
+\end{equation}
+\end{lem}
+\begin{proof}
+A visible site on the left remains visible from every later peak. A site on the right visible from a later peak was already visible from every earlier one. This gives the two orderings. Throughout $[v_{i-1},p_i]$, $g$ is nondecreasing. A site $q$ there has minimum $g_q\ge x_q$ on the segment from $q$ to $p_i$. Thus it cannot be visible. On $[p_i,v_i]$ use the reversed assertion. The fallback choices lie strictly outside the comparison sites.
+\end{proof}
+
+\subsection*{A geometric fact about attaining balls}
+Fix $i$ and abbreviate $p=p_i$, $y=v_{i-1}$, $z=v_i$, $H=H_i$. Every input value on $[y,z]$ is strictly below $H$, since equality would give a contact on this peak. Any attaining ball is an interval $[l,h]=[p-r,p+r]$ with $l>0$, $h<N$. Indeed, a ball reaching zero is a prefix available also at $y$, and a ball reaching $N$ is available at $z$. Both valleys are strictly lower.
+
+We have $l<y$ and $h>z$. For instance, if $l\ge y$, moving right and shrinking the radius by one removes two values strictly below $H$, impossible. Hence $r\ge2$. Write $u=x-H$ and sum on intervals after intersecting with the path. Moving to $p+1$ and using radii $r-1,r+1$ gives the strict comparisons below. At $p-1$ we get the weak ones.
+\begin{equation}\label{shell}
+\begin{array}{ll}
+ u([l,l+1])>0,& u([l-2,l-1])\le0,\\
+ u([h-1,h])\ge0,&u([h+1,h+2])<0 .
+\end{array}
+\end{equation}
+Here $p$ was chosen rightmost, so $g_{p+1}<H$. The inequalities follow by removing or adding the indicated pairs to the zero sum on the attaining interval.
+
+\newpage
+\section{Aligning the attaining interval}
+Regard $x_j$ as the value on the cell $[j-1/2,j+1/2)$, with domain $[-1/2,N+1/2]$ up to harmless endpoint conventions. At every integer center the supremum over positive real radii of clipped averages equals $g$ there. Between successive half-integer radii the integral and length are affine, so their ratio is monotone or constant. Radii up to $1/2$ give the center value.
+
+\begin{lem}\label{align}
+For every $i$ there is a real interval $[s-d,s+d]$ in the domain with mean at least $H_i$ such that
+\begin{equation}\label{cover}
+              v_{i-1}<s<v_i,\qquad [L_i,R_i]\subseteq[s-d,s+d].
+\end{equation}
+\end{lem}
+\begin{proof}
+Start with $[l-1/2,h+1/2]$ in the notation of the preceding section. By \eqref{shell} some site in $[l,l+1]$ has $x>H$. Its component in $\{x>H\}$ lies to the left of $y$, because $x<H$ on $[y,z]$. A site of the preceding exterior pair has $x\le H$, so the component starts no earlier than $l-1$. Take an input peak of largest height in this component and its fixed representative $q$.
+
+If $q>A$, it belongs to $\mathcal Q$ and is visible from $p$, since $g_y<H<x_q$. Hence $L_i\ge q\ge l-1$. If $q\le A$ then $l-1\le A$. In either case, if the starting interval fails to include $L_i$, one has $q=l-1$. Indeed, in the first case $L_i$ is an integer below $l-1/2$ and at least $q$. In the second case $L_i\ge A-1/2$ and $L_i<l-1/2$ force $A=l-1$ and $q=A$. Adjoin that one cell, of value strictly greater than $H$.
+
+On the right use the component of $\{x\ge H\}$ meeting $[h-1,h]$. The strict outer inequality in \eqref{shell} makes its last site at most $h+1$, and $x_z<H$ separates it from $p$. The same argument shows that, if needed, one may adjoin the cell at $h+1$, of value at least $H$. Both extensions stay in the domain. The mean remains at least $H$ and the midpoint moves by at most $1/2$, proving \eqref{cover}.
+\end{proof}
+
+\newpage
+\section{Linear interpolation at the valley sites}
+Put
+\[
+             \phi_i(t)=\frac{R_i-t}{R_i-L_i},\qquad
+             J_i=\phi_{i+1}(v_i)-\phi_i(v_i)\quad(1\le i<m).
+\]
+Each $J_i\ge0$ by Lemma~\ref{order}, since increasing either endpoint increases the interpolated value at a point between the endpoints.
+
+\begin{lem}\label{balance}
+The comparison values satisfy
+\begin{align}
+     H_i&\le \phi_i(v_{i-1})V_{i-1}+
+                     (1-\phi_i(v_i))V_i, \label{split}\\
+     F&\ge (1-\phi_1(v_0))V_0+\phi_m(v_m)V_m-
+                       \sum_{i=1}^{m-1}J_i V_i. \label{balanceeq}
+\end{align}
+\end{lem}
+\begin{proof}
+Use Lemma~\ref{align} and abbreviate $y=v_{i-1}$. At $y$ increase the radius $d$ by $s-y$, keeping the right end. The interval contains the old one and clipping can only shorten its length. Nonnegativity gives $H_i\le(1+(s-y)/d)V_{i-1}$. Since $d\ge R_i-s$,
+\[
+     \phi_i(s)H_i\le
+       \left(\phi_i(s)+\frac{s-y}{R_i-L_i}\right)V_{i-1}
+                           =\phi_i(y)V_{i-1}.
+\]
+Reflect at $v_i$ using $d\ge s-L_i$. Add to obtain \eqref{split}, then sum over $i$ to obtain \eqref{balanceeq}.
+\end{proof}
+
+\subsection*{The quantity to control}
+The same two surrounding sites may work for every peak. In that case the last sum in \eqref{balanceeq} vanishes. In general set
+\[
+                \mathcal Q^\circ=\{q\in\mathcal Q:L_1<q<R_m\}.
+\]
+We will prove
+\begin{equation}\label{cost}
+                 \sum_{i=1}^{m-1}J_iV_i
+                          \le c_D\sum_{q\in\mathcal Q^\circ}x_q .
+\end{equation}
+The strict inequalities in the definition keep the first and last surrounding sites available to estimate the two end terms. The proof of \eqref{cost} is a counting argument on each component of $\{g>t\}$. The factor $1/D$ will come from one unit cell at each internal site where the choice of surrounding points changes.
+
+\newpage
+\section{A bound for any consecutive block}\label{block}
+Consider a nonempty block of indices $b,\ldots,e$ among the noncontact peaks. Sort the distinct endpoints $L_i,R_i$ used by this block as
+\[
+           u_0=L_b<u_1<\cdots<u_k<u_{k+1}=R_e.
+\]
+There may be no internal endpoints. Every internal endpoint is an integer in $\mathcal Q^\circ$.
+
+\begin{lem}[A unit cell at each change]\label{cell}
+For this block,
+\begin{equation}\label{count}
+ \sum_{i=b}^{e-1}J_i
+       \le k-\sum_{j=1}^k\frac1{u_{j+1}-u_{j-1}}\le c_D k .
+\end{equation}
+\end{lem}
+\begin{proof}
+Join the affine functions $\phi_b,\ldots,\phi_e$ by switching from $\phi_i$ to $\phi_{i+1}$ at $v_i$. Use $\phi_b$ starting at $u_0$ and $\phi_e$ up to $u_{k+1}$. By \eqref{inside} every piece lies in the interval of its two defining endpoints. The piecewise function starts at one, ends at zero and jumps upward by $J_i$ at each switch. Write $W(t)=1/(R_i-L_i)$ on the piece using $\phi_i$. Then
+\[
+              1+\sum_{i=b}^{e-1}J_i
+                       =\int_{u_0}^{u_{k+1}} W(t)\,dt.
+\]
+Compare $W$ with $W_0(t)=1/(u_{j+1}-u_j)$ for $u_j<t<u_{j+1}$. The active endpoints surround $t$ and are among the $u_j$, so $W\le W_0$ almost everywhere. The integral of $W_0$ is $k+1$.
+
+On $(u_j-1/2,u_j+1/2)$, $1\le j\le k$, the active endpoints must straddle $u_j$ strictly, almost everywhere. Indeed, if a piece has $u_j$ as its left endpoint, it cannot be the initial piece, and its left switch is an integer strictly to the right of $u_j$. The reflected argument excludes a piece with right endpoint $u_j$. Thus $W\le1/(u_{j+1}-u_{j-1})$ on this cell. These cells are disjoint up to endpoints. With $a=u_j-u_{j-1}$ and $b'=u_{j+1}-u_j$, each gives a saving of at least
+\[
+       \frac1{2a}+\frac1{2b'}-\frac1{a+b'}\ge\frac1{a+b'}\ge\frac1D .
+\]
+Here $a,b'\ge1$ and all endpoints lie in $[A-1/2,B+1/2]$, of length $D$. Subtract the savings to get \eqref{count}.
+\end{proof}
+
+\newpage
+\section{Counting sites at a fixed height}\label{layer}
+For $t\ge0$ join consecutive indices $i,i+1$ if $V_i>t$. This partitions the noncontact indices into consecutive blocks. A block with at least two indices has all its centers $p_b,\ldots,p_e$ in a single component of $\{g>t\}$. Distinct such blocks belong to distinct components, since an intervening valley has value at most $t$.
+
+\begin{lem}\label{level}
+Every internal endpoint $q$ in Lemma~\ref{cell} for such a block satisfies $x_q>t$ and lies in that same component of $\{g>t\}$.
+\end{lem}
+\begin{proof}
+First suppose $p_b\le q\le p_e$. The whole segment lies in $\{g>t\}$. Since $q$ was used as an endpoint at some peak in the block, visibility gives a site in this segment where $g<x_q$. Thus $x_q>t$.
+
+Suppose $q<p_b$. It was used as some $L_i$, and $L_b<q$ since it is internal. It was therefore invisible from $p_b$. The minimum on $[q,p_b]$ is at least $x_q$. Since the minimum on $[q,p_i]$ is strictly less than $x_q$, a value below $x_q$ occurs on $[p_b,p_i]$, where $g>t$. Hence $x_q>t$ and the whole segment $[q,p_b]$ lies in $\{g>t\}$. If $q>p_e$ use the last center and the right endpoints.
+\end{proof}
+
+No internal endpoint can now be counted in two blocks. Single-index blocks have no internal endpoints. Summing Lemma~\ref{cell} gives
+\begin{equation}\label{layerbound}
+           \sum_{\{i:V_i>t\}} J_i
+                  \le c_D\,\#\{q\in\mathcal Q^\circ:x_q>t\}.
+\end{equation}
+Integrate over $t\ge0$ to prove \eqref{cost}. This is the only step where the same input peak appearing in several attaining intervals could otherwise lead to repeated charges.
+
+\lead{A refinement.}
+Let $d_q$ be the larger of the two numbers
+\[
+  \max\big(\{V_i:L_i<q=L_{i+1}\}\cup\{0\}\big),\qquad
+  \max\big(\{V_i:R_i=q<R_{i+1}\}\cup\{0\}\big).
+\]
+An internal endpoint must be introduced as a left endpoint or cease to be a right endpoint within its block. It can therefore be counted only below $d_q$. We may replace $x_q$ in \eqref{cost} by $\min(x_q,d_q)$.
+
+\newpage
+\section{The two outer comparisons}\label{ends}
+\begin{proof}[Proof of Proposition~\ref{gap}]
+In view of \eqref{balanceeq} and \eqref{cost} it suffices on the left to show
+\begin{equation}\label{left}
+          (1-\phi_1(v_0))V_0
+            +c_D\sum_{\substack{q\in\mathcal Q\\ q\le L_1}}x_q
+                            \ge \frac{x_A}{2D}.
+\end{equation}
+If $L_1=A-1/2$, the first term alone suffices. Indeed $R_1-L_1\le D$ and the ball at $v_0$ reaching $A$ has at most $2(v_0-A)+1$ sites. Consequently
+\[
+       (1-\phi_1(v_0))V_0\ge
+       \frac{v_0-A+1/2}{D}\frac{x_A}{2(v_0-A)+1}
+          =\frac{x_A}{2D}.
+\]
+Otherwise $L_1=q$ is a visible input peak. It lies in $(A,v_0)$ by Lemma~\ref{order}. Visibility and the choice of $v_0$ as a minimum on $[A,p_1]$ imply
+\[
+       x_q>V_0\ge x_A/(2D-3) ,
+\]
+where the last bound uses $v_0\le B-1$ and the ball reaching $A$. Since $2(D-1)\ge 2D-3$, we get $c_D x_q\ge x_A/(2D)$. Reflect for the comparison at $v_m$. The two sets of input peaks used at the ends are disjoint from one another and from $\mathcal Q^\circ$ since $L_1<R_m$. Combining the three estimates proves \eqref{local}.
+\end{proof}
+
+\subsection*{From gaps to the entire path}
+Let $\mathcal Q_-$ consist of the unused representatives strictly before $A_1$ and $\mathcal Q_+$ of those strictly after $A_s$. We have
+\begin{equation}\label{outer}
+        g_0+2c_n\sum_{q\in\mathcal Q_-}x_q\ge c_n x_0+h_1/n .
+\end{equation}
+Indeed, if no value on $[0,A_1]$ is below $x_0$, the prefix ending at $A_1$ proves this. Otherwise the maximum before the first site below $x_0$ is attained on an input peak plateau with representative strictly before $A_1$. Its height is at least $x_0$, and $g_0\ge h_1/n$ by the whole-path average. Reflect at the right endpoint.
+
+\newpage
+\section{The total estimate and its loss}
+\begin{proof}[Proof of Theorem~\ref{main}]
+A constant output is immediate. For a nonconstant output sum its changes between successive turns. With $F_j$ the left side of \eqref{local} in the $j$th gap,
+\[
+                \V(g)=2\sum_{j=1}^s h_j
+                        -2\sum_{j=1}^{s-1}F_j-g_0-g_N.
+\]
+Since $D\le n$, replacing $D$ by $n$ in \eqref{local} only weakens it. Substitute this weaker estimate, \eqref{outer} and its reflection. Each contact height loses $2h_j/n$ in total. Each unused input peak occurs in exactly one gap or one exterior region. This gives \eqref{envelope}, including the case $s=1$ with no gap terms.
+
+If every positive component is unimodal, its single peak contributes twice its height to the sum of changes after padding the two ends by zeros. Removing the two artificial edges subtracts $x_0+x_N$. Hence the expression in parentheses in \eqref{envelope} is exactly $\V(x)$, proving \eqref{path}.
+\end{proof}
+
+\subsection*{What the peak count omits}
+Put the input representatives in increasing order as $q_1,\ldots,q_k$, and let
+\[
+       T=\sum_{i=1}^{k-1}\min_{[q_i,q_{i+1}]}x.
+\]
+The expression in parentheses in \eqref{envelope} is $\V(x)+2T$, by summing turns of $x$. Thus \eqref{envelope} bounds the excess over $c_n\V(x)$ by $2c_n T$.
+
+\lead{Scope of the reduction.}
+The level count in \eqref{layerbound} counts input peaks. At low levels two such peaks can belong to a single component of $\{x>t\}$. The integral over all levels of the number of peaks above the level minus the number of components is exactly $T$. In fact two consecutive peaks are joined precisely below their intervening minimum. Section~\ref{positive} recovers part of this difference. A different sufficient condition using output heights is given in the companion note \cite{tensor}.
+
+\newpage
+\section{Recovering positive valley heights}\label{positive}
+Keep the actual gap lengths $D_j=A_{j+1}-A_j+1$ in Proposition~\ref{gap}. Write $\mathcal Q_j,\mathcal Q_j^\circ$ for the sets belonging to gap $j$, with $\mathcal Q_j^\circ$ empty when $m=0$. Using $d_q$ from Section~\ref{layer}, define
+\[
+  S_j=\left(\frac1{D_j}-\frac1n\right)
+       \left(\frac{h_j+h_{j+1}}2+\sum_{q\in\mathcal Q_j}x_q\right)
+         +c_{D_j}\sum_{q\in\mathcal Q_j^\circ}(x_q-d_q)_+ .
+\]
+\begin{cor}\label{savings}
+For all inputs with nonconstant $x$,
+\begin{equation}\label{defect}
+     \V(g)\le c_n\V(x)+2c_n T-2\sum_{j=1}^{s-1}S_j .
+\end{equation}
+In particular $\sum_j S_j\ge c_n T$ implies \eqref{path}.
+\end{cor}
+\begin{proof}
+In the proof of \eqref{local} replace the cost $c_{D_j}x_q$ by $c_{D_j}\min(x_q,d_q)$ for $q\in\mathcal Q_j^\circ$ as allowed by Section~\ref{layer}. The resulting right side is
+\[
+             \frac{h_j+h_{j+1}}{2n}-c_n\sum_{q\in\mathcal Q_j}x_q+S_j .
+\]
+Sum as before, observing that each $F_j$ enters the variation with coefficient $-2$.
+\end{proof}
+
+If all input peaks are selected contacts, it is enough that every gap satisfy
+\begin{equation}\label{dip}
+      \min_{[A_j,A_{j+1}]}x\le
+       \frac{h_j+h_{j+1}}2\cdot\frac{n-D_j}{D_j(n-1)} .
+\end{equation}
+Indeed, each term of $c_n T$ is then at most the corresponding $S_j$. All input peaks are selected, in particular, if their heights are equal. The output attains the common maximum exactly where the input does, since every ball contains its center.
+
+\lead{An example with one positive component.}
+Fix $k\ge2$ and an integer $d\ge2$. On $n=(k-1)d+3$ sites put zeros at the two ends and unit peaks at $1,1+d,\ldots,1+(k-1)d$. Between consecutive unit peaks descend strictly to $1/(d+1)^2$ and ascend strictly, with arbitrary intermediate values. Here $D_j=d+1$ and the right side of \eqref{dip} is at least $2/((d+1)(d+2))\ge 1/(d+1)^2$. The estimate therefore permits arbitrarily many peaks in one positive component.
+
+\newpage
+\section{A comparison that retains the whole minimum}\label{retain}
+There is a second way to bound the contribution from a gap, useful even when its minimum is close to both peak heights. Write $b_j=\min_{[A_j,A_{j+1}]}x$.
+
+\begin{prop}[Shortened intervals]\label{shortened}
+Suppose $x_0=x_N=0$ and there is at most one noncontact peak in each contact gap. In every gap containing one, write $y=v_0$, $z=v_1$, $p=p_1$, $H=g_p$ and choose an attaining interval $[l,h]=[p-r,p+r]$. Set
+\[
+       a=p-y,\quad e=z-p,\quad w=2r+1,\qquad
+       I=[l+2e,h-2a].
+\]
+It suffices for \eqref{path} that in every such gap
+\begin{equation}\label{retaincond}
+ \sum_{t\in I}(x_t-b_j)+2a(g_y-b_j)+2e(g_z-b_j)\ge0 .
+\end{equation}
+In particular this holds if $x\ge b_j$ throughout $I$.
+\end{prop}
+\begin{proof}
+At $y,z$ shorten the original interval to $[l,h-2a]$ and $[l+2e,h]$, respectively. Both radii are positive by Section~\ref{visible}. The intervals intersect. Otherwise the covered sites form two disjoint intervals of means below $H$, and every uncovered site lies between $y,z$ with value below $H$. This contradicts attainment. Thus the two intervals cover $[l,h]$ with intersection $I$, giving
+\[
+             (w-2a)g_y+(w-2e)g_z\ge wH+\sum_{t\in I}x_t .
+\]
+Since $|I|=w-2a-2e$, the left side of \eqref{retaincond} is at most $w(F_j-b_j)$. This is the shortened-interval comparison of \cite{tensor} with the minimum retained. If there is no noncontact peak, $F_j\ge b_j$ follows from $g\ge x$.
+
+Put $\mu=n^{-1}\sum x_i$. The two endpoint values of $g$ are at least $\mu$. Since the input starts and ends at zero, summing along the selected contacts and the intervening input minima yields
+\[
+    \V(g)\le 2\sum_j h_j-2\sum_j b_j-2\mu\le \V(x)-2\mu
+                  \le c_n\V(x).
+\]
+The last step uses $\V(x)\le 2\sum_i x_i$. Constant outputs are immediate.
+\end{proof}
+
+\newpage
+\section{Tall sites on a grid above a positive base}\label{grid}
+Here is an input criterion with an arbitrarily large common base $b$. Choose $k\ge2$ marked sites
+\[
+      0<A_1<\cdots<A_k<N,\qquad A_{j+1}-A_j=d\ge 3 .
+\]
+Let $0<u\le U$, $b\ge0$ and $\eta\ge0$. Assume
+\begin{align}
+      b+u&\le x_{A_j}\le b+U,\label{tall}\\
+      b&\le x_i\le b+\eta &&\text{at unmarked sites of }[A_1,A_k],\nonumber\\
+      x_i&=0 &&\text{outside }[A_1,A_k].\nonumber
+\end{align}
+The unmarked sites between successive marks may oscillate independently.
+\begin{thm}\label{gridtheorem}
+The sharp path estimate \eqref{path} holds if
+\begin{equation}\label{gridcond}
+         \eta\le\frac{2u}{3(d+1)},\qquad
+         \eta+\frac{2U}{d+1}<u .
+\end{equation}
+\end{thm}
+\begin{proof}
+A ball with $t\ge2$ marks has at least $(t-1)d+1$ sites. Its mean is at most $b+\eta+2U/(d+1)$ because $t/((t-1)d+1)$ decreases with $t$. At a mark, this and the single-mark averages give $g_{A_j}=x_{A_j}$. At a neighbor of this mark every mean is strictly smaller than $x_{A_j}$. Indeed, a ball containing just a different mark has at least $d$ sites, and one containing only this mark also includes the lower neighbor. A ball with no mark has mean at most $b+\eta$.
+
+At every site of the span, the ball reaching a nearest mark stays inside the span and has at most $d+1$ sites. Hence
+\begin{equation}\label{nearest}
+                      g\ge b+u/(d+1)>b+\eta .
+\end{equation}
+The only contact peaks are the marks, since outside the span $g>0=x$. There are no noncontact peaks outside the span by the first and last contact property.
+
+\newpage
+\section{Midpoints and marks in the intersection}
+At the right end $p$ of any noncontact peak, use the two inner comparisons in \eqref{shell}. By \eqref{nearest} they give marks $A_i\in[l,l+1]$ and $A_{i+t}\in[h-1,h]$, $t\ge1$. In particular
+\[
+               |2p-A_i-A_{i+t}|\le 1 .
+\]
+For even $t$, $p$ would be the middle mark, an impossibility. For odd $t$ it is one of the one or two nearest integers to the midpoint of the central gap. Two neighboring integers cannot be the right ends of distinct peaks. There is thus at most one noncontact peak in each gap.
+
+Let $A_j,A_{j+1}$ bound this central gap, with $y,z,a,e,I$ as in Proposition~\ref{shortened}. Since $y>A_j$, $z<A_{j+1}$ and $p$ is within $1/2$ of the midpoint, we have
+\[
+                  2a,\ 2e\le d-1 .
+\]
+If $t=1$ then $I\subseteq [A_j,A_{j+1}]$ since both ends of the attaining interval move in by at least two. This gives \eqref{retaincond}.
+
+If $t\ge3$ then $I$ is inside the span of the two outer marks and contains every one of the $t-1$ intervening marks. Indeed $l+2e\le A_i+d-1$ and $h-2a\ge A_{i+t}-d+1$. Since $b_j\le b+\eta$ and $w\le td+3$,
+\[
+ \sum_{s\in I}(x_s-b_j)\ge (t-1)u-|I|\eta
+                           \ge (t-1)u-(td+3)\eta\ge0 .
+\]
+The last step follows from $(t-1)/(td+3)\ge2/(3d+3)$. This proves \eqref{retaincond} in all cases and finishes the proof.
+\end{proof}
+
+\lead{Range of heights.}
+For instance, choose $d\ge4$, $U=du/3$ and $\eta=u/(2(d+1))$. Every base $b\ge0$ is allowed. Taking $b$ large permits all gap minima to be arbitrarily close to the peak heights in relative terms. The ratio $U/u$ can grow with the spacing.
+
+\newpage
+\section{Allowing unequal spacings}\label{unequal}
+Keep \eqref{tall} with $d\le A_{j+1}-A_j\le D$, $d\ge3$. This time we exclude intervals whose two outer marks are nonconsecutive.
+\begin{cor}\label{offgrid}
+The sharp estimate \eqref{path} holds if
+\begin{align*}
+ 2D&\le 3d-1,\qquad \eta<u/(D+1),\qquad \eta+2U/(d+1)<u,\\
+ \eta+\frac{3U}{2d+1}&<\frac{u}{D-d+2},\qquad
+ \eta+\frac{4U}{3d+1}<\frac{3u}{2D+2}.
+\end{align*}
+\end{cor}
+\begin{proof}
+The argument of Section~\ref{grid} still identifies the contact peaks. Use $D$ in the nearest-mark estimate and $d$ in the upper bounds on means. At a noncontact peak we again have $|2p-A_i-A_{i+t}|\le1$, with the two marks at most one site inside the ends. No further mark is in the interval. Hence
+\[
+              g_p\le b+\eta+\frac{(t+1)U}{td+1}.
+\]
+If $t=2$ then $|2p-2A_{i+1}|\le D-d+1$. Reaching a nearest mark gives $g_p\ge b+u/(D-d+2)$, a contradiction.
+
+If $t\ge3$ the distance of $p$ to either outer mark is at least $(3d-1)/2\ge D$. Let $\alpha\le\beta$ be the distances to the two consecutive marks bracketing $p$. Both centered balls of these radii are in the span. Since $\alpha+\beta\le D$,
+\[
+    g_p-b\ge \max\left(\frac{u}{2\alpha+1},\frac{2u}{2\beta+1}\right)
+             \ge\frac{3u}{2D+2} .
+\]
+This contradicts the upper bound since $(t+1)/(td+1)$ decreases with $t$. Thus $t=1$, and the midpoint argument and the inclusion $I\subseteq[A_j,A_{j+1}]$ apply unchanged.
+\end{proof}
+
+For instance $d\ge40$, $D\le21d/20$, $U\le51u/50$ and $\eta\le u/(50d)$ suffice. In the last comparison the upper bound is at most $69u/(50d)$ and the lower bound is at least $60u/(43d)$. All tests concern the input alone.
+
+\newpage
+\section{Boundary correction on the two lines}\label{lines}
+For $E=\Z$ or $\R$, let $\V_E$ be the supremum of the sums of absolute increments on finite increasing lists. Use pointwise bounded variation. The full centered maximal operator $M_E$ averages $|f|$ over all centered intervals, with integral radii including zero on $\Z$ and positive real radii on $\R$. Write $u=|f|$, $m=\inf_E u$, $a=u(-\infty)$ and $b=u(+\infty)$.
+
+\begin{thm}\label{line}
+Suppose $f\in BV(E)$ and for every $s<t<v$ in $E$,
+\begin{equation}\label{linecondition}
+           u(t)<\min(u(s),u(v))
+             \quad\Longrightarrow\quad \inf_{[s,v]\cap E}u=m .
+\end{equation}
+Then
+\begin{equation}\label{boundary}
+             \V_E(M_E f)+\tfrac12|a-b|\le\V_E(u).
+\end{equation}
+\end{thm}
+This is the form of Conjecture $\Delta$ in \cite{HKS} for the stated class. In particular the pieces above the common minimum may have arbitrary unimodal profiles. We include the limiting arguments to handle unequal tails, jumps and minima attained at single points.
+
+\begin{proof}[Proof on $\Z$]
+On every finite interval, subtract the minimum on that interval. A positive run with two peaks would give a strict dip with all values in the segment strictly above the local minimum, contradicting \eqref{linecondition}. Theorem~\ref{main} therefore applies to every interval.
+
+Reflect so $a\le b$. Restrict $u$ to $[-j^2,j]$ and write $g_j$ for its finite path maximal function, $G=M_{\Z} f$. For each fixed integer $s$,
+\[
+                         g_j(s)\longrightarrow G(s).
+\]
+Every fixed radius is eventually available. For the upper limit take attaining radii along a subsequence. Bounded radii have a constant subsequence. If the radii diverge, the lengths diverge and the positive half-line has limiting upper proportion at most $1/2$, since the right boundary is closer and $s$ is fixed. Approximation of both tails by their limits bounds the upper limit by $(a+b)/2\le G(s)$.
+
+At $-j^2$ all balls are prefixes. For any fixed $K>0$ a prefix reaching $-K$ has at most $j+K+1$ sites at or to its right, among at least $j^2-K+1$. This fraction tends to zero. Hence $g_j(-j^2)\to a$, by boundedness and the limit on the left.
+
+\newpage
+\section{Infima on shrinking cells}
+Apply the path inequality along $-j^2,s_1,\ldots,s_d$ for fixed increasing integers $s_1,\ldots,s_d$. Passing to the limit gives
+\[
+             |G(s_1)-a|+\sum_{i<d}|G(s_{i+1})-G(s_i)|\le\V_{\Z}(u).
+\]
+The first term is at least $(b-a)/2$ by testing arbitrarily large radii. Take the supremum over the lists.
+\end{proof}
+
+\begin{proof}[Proof on $\R$]
+For $\delta>0$ use closed cells and the sequence
+\[
+        U_\delta(j)=\inf_{|t-j\delta|\le\delta/2} u(t),\qquad j\in\Z .
+\]
+Its infimum is $m$, its tail limits are $a,b$, and $\V_{\Z}(U_\delta)\le\V_{\R}(u)$. Indeed for a finite list of cells one can approximate their infima by values at ordered points. Equal adjacent points may be merged.
+
+If a middle cell has infimum strictly below two outer ones, choose a point of that middle cell strictly below both outer infima. The centers of the outer cells and this middle point satisfy the hypothesis of \eqref{linecondition}. The intervening closed cells cover the entire segment. Thus their minimum infimum is $m$. The integer condition follows. In particular a zero of $u-m$ at a single cell boundary cannot disappear in this approximation.
+
+Put each $U_\delta(j)$ on the corresponding half-open cell to get a step function $u_\delta$. It is bounded by $u$ and tends to $u$ at every continuity point. A function of bounded variation has at most countably many discontinuities, so the convergence holds in $L^1$ on compact intervals.
+
+For a fixed real $s$ take a nearest lattice point $s_\delta=j_\delta\delta$ on the closed side with the smaller one-sided limit of $u$ at $s$. Either side works at equality. We claim
+\begin{equation}\label{conv}
+              M_{\Z} U_\delta(j_\delta)\longrightarrow M_{\R} f(s).
+\end{equation}
+Each lattice mean is the mean of $u_\delta$ on an interval centered at $s_\delta$ of radius $(r+1/2)\delta$. Approximating any fixed positive real radius gives the lower limit by local integral convergence.
+
+\newpage
+\section{Limits of the maximizing radii}
+For the upper limit take radii with averages within $\delta$ of the supremum, and pass to a subsequence on which the real radii converge in $[0,+\infty]$. We may replace $u_\delta$ by $u$ for an upper bound.
+\begin{itemize}
+\item For a positive finite limit the average converges to the corresponding centered mean at $s$.
+\item For an infinite limit the average tends to $(a+b)/2$, also a limit of centered means at $s$.
+\item If the radii tend to zero, at least half of each averaging interval lies on the side with smaller one-sided limit. The upper limit is at most $(u(s-)+u(s+))/2$, again a limit of centered means at $s$.
+\end{itemize}
+This proves \eqref{conv}. Apply it at every member of a finite increasing list. The chosen lattice sites occur in strict order for small $\delta$. The bound on $\Z$ therefore gives \eqref{boundary} on the list, and taking the supremum completes the proof.
+\end{proof}
+
+\subsection*{Examples and relation to previous work}
+An arbitrary finite collection of triangular tents with disjoint interiors and value zero at their endpoints satisfies \eqref{linecondition}. The heights and side lengths are independent, and the tents can meet at a single zero. One may also use countably many disjoint tents with summable heights. Adding a common nonnegative constant preserves the condition. On a path the profiles can have flat tops, and their spacing can be as small as one minimum site.
+
+Hagelstein, Kosz and Stempak \cite{HKS} proved the boundary-corrected estimate for simple functions with separated constant pieces. The finite interval comparison in \cite{paths} handles separated constant blocks. The two exterior comparisons in \eqref{shell} and the asymmetric passage to $\Z$ are related to \cite{peaks}. The argument here uses the output level sets to control changes in the selected input peaks, and infima on cells to retain isolated minima in the real-line limit.
+
+\begingroup\small
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{9}
+\bibitem{GKM} C. Gonz\'alez-Riquelme, V. Kova\v c and J. Madrid. \emph{Sharp variational inequalities for the Hardy--Littlewood maximal operator on finite undirected graphs}. \href{https://arxiv.org/abs/2603.12462}{arXiv:2603.12462}, Conjecture 5.
+\bibitem{HKS} P. Hagelstein, D. Kosz and K. Stempak. \emph{Variation of the one-dimensional centered maximal operator on simple functions with gaps between pieces}. \href{https://arxiv.org/abs/2407.06734}{arXiv:2407.06734v3}.
+\bibitem{paths} \emph{Variation of centered maximal averages on paths and lines}. \href{https://github.com/accelerator7809-max/research-preprints/tree/main/path-maximal-variation}{Working draft}, Section 5.
+\bibitem{peaks} \emph{Sharp peak counts for centered maximal averages}. \href{https://github.com/accelerator7809-max/research-preprints/tree/main/sharp-peak-counts}{Working draft}, Sections 5 and 16--17.
+\bibitem{tensor} \emph{Tensor powers and valley comparisons for centered maximal averages}. Companion working draft, Sections 2--7.
+\end{thebibliography}
+\endgroup
+\end{document}
